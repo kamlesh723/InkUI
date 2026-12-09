@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import React, { useState, useEffect } from 'react';
 import { render, Box, Text, useApp } from 'ink';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { Spinner } from '@inkui-cli/spinner';
 import { Table } from '@inkui-cli/table';
 import { MultiSelect } from '@inkui-cli/multi-select';
@@ -22,7 +22,7 @@ interface Branch {
 
 function isGitRepo(): boolean {
   try {
-    execSync('git rev-parse --git-dir', { stdio: 'ignore' });
+    execFileSync('git', ['rev-parse', '--git-dir'], { stdio: 'ignore' });
     return true;
   } catch {
     return false;
@@ -31,7 +31,7 @@ function isGitRepo(): boolean {
 
 function getCurrentBranch(): string {
   try {
-    return execSync('git branch --show-current', { encoding: 'utf8' }).trim();
+    return execFileSync('git', ['branch', '--show-current'], { encoding: 'utf8' }).trim();
   } catch {
     return 'HEAD';
   }
@@ -39,7 +39,7 @@ function getCurrentBranch(): string {
 
 function getMergedBranches(): Set<string> {
   try {
-    const out = execSync('git branch --merged', { encoding: 'utf8' });
+    const out = execFileSync('git', ['branch', '--merged'], { encoding: 'utf8' });
     return new Set(
       out.split('\n')
         .map(b => b.replace(/^\*?\s+/, '').trim())
@@ -51,9 +51,9 @@ function getMergedBranches(): Set<string> {
 }
 
 function fetchBranches(): Branch[] {
-  // git branch -v gives: "  name  <hash>  <message>" or "* name  <hash>  <message>"
-  const raw = execSync(
-    "git branch --sort=-committerdate --format='%(refname:short)|%(committerdate:relative)|%(upstream:track)'",
+  const raw = execFileSync(
+    'git',
+    ['branch', '--sort=-committerdate', '--format=%(refname:short)|%(committerdate:relative)|%(upstream:track)'],
     { encoding: 'utf8' }
   );
 
@@ -83,7 +83,7 @@ function fetchBranches(): Branch[] {
 
 function deleteBranch(name: string): { ok: boolean; error?: string } {
   try {
-    execSync(`git branch -d "${name}"`, { encoding: 'utf8', stdio: 'pipe' });
+    execFileSync('git', ['branch', '-d', '--', name], { encoding: 'utf8', stdio: 'pipe' });
     return { ok: true };
   } catch (e: unknown) {
     // If -d fails (unmerged), try to give a clear error

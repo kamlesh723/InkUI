@@ -21,6 +21,8 @@
       ]
     },
     "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
     "allowJs": true,
     "resolveJsonModule": true,
     "isolatedModules": true
@@ -33,6 +35,7 @@
   ],
   "exclude": [
     "node_modules",
-    ".source"
+    ".source",
+    "server"
   ]
 }

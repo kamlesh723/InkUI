@@ -4,7 +4,6 @@
   "private": true,
   "scripts": {
     "build": "next build",
-    "postbuild": "npx pagefind --site .next/server/app --output-path public/pagefind",
     "dev": "next dev",
     "start": "next start",
     "test": "echo 'no tests for docs app'"

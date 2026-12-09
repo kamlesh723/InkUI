@@ -16,8 +16,8 @@ const ITEMS = [
     label: 'Spinner',
     accent: '#06B6D4',
     desc: 'Loading states with 4 animation styles',
-    code: `import { Spinner } from './components/spinner';
-import { darkTheme } from './components/core';
+    code: `import { Spinner } from './components/ui/spinner';
+import { darkTheme } from './components/ui/_core';
 
 export default function App() {
   return (
@@ -34,7 +34,7 @@ export default function App() {
     label: 'Table',
     accent: '#22C55E',
     desc: 'Generic typed data grids with auto column sizing',
-    code: `import { Table } from './components/table';
+    code: `import { Table, type TableColumn } from './components/ui/table';
 
 const processes = [
   { name: 'nginx', pid: 1234, status: 'running' },
@@ -42,8 +42,14 @@ const processes = [
   { name: 'redis', pid: 9012, status: 'stopped' },
 ];
 
+const columns: TableColumn<(typeof processes)[number]>[] = [
+  { key: 'name', header: 'Process' },
+  { key: 'pid', header: 'PID' },
+  { key: 'status', header: 'Status' },
+];
+
 export default function App() {
-  return <Table data={processes} />;
+  return <Table columns={columns} data={processes} />;
 }`,
   },
   {
@@ -51,19 +57,23 @@ export default function App() {
     label: 'Select',
     accent: '#A855F7',
     desc: 'Keyboard-navigable single-select menu',
-    code: `import { Select } from './components/select';
+    code: `import { Box, Text, useApp } from 'ink';
+import { Select } from './components/ui/select';
 
 export default function App() {
+  const { exit } = useApp();
   return (
-    <Select
-      label="Deploy target"
-      options={[
-        'development',
-        'staging',
-        'production',
-      ]}
-      onSelect={(env) => deploy(env)}
-    />
+    <Box flexDirection="column">
+      <Text>Deploy target</Text>
+      <Select
+        items={[
+          { label: 'Development', value: 'development' },
+          { label: 'Staging', value: 'staging' },
+          { label: 'Production', value: 'production' },
+        ]}
+        onSelect={() => exit()}
+      />
+    </Box>
   );
 }`,
   },
@@ -71,9 +81,9 @@ export default function App() {
     id: 'progress',
     label: 'Progress',
     accent: '#06B6D4',
-    desc: 'Determinate and indeterminate progress bars',
+    desc: 'Progress as a percentage',
     code: `import { useState, useEffect } from 'react';
-import { ProgressBar } from './components/progress-bar';
+import { ProgressBar } from './components/ui/progress-bar';
 
 export default function App() {
   const [progress, setProgress] = useState(0);
@@ -89,7 +99,6 @@ export default function App() {
   return (
     <ProgressBar
       value={progress}
-      total={100}
       label="Bundling assets"
       showPercent
     />
@@ -101,21 +110,21 @@ export default function App() {
     label: 'Toast',
     accent: '#22C55E',
     desc: 'Success, warning and error notifications',
-    code: `import { Toast } from './components/toast';
+    code: `import { Toast } from './components/ui/toast';
 
 export default function App() {
   return (
     <>
       <Toast
-        type="success"
+        variant="success"
         message="Deployed to production!"
       />
       <Toast
-        type="warning"
+        variant="warning"
         message="3 deprecated packages"
       />
       <Toast
-        type="error"
+        variant="error"
         message="TypeScript error in auth.ts"
       />
     </>
@@ -127,15 +136,15 @@ export default function App() {
     label: 'Badge',
     accent: '#EAB308',
     desc: 'Color-coded status labels',
-    code: `import { Badge } from './components/badge';
+    code: `import { Badge } from './components/ui/badge';
 
 export default function App() {
   return (
     <>
-      <Badge label="v2.1.0"   variant="success" />
-      <Badge label="beta"     variant="warning" />
-      <Badge label="archived" variant="error"   />
-      <Badge label="new"      variant="info"    />
+      <Badge variant="success">v2.1.0</Badge>
+      <Badge variant="warning">beta</Badge>
+      <Badge variant="error">archived</Badge>
+      <Badge variant="info">new</Badge>
     </>
   );
 }`,
@@ -359,7 +368,7 @@ export default function ComponentShowcase() {
               letterSpacing: '0.02em',
             }}
           >
-            $ npx inkui add &lt;component&gt;
+            $ npx @inkui-cli/inkui add &lt;component&gt;
           </div>
           <h2
             style={{

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Box, Text, useApp, useInput, useStdout } from 'ink';
-import { execSync } from 'node:child_process';
+import { execFileSync, type ExecFileSyncOptions } from 'node:child_process';
 import { KeyHint } from '@inkui-cli/key-hint';
 import { Panel } from '@inkui-cli/panel';
 import { darkTheme } from '@inkui-cli/core';
@@ -12,16 +12,16 @@ type Pane = 'list' | 'props';
 // ── Clipboard helper ──────────────────────────────────────────
 function copyToClipboard(text: string): boolean {
   try {
-    const safe = text.replace(/'/g, "'\\''");
+    const options: ExecFileSyncOptions = { input: text, stdio: ['pipe', 'ignore', 'ignore'] };
     if (process.platform === 'darwin') {
-      execSync(`printf '%s' '${safe}' | pbcopy`);
+      execFileSync('pbcopy', [], options);
     } else if (process.platform === 'win32') {
-      execSync(`echo ${text} | clip`);
+      execFileSync('clip.exe', [], options);
     } else {
       try {
-        execSync(`printf '%s' '${safe}' | xclip -selection clipboard 2>/dev/null`);
+        execFileSync('xclip', ['-selection', 'clipboard'], options);
       } catch {
-        execSync(`printf '%s' '${safe}' | xsel --clipboard 2>/dev/null`);
+        execFileSync('xsel', ['--clipboard', '--input'], options);
       }
     }
     return true;

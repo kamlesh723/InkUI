@@ -26,7 +26,7 @@ export const HelpCommand: React.FC = () => {
         <Text dimColor>    List all available components</Text>
 
         <Text>  <Text color="cyan" bold>inkui add {'<component>'}</Text></Text>
-        <Text dimColor>    Copy component source into ./components/ui/</Text>
+        <Text dimColor>    Copy source into ./components/ui/. Use --overwrite to replace component files.</Text>
 
         <Text>  <Text color="cyan" bold>inkui add --all</Text></Text>
         <Text dimColor>    Copy all components</Text>
@@ -40,10 +40,10 @@ export const HelpCommand: React.FC = () => {
 
       <Box flexDirection="column">
         <Text dimColor>Examples:</Text>
-        <Text dimColor>  npx inkui add spinner</Text>
-        <Text dimColor>  npx inkui add table</Text>
-        <Text dimColor>  npx inkui add --all</Text>
-        <Text dimColor>  npx inkui playground</Text>
+        <Text dimColor>  npx @inkui-cli/inkui add spinner</Text>
+        <Text dimColor>  npx @inkui-cli/inkui add table</Text>
+        <Text dimColor>  npx @inkui-cli/inkui add --all</Text>
+        <Text dimColor>  npx @inkui-cli/inkui playground</Text>
       </Box>
     </Box>
   );

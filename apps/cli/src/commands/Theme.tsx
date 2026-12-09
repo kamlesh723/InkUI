@@ -36,9 +36,9 @@ function cycleIndex(arr: unknown[], cur: number, dir: 1 | -1): number {
   return (cur + dir + arr.length) % arr.length;
 }
 
-function buildThemeFile(theme: InkUITheme): string {
+function buildThemeFile(theme: InkUITheme, coreImport: string): string {
   const colors = theme.colors;
-  return `import type { InkUITheme } from '@inkui-cli/core';
+  return `import type { InkUITheme } from '${coreImport}';
 
 export const customTheme: InkUITheme = {
   colors: {
@@ -116,8 +116,11 @@ export function ThemeCommand() {
   // ── Save logic ──────────────────────────────────────────────
   const doSave = useCallback(() => {
     const dest = join(process.cwd(), 'inkui.theme.ts');
+    const coreImport = existsSync(join(process.cwd(), 'components', 'ui', '_core.ts'))
+      ? './components/ui/_core.js'
+      : '@inkui-cli/core';
     try {
-      writeFileSync(dest, buildThemeFile(currentTheme), 'utf8');
+      writeFileSync(dest, buildThemeFile(currentTheme, coreImport), 'utf8');
       setStatus('saved');
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : String(e);

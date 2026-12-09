@@ -16,7 +16,7 @@ export default defineConfig({
   clean: true,
   // Bundle @inkui-cli/* workspace packages into the CLI binary so it is self-contained.
   // ink and react stay external — they are real runtime dependencies.
-  noExternal: [/@inkui\//],
+  noExternal: [/^@inkui-cli\//],
   external: ['react', 'ink'],
   // Inject package version at build time so the binary always reports the correct version
   // without needing to resolve package.json at runtime.

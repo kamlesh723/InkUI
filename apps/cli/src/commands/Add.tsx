@@ -4,13 +4,13 @@ import { Spinner } from '@inkui-cli/spinner';
 import { Badge } from '@inkui-cli/badge';
 import { darkTheme } from '@inkui-cli/core';
 import { copyFile, mkdir } from 'node:fs/promises';
+import { constants } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
-import { existsSync } from 'node:fs';
 import { REGISTRY, componentNames, pkgSrcDir } from '../registry.js';
 
 interface FileResult {
   name: string;
-  ok: boolean;
+  status: 'written' | 'kept' | 'failed';
   error?: string;
 }
 
@@ -25,12 +25,13 @@ interface ComponentResult {
 async function copyComponent(
   componentName: string,
   cwd: string,
+  overwrite: boolean,
 ): Promise<ComponentResult> {
   const entry   = REGISTRY[componentName];
   const uiDir   = join(cwd, 'components', 'ui');
   const destDir = join(uiDir, componentName);
 
-  if (!entry) {
+  if (!Object.hasOwn(REGISTRY, componentName)) {
     return {
       component: componentName,
       destDir,
@@ -41,41 +42,38 @@ async function copyComponent(
 
   const srcDir = pkgSrcDir(componentName);
 
-  if (!existsSync(srcDir)) {
+  try {
+    await mkdir(destDir, { recursive: true });
+    // Keep existing shared themes, even when replacing component files.
+    await copyFile(join(dirname(srcDir), '_core.ts'), join(uiDir, '_core.ts'), constants.COPYFILE_EXCL)
+      .catch((err: NodeJS.ErrnoException) => {
+        if (err.code !== 'EEXIST') throw err;
+      });
+  } catch (err) {
     return {
       component: componentName,
       destDir,
       files: [],
-      skipped: `source not found at ${srcDir} — run pnpm build first`,
+      skipped: err instanceof Error ? err.message : String(err),
     };
-  }
-
-  await mkdir(destDir, { recursive: true });
-
-  const registryRoot = dirname(srcDir);
-  // Copy _core.ts to the components/ui folder (it provides theme & tokens)
-  if (!existsSync(join(uiDir, '_core.ts'))) {
-    try {
-      await copyFile(join(registryRoot, '_core.ts'), join(uiDir, '_core.ts'));
-    } catch (err) {
-      return {
-        component: componentName,
-        destDir,
-        files: [],
-        skipped: `failed to copy _core.ts — ${err instanceof Error ? err.message : String(err)}`,
-      };
-    }
   }
 
   const files: FileResult[] = await Promise.all(
     entry.files.map(async (filename) => {
       try {
-        await copyFile(join(srcDir, filename), join(destDir, filename));
-        return { name: filename, ok: true };
+        await copyFile(
+          join(srcDir, filename),
+          join(destDir, filename),
+          overwrite ? 0 : constants.COPYFILE_EXCL,
+        );
+        return { name: filename, status: 'written' };
       } catch (err) {
+        if (!overwrite && (err as NodeJS.ErrnoException).code === 'EEXIST') {
+          return { name: filename, status: 'kept' };
+        }
         return {
           name: filename,
-          ok: false,
+          status: 'failed',
           error: err instanceof Error ? err.message : String(err),
         };
       }
@@ -109,7 +107,7 @@ const ResultBlock: React.FC<{ result: ComponentResult }> = ({ result }) => {
     );
   }
 
-  const allOk = result.files.every((f) => f.ok);
+  const allOk = result.files.every((f) => f.status !== 'failed');
 
   return (
     <Box flexDirection="column">
@@ -122,10 +120,9 @@ const ResultBlock: React.FC<{ result: ComponentResult }> = ({ result }) => {
       </Box>
       {result.files.map((f) => (
         <Box key={f.name} gap={1} marginLeft={2}>
-          <Text color={f.ok ? darkTheme.colors.success : darkTheme.colors.error}>
-            {f.ok ? '✔' : '✖'}
-          </Text>
-          <Text dimColor={!f.ok}>{f.name}</Text>
+          <Text>{f.name}</Text>
+          {f.status === 'kept' ? <Text dimColor>kept existing file</Text> : null}
+          {f.status === 'written' ? <Text color={darkTheme.colors.success}>✔</Text> : null}
           {f.error ? <Text color={darkTheme.colors.error}>{f.error}</Text> : null}
         </Box>
       ))}
@@ -138,25 +135,29 @@ const ResultBlock: React.FC<{ result: ComponentResult }> = ({ result }) => {
 export interface AddCommandProps {
   /** Component names or '--all' */
   targets: string[];
+  overwrite: boolean;
 }
 
 type Phase = 'running' | 'done';
 
-export const AddCommand: React.FC<AddCommandProps> = ({ targets }) => {
+export const AddCommand: React.FC<AddCommandProps> = ({ targets, overwrite }) => {
   const { exit } = useApp();
   const [phase, setPhase]     = useState<Phase>('running');
   const [results, setResults] = useState<ComponentResult[]>([]);
   const [current, setCurrent] = useState('');
 
   useEffect(() => {
-    const names = targets.includes('--all') ? componentNames : targets;
+    const names = targets.includes('--all') ? componentNames : [...new Set(targets)];
 
     (async () => {
       const out: ComponentResult[] = [];
       for (const name of names) {
         setCurrent(name);
-        const res = await copyComponent(name, process.cwd());
+        const res = await copyComponent(name, process.cwd(), overwrite);
         out.push(res);
+      }
+      if (out.some((r) => r.skipped || r.files.some((f) => f.status === 'failed'))) {
+        process.exitCode = 1;
       }
       setResults(out);
       setPhase('done');
@@ -169,7 +170,8 @@ export const AddCommand: React.FC<AddCommandProps> = ({ targets }) => {
     return () => clearTimeout(t);
   }, [phase, exit]);
 
-  const totalFiles = results.reduce((s, r) => s + r.files.filter((f) => f.ok).length, 0);
+  const totalFiles = results.reduce((s, r) => s + r.files.filter((f) => f.status === 'written').length, 0);
+  const failed = results.some((r) => r.skipped || r.files.some((f) => f.status === 'failed'));
 
   return (
     <Box flexDirection="column" gap={1}>
@@ -191,11 +193,11 @@ export const AddCommand: React.FC<AddCommandProps> = ({ targets }) => {
 
       {phase === 'done' ? (
         <Box flexDirection="column" marginTop={1}>
-          <Text color={darkTheme.colors.success}>
-            ✔ Done — {totalFiles} file{totalFiles !== 1 ? 's' : ''} added
+          <Text color={failed ? darkTheme.colors.error : darkTheme.colors.success}>
+            {failed ? 'Completed with errors' : 'Done'} — {totalFiles} component file{totalFiles !== 1 ? 's' : ''} written
           </Text>
           {results
-            .filter((r) => !r.skipped && r.files.some((f) => f.ok))
+            .filter((r) => !r.skipped && r.files.every((f) => f.status !== 'failed'))
             .map((r) => (
               <Text key={r.component} dimColor>
                 {'  '}import {'{ … }'} from &apos;{toRelDisplay(r.destDir)}&apos;

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
+import { KeyHint } from './index.js';
 
 describe('KeyHint', () => {
-  it('exports KeyHint component', async () => {
-    const mod = await import('./KeyHint.js');
-    expect(typeof mod.KeyHint).toBe('function');
+  it('exports KeyHint from the package entry point', () => {
+    expect(typeof KeyHint).toBe('function');
   });
 });

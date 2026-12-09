@@ -982,7 +982,7 @@ function MarkdownPreview() {
         <span style={{ color: '#5E7A96', fontStyle: 'italic' }}>Copy once, own forever.</span>
       </div>
       <div style={{ color: '#A855F7', marginBottom: 2 }}>## Install</div>
-      <div style={{ color: '#5E7A96', marginBottom: 2 }}>- Run <span style={{ color: '#22C55E' }}>`npx inkui add spinner`</span></div>
+      <div style={{ color: '#5E7A96', marginBottom: 2 }}>- Run <span style={{ color: '#22C55E' }}>`npx @inkui-cli/inkui add spinner`</span></div>
       <div style={{ color: '#5E7A96' }}>- Import from <span style={{ color: '#22C55E' }}>`./components/ui/spinner`</span></div>
     </div>
   );
@@ -1173,7 +1173,7 @@ function CopyBtn({ text }: { text: string }) {
 /* ── Main export ─────────────────────────────────────────────────── */
 export default function ComponentPreview({ id }: { id: string }) {
   const PreviewComp = PREVIEWS[id] ?? (() => <GenericPreview id={id} />);
-  const installCmd  = `npx inkui add ${id}`;
+  const installCmd  = `npx @inkui-cli/inkui add ${id}`;
 
   return (
     <div

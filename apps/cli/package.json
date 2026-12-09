@@ -17,7 +17,7 @@
     "demo": "tsx src/cli.tsx list",
     "demo:add": "tsx src/cli.tsx add spinner",
     "demo:playground": "tsx src/cli.tsx playground",
-    "test": "echo 'no tests for CLI app'"
+    "test": "node --test tests/add.test.mjs"
   },
   "dependencies": {
     "string-width": "^7.0.0",
@@ -42,6 +42,7 @@
     "@inkui-cli/key-hint": "workspace:*",
     "@inkui-cli/divider": "workspace:*",
     "@inkui-cli/header": "workspace:*",
+    "@types/node": "^20.0.0",
     "@types/react": "^19.0.0",
     "typescript": "^5.4.0",
     "tsup": "^8.0.0",

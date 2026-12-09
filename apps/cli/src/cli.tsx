@@ -15,13 +15,16 @@ switch (command) {
     render(<ListCommand />);
     break;
 
-  case 'add':
-    if (targets.length === 0) {
-      console.error('Usage: inkui add <component> [components...] | --all');
+  case 'add': {
+    const names = targets.filter((target) => target !== '--overwrite');
+    const hasAll = names.includes('--all');
+    if (names.length === 0 || (hasAll && names.length !== 1)) {
+      console.error('Usage: inkui add <component> [components...] [--overwrite] | inkui add --all [--overwrite]');
       process.exit(1);
     }
-    render(<AddCommand targets={targets} />);
+    render(<AddCommand targets={names} overwrite={targets.includes('--overwrite')} />);
     break;
+  }
 
   case 'playground':
     render(<PlaygroundCommand />);

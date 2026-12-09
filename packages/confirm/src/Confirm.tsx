@@ -9,6 +9,8 @@ export interface ConfirmProps {
   defaultValue?: boolean;
   onConfirm: () => void;
   onCancel?: () => void;
+  /** Whether this prompt captures keyboard input */
+  focus?: boolean;
   theme?: InkUITheme;
 }
 
@@ -17,6 +19,7 @@ export const Confirm: React.FC<ConfirmProps> = ({
   defaultValue = false,
   onConfirm,
   onCancel,
+  focus = true,
   theme = darkTheme,
 }) => {
   const { exit } = useApp();
@@ -41,7 +44,7 @@ export const Confirm: React.FC<ConfirmProps> = ({
     } else if (key.ctrl && input === 'c') {
       exit();
     }
-  });
+  }, { isActive: focus && answered === null });
 
   if (answered !== null) {
     return (
@@ -58,7 +61,7 @@ export const Confirm: React.FC<ConfirmProps> = ({
       <Text color={theme.colors.primary}>?</Text>
       <Text>{message}</Text>
       <Text dimColor>{hint}</Text>
-      <Text color={theme.colors.primary}>█</Text>
+      {focus && <Text color={theme.colors.primary}>█</Text>}
     </Box>
   );
 };

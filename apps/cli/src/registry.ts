@@ -77,7 +77,7 @@ export const REGISTRY: Record<string, RegistryEntry> = {
   panel: {
     description: 'Bordered panel with title — single, double, rounded, bold, ascii',
     files: ['Panel.tsx', 'index.ts'],
-    peerDeps: ['string-width'],
+    peerDeps: ['string-width@^7'],
   },
 
   // ── Layout ────────────────────────────────────────────────────────────────

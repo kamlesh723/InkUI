@@ -418,8 +418,6 @@ export default function App() {
       `│ Deploy tool             │\n` +
       `└─────────────────────────┘`,
   },
-];
-
   // ─── Phase 3A — Layout & Navigation ────────────────────────────────────────
 
   {
@@ -758,7 +756,7 @@ onDone(() => setStreaming(false));
 const md = \`
 # Getting Started
 
-Install with \\\`npx inkui add spinner\\\`.
+Install with \\\`npx @inkui-cli/inkui add spinner\\\`.
 
 > Copy once, own forever.
 

@@ -41,9 +41,9 @@ export const ListCommand: React.FC = () => {
 
       <Box flexDirection="column">
         <Text dimColor>Usage:</Text>
-        <Text>  <Text color="cyan">npx inkui add {'<component>'}</Text>  — copy component source into your project</Text>
-        <Text>  <Text color="cyan">npx inkui add --all</Text>            — copy all components</Text>
-        <Text>  <Text color="cyan">npx inkui list</Text>                 — show this list</Text>
+        <Text>  <Text color="cyan">npx @inkui-cli/inkui add {'<component>'}</Text>  — copy component source into your project</Text>
+        <Text>  <Text color="cyan">npx @inkui-cli/inkui add --all</Text>  — copy all components</Text>
+        <Text>  <Text color="cyan">npx @inkui-cli/inkui list</Text>  — show this list</Text>
       </Box>
     </Box>
   );

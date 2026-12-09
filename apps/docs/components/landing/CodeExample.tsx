@@ -1,19 +1,23 @@
 import { codeToHtml } from 'shiki';
 
-const code = `import { Select } from './components/ui/select'
+const code = `import { Box, Text, useApp } from 'ink';
+import { Select } from './components/ui/select';
 
 export default function Deploy() {
+  const { exit } = useApp();
   return (
-    <Select
-      label="Where to deploy?"
-      items={[
-        { label: 'AWS',     value: 'aws'     },
-        { label: 'Vercel',  value: 'vercel'  },
-        { label: 'Railway', value: 'railway' },
-      ]}
-      onSelect={(item) => deploy(item.value)}
-    />
-  )
+    <Box flexDirection="column">
+      <Text>Where to deploy?</Text>
+      <Select
+        items={[
+          { label: 'AWS', value: 'aws' },
+          { label: 'Vercel', value: 'vercel' },
+          { label: 'Railway', value: 'railway' },
+        ]}
+        onSelect={() => exit()}
+      />
+    </Box>
+  );
 }`;
 
 export default async function CodeExample() {
