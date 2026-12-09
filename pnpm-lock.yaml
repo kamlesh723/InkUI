@@ -84,6 +84,9 @@ importers:
       '@inkui-cli/toast':
         specifier: workspace:*
         version: link:../../packages/toast
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.39
       '@types/react':
         specifier: ^19.0.0
         version: 19.2.14

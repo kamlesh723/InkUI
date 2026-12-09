@@ -1,0 +1,52 @@
+---
+title: Panel and SplitPane
+description: Group terminal content with borders and arrange panes by flex ratio.
+---
+
+<ComponentPreview id="panel" />
+
+## Installation
+
+```bash
+npx @inkui-cli/inkui add panel
+npm install string-width@^7
+```
+
+## Usage
+
+```tsx
+import { Text } from 'ink';
+import { Panel, SplitPane } from './components/ui/panel';
+
+export default function App() {
+  return (
+    <Panel title="Project overview" width={55}>
+      <SplitPane sizes={[1, 2]} gap={2}>
+        <Text>Services</Text>
+        <Text>API and database online</Text>
+      </SplitPane>
+    </Panel>
+  );
+}
+```
+
+## Panel props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | | Text embedded in the top border |
+| `children` | `ReactNode` | | Panel content |
+| `borderStyle` | `BorderStyle` | `'rounded'` | Single, double, rounded, bold, or ASCII |
+| `width` | `number \| 'auto'` | `'auto'` | Width in terminal columns, including the borders |
+| `padding` | `number` | `1` | Horizontal padding on each side |
+| `borderColor` | `string` | Theme border color | Override for the border and its title |
+| `theme` | `InkUITheme` | `darkTheme` | Color theme |
+
+## SplitPane props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | Required | One pane per child |
+| `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | Arrange panes side by side or stack them |
+| `sizes` | `number[]` | Equal sizes | Flex ratios for the panes |
+| `gap` | `number` | `1` | Columns or rows between panes |

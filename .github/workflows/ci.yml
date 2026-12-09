@@ -49,4 +49,4 @@ jobs:
         run: pnpm turbo build --filter='./packages/*' --filter='./apps/docs' --filter='@inkui-cli/inkui'
 
       - name: Test
-        run: pnpm turbo test --filter='./packages/*'
+        run: pnpm turbo test --filter='./packages/*' --filter='@inkui-cli/inkui'

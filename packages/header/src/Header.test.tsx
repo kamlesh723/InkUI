@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
+import { Header } from './index.js';
 
 describe('Header', () => {
-  it('exports Header component', async () => {
-    const mod = await import('./Header.js');
-    expect(typeof mod.Header).toBe('function');
+  it('exports Header from the package entry point', () => {
+    expect(typeof Header).toBe('function');
   });
 });

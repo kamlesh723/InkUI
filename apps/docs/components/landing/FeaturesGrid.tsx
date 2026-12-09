@@ -58,7 +58,7 @@ const features: {
     iconColor: '#EF4444',
     iconRgb: '239,68,68',
     title: 'One Command Install',
-    body: "npx inkui add table — copies the component into your project. You own it from day one.",
+    body: "npx @inkui-cli/inkui add table — copies the component into your project. You own it from day one.",
   },
 ];
 

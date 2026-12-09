@@ -1,0 +1,67 @@
+# InkUI project tracker
+
+Last updated December 9, 2026.
+
+## Project map
+
+| Area | Where to start | What it does |
+| --- | --- | --- |
+| Terminal components | [packages](packages) | 32 component packages for input, feedback, layout, navigation, data and streaming. Panel also exports SplitPane. |
+| Shared code | [core](packages/core/src), [hooks](packages/hooks/src) | Theme and border tokens, focus management, key bindings, terminal size and async state. |
+| CLI | [apps/cli](apps/cli) | Lists and copies source, previews foundation components, and exports themes. The registry build copies package source and rewrites core imports to the generated `_core.ts`. |
+| Website | [apps/docs](apps/docs) | Next.js landing page, Fumadocs MDX, animated browser previews and a Fumadocs search endpoint. |
+| Examples | [demo](apps/demo), [git-tidy](apps/git-tidy), [inkui-sysmon](apps/inkui-sysmon) | GIF showcase and two composed terminal applications. |
+| Tooling | [CI and publish workflows](.github/workflows), [Turbo tasks](turbo.json), [Changesets](.changeset) | pnpm workspaces, tsup builds, tests, and npm releases. |
+
+I reviewed the public repository, the deployed landing page and component docs, and the open issue discussion. The audit fixes were carried from the downloaded snapshot onto `fix/inkui-maintenance`, based on GitHub `main`. [Maintenance branch](https://github.com/kamlesh723/InkUI/tree/fix/inkui-maintenance) · [Deployed website](https://inkui-lib.vercel.app) · [Issue #1](https://github.com/kamlesh723/InkUI/issues/1)
+
+## Completed in this pass
+
+- Made `inkui add` keep existing files by default, restore missing files on retry, and report failed installs with a nonzero exit code. Added `--overwrite` for intentional replacement of component files.
+- Corrected CLI bundling for the `@inkui-cli` scope and added copied component sources to the Turbo cache inputs. Added CLI integration tests to CI and staged a Changeset.
+- Updated clipboard and Git subprocesses to pass text and arguments directly. Updated theme export to use the copied core types when available and made the Confirm playground preview inactive.
+- Fixed duplicate shebangs that prevented both compiled showcase CLIs from starting.
+- Fixed the website’s install commands and landing-page examples, added the missing Panel and SplitPane docs, and updated the README and fresh-project instructions.
+- Removed the unused Pagefind build step. The site serves Fumadocs search through `/api/search`. Restored Next.js type validation for the website and excluded the standalone PTY prototype, which has no configured app entry point or dependencies.
+- Updated five export smoke tests to check the package entry points without timing a lazy import inside the test.
+
+## Verification
+
+- Installed the pinned workspace dependencies with a frozen lockfile on Windows using Node 22.
+- Passed the full workspace build and test pipeline with 74 successful Turbo tasks, including 169 package tests and three CLI integration tests. Checked the CLI with TypeScript separately.
+- Ran `inkui add --all` in a clean consumer directory and type-checked all 33 registry entries and eight website examples against the generated source.
+- Ran the CLI integration tests for fresh installs, preserving edits, restoring missing files, explicit replacement and failure exit codes. The npm pack dry run included the executable and registry.
+- Checked the local production site's homepage, Panel reference and search results for SplitPane over HTTP. Both rebuilt showcase CLIs started successfully.
+
+## Maintenance backlog
+
+- [ ] Review the maintenance pull request and confirm CI before publishing.
+- [ ] Run a clean packed-install check in CI on Windows and Linux, then verify ESM and CJS consumption of the standalone component packages on the supported Node versions.
+- [ ] Harden keyboard and state handling. Start with DataTable after search shrinks its pages, ScrollArea after its children shrink, and JSONViewer when focus moves beyond `maxHeight`.
+- [ ] Add interactive regressions for keyboard focus, multi-character paste, narrow terminals, and Unicode display width. Current tests lean heavily on static render checks.
+- [ ] Keep the registry, docs navigation, website cards, and terminal playground in sync. Document the four hooks and decide which examples from the playground should expand next.
+- [ ] Resolve the standalone PTY prototype and review large-input performance in DiffView. Keep any future PTY integration separate from the hosted browser previews.
+- [ ] Track the contributor PR for the InkUI Agent Skill. The issue discussion clarifies that the request is for Agent Skills, and the maintainer has invited a PR. [Issue #1 discussion](https://github.com/kamlesh723/InkUI/issues/1#issuecomment-7477356522)
+
+## Component roadmap
+
+| Order | Component | First release |
+| --- | --- | --- |
+| 1 | **LogView** | Display appended, severity-labeled entries with pause/resume tailing, a bounded history and keyboard navigation. Demo it with simulated build output. |
+| 2 | **TaskList** | Show parallel jobs, each with its own state, elapsed time, and optional detail. Demo concurrent package builds. |
+| 3 | **CommandPalette** | Search actions by label and keywords, show shortcut hints, skip disabled actions, and invoke the selected action. |
+| 4 | **MessageList** | Validate the API first with a documented recipe using StreamingText, Markdown and CodeBlock. Extract a component when the recipe exposes a reusable message and scrolling model. |
+
+For each new component, add its package exports, copy registry entry, test, terminal demo, MDX page, and website navigation. Run the CLI against an empty consumer project and check that the copied example runs.
+
+## Working commands
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+pnpm --filter @inkui-cli/docs dev
+pnpm --filter @inkui-cli/inkui demo
+```
+
+The workspace pins pnpm 10.33.0 and CI runs Node 20. On Windows, use `pnpm.cmd` if PowerShell blocks the `pnpm.ps1` shim. Update this file after each pass with checks run and any remaining release work.

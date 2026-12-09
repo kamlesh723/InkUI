@@ -297,7 +297,7 @@ const PROJECTS = [
     components: ['Header', 'Spinner', 'StatusIndicator', 'ProgressBar', 'Toast'],
     accent: '#06B6D4',
     accentRgb: '6,182,212',
-    install: 'npx inkui add spinner status-indicator progress-bar toast header',
+    install: 'npx @inkui-cli/inkui add spinner status-indicator progress-bar toast header',
     Preview: DeployKitPreview,
   },
   {
@@ -308,7 +308,7 @@ const PROJECTS = [
     components: ['Spinner', 'Table', 'Badge', 'Confirm', 'KeyHint'],
     accent: '#A855F7',
     accentRgb: '168,85,247',
-    install: 'npx inkui add spinner table badge confirm key-hint',
+    install: 'npx @inkui-cli/inkui add spinner table badge confirm key-hint',
     Preview: AuditShieldPreview,
   },
   {
@@ -319,7 +319,7 @@ const PROJECTS = [
     components: ['Header', 'StatusIndicator', 'LoadingBar', 'Table', 'KeyHint'],
     accent: '#22C55E',
     accentRgb: '34,197,94',
-    install: 'npx inkui add header status-indicator loading-bar table key-hint',
+    install: 'npx @inkui-cli/inkui add header status-indicator loading-bar table key-hint',
     Preview: DevDashPreview,
   },
 ];
@@ -526,7 +526,7 @@ export default function BuiltWithInkUI() {
           <div style={{ marginTop: 12, color: '#5E7A96', fontSize: '0.78rem' }}>
             — built with{' '}
             <code style={{ color: '#06B6D4', fontFamily: 'var(--font-geist-mono, monospace)', background: 'rgba(6,182,212,0.08)', padding: '1px 6px', borderRadius: 3 }}>
-              npx inkui add
+              npx @inkui-cli/inkui add
             </code>
           </div>
         </div>

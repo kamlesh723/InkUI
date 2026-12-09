@@ -8,7 +8,7 @@ description: All inkui CLI commands and options.
 Add one or more components to your project.
 
 ```bash
-npx @inkui-cli/inkui add <component> [components...]
+npx @inkui-cli/inkui add <component> [components...] [--overwrite]
 ```
 
 ### Examples
@@ -20,7 +20,7 @@ npx @inkui-cli/inkui add spinner
 # Add multiple at once
 npx @inkui-cli/inkui add spinner table select dialog
 
-# Add all 32 components at once
+# Add all components and the hooks package
 npx @inkui-cli/inkui add --all
 ```
 
@@ -38,6 +38,8 @@ Running `npx @inkui-cli/inkui add spinner` copies:
 
 Components import from the shared `_core.ts` file that is automatically copied alongside them. You own all of it — modify freely.
 
+Running `add` again fills in missing files and keeps edits to existing files. Pass `--overwrite` to replace the requested component files. The shared `_core.ts` keeps your theme edits.
+
 ## inkui list
 
 List all available components in a table:
@@ -48,7 +50,7 @@ npx @inkui-cli/inkui list
 
 ## inkui playground
 
-Interactive component browser — live preview every component in your terminal:
+Browse and preview the foundation components in your terminal:
 
 ```bash
 npx @inkui-cli/inkui playground

@@ -8,7 +8,7 @@ type Line =
   | { type: 'table' }
   | { type: 'blank' };
 
-const CMD = 'npx inkui add table';
+const CMD = 'npx @inkui-cli/inkui add table';
 
 const SEQUENCE: Line[] = [
   { type: 'cmd', text: CMD },

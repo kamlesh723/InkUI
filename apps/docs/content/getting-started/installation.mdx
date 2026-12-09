@@ -42,22 +42,25 @@ import { Spinner } from '@inkui-cli/spinner';
 All components require these in your project:
 
 ```bash
-npm install ink react
+npm install ink@^6 react@^19
 npm install -D @types/react typescript
 ```
+
+Copied Panel and SplitPane source also requires `npm install string-width@^7`.
 
 ## Project setup (if starting fresh)
 
 ```bash
 mkdir my-cli && cd my-cli
 npm init -y
-npm install ink react
+npm pkg set type=module
+npm install ink@^6 react@^19
 npm install -D typescript @types/react tsx
 
 npx @inkui-cli/inkui add spinner table select
 ```
 
-Create `src/app.tsx`:
+Create `app.tsx` in the project root:
 
 ```tsx
 import React from 'react';
@@ -74,5 +77,5 @@ render(<App />);
 Run with:
 
 ```bash
-npx tsx src/app.tsx
+npx tsx app.tsx
 ```

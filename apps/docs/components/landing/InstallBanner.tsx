@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
-const CMD = 'npx inkui add spinner table select';
+const CMD = 'npx @inkui-cli/inkui add spinner table select';
 
 export default function InstallBanner() {
   const [copied, setCopied] = useState(false);

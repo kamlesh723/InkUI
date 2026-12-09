@@ -56,7 +56,7 @@ import { Spinner } from './components/ui/spinner';
 <Spinner label="Deploying to production..." type="arc" />
 ```
 
-That's it. No new `node_modules` entry. No version drift. No surprise breaking changes. **Just code you own and can change.**
+The CLI copies the component into your project. You can edit it alongside your application code.
 
 ---
 
@@ -76,11 +76,13 @@ npx @inkui-cli/inkui add badge progress-bar table
 npx @inkui-cli/inkui add --all
 ```
 
-Your project only needs two peer deps:
+Install the React and Ink versions used by the components:
 
 ```bash
-npm install ink react
+npm install ink@^6 react@^19
 ```
+
+Copied Panel and SplitPane source additionally needs `npm install string-width@^7`.
 
 ---
 
@@ -159,7 +161,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 
 ## API reference
 
-Full prop tables for all 32 components are at **[inkui-lib.vercel.app/docs/components](https://inkui-lib.vercel.app/docs/components)**.
+Browse the component reference in the [docs sidebar](https://inkui-lib.vercel.app/docs/components/spinner).
 
 Quick reference for the original 16 components is below. For Phase 3 components, see the docs site.
 
@@ -482,6 +484,7 @@ Keys: `y/Y` confirm · `n/N/Esc` cancel · `Enter` use default.
 | `defaultValue` | `boolean` | `false` | `true` = Y default, `false` = N default |
 | `onConfirm` | `() => void` | *required* | Called on confirmation |
 | `onCancel` | `() => void` | — | Called on cancellation |
+| `focus` | `boolean` | `true` | Whether the prompt captures keyboard input |
 | `theme` | `InkUITheme` | `darkTheme` | Color theme |
 
 ---
@@ -608,7 +611,7 @@ Run `npx @inkui-cli/inkui theme` for an interactive visual theme builder in the 
 | Ink | `^6.0.0` |
 | TypeScript | `^5.4.0` *(recommended)* |
 
-InkUI components are peer-dep free — your project supplies React and Ink.
+Your project supplies React and Ink.
 
 ---
 
@@ -619,11 +622,10 @@ npx @inkui-cli/inkui add table
 ```
 
 1. Looks up `table` in the built-in registry
-2. Reads `Table.tsx` + `index.ts` from the InkUI source
-3. Writes them into `./components/ui/table/` in **your project**
-4. You get TypeScript source, not a compiled artifact
+2. Reads `Table.tsx` and `index.ts` from the CLI's bundled registry
+3. Writes the source into `./components/ui/table/` and creates `./components/ui/_core.ts` if needed
 
-When a better version ships later, you can diff and cherry-pick exactly what you want. No forced upgrades.
+Running `add` again fills in missing files and keeps existing files. To replace a component's files, run `npx @inkui-cli/inkui add table --overwrite`. The shared `_core.ts` keeps your theme edits.
 
 ---
 
@@ -631,7 +633,7 @@ When a better version ships later, you can diff and cherry-pick exactly what you
 
 ```bash
 # Clone
-git clone https://github.com/kamlesh723/InkUI.git && cd inkui
+git clone https://github.com/kamlesh723/InkUI.git && cd InkUI
 
 # Install (pnpm required)
 pnpm install

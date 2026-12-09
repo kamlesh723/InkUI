@@ -100,7 +100,7 @@ export default function OGImage() {
           }}
         >
           <span style={{ color: '#71717A', fontSize: 20 }}>$</span>
-          <span style={{ color: '#06B6D4', fontSize: 20 }}>npx inkui add spinner table select</span>
+          <span style={{ color: '#06B6D4', fontSize: 20 }}>npx @inkui-cli/inkui add spinner table select</span>
         </div>
 
         {/* Badge row */}
