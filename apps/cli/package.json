@@ -1,6 +1,6 @@
 {
   "name": "@inkui-cli/inkui",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "type": "module",
   "description": "shadcn-style CLI installer for InkUI terminal components",
   "repository": {
