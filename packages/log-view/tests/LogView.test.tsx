@@ -1,4 +1,5 @@
 import React from 'react';
+import { stripVTControlCharacters } from 'node:util';
 import { cleanup, render } from 'ink-testing-library';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { LogView, type LogEntry } from '../src/index.js';
@@ -19,7 +20,7 @@ describe('LogView', () => {
 
     const next = [...entries, { id: 7, message: 'build finished', level: 'success' } as const];
     rerender(<LogView entries={next} height={2} maxEntries={3} focus={false} />);
-    await vi.waitFor(() => expect(lastFrame()).toContain('SUCCESS build finished'));
+    await vi.waitFor(() => expect(stripVTControlCharacters(lastFrame() ?? '')).toContain('SUCCESS build finished'));
     expect(lastFrame()).not.toContain('build step 5');
     expect(lastFrame()).toContain('Following');
   });
@@ -64,13 +65,14 @@ describe('LogView', () => {
 
   test('renders level labels and normalizes terminal escapes, newlines and tabs to one row', () => {
     const { lastFrame } = render(<LogView entries={[
-      { id: 'warn', level: 'warn', message: '\x1b[31mretry\x1b[0m\nnext\tstep' },
+      { id: 'warn', level: 'warn', message: '\x1b[35mretry\x1b[0m\nnext\tstep' },
       { id: 'error', level: 'error', message: 'no result' },
     ]} focus={false} />);
-    expect(lastFrame()).toMatch(/WARN\s+retry next step/);
-    expect(lastFrame()).toMatch(/ERROR\s+no result/);
-    expect(lastFrame()).not.toContain('[31m');
-    expect(lastFrame()?.split('\n')).toHaveLength(3);
+    const frame = stripVTControlCharacters(lastFrame() ?? '');
+    expect(frame).toMatch(/WARN\s+retry next step/);
+    expect(frame).toMatch(/ERROR\s+no result/);
+    expect(lastFrame()).not.toContain('\x1b[35m');
+    expect(frame.split('\n')).toHaveLength(3);
   });
 
   test('displays an empty state and supports starting paused without grabbing focus', async () => {
