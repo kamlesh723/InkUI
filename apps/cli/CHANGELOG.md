@@ -1,5 +1,11 @@
 # @inkui-cli/cli
 
+## 0.6.0
+
+### Minor Changes
+
+- ccf8fea: Add LogView to the installer and playground. Copy it with `inkui add log-view` to display streaming logs with severity labels, pause and resume tailing, and navigate a bounded history.
+
 ## 0.5.1
 
 ### Patch Changes
