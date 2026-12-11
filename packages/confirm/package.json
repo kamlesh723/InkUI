@@ -1,6 +1,11 @@
 {
   "name": "@inkui-cli/confirm",
   "version": "0.1.2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kamlesh723/InkUI.git",
+    "directory": "packages/confirm"
+  },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
