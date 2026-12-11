@@ -81,6 +81,10 @@ export const REGISTRY: Record<string, RegistryEntry> = {
   },
 
   // ── Layout ────────────────────────────────────────────────────────────────
+  'log-view': {
+    description: 'Live logs with severity labels, pause/resume, and bounded scrollback',
+    files: ['LogView.tsx', 'index.ts'],
+  },
   'scroll-area': {
     description: 'Scrollable content region with visible scrollbar',
     files: ['ScrollArea.tsx', 'index.ts'],

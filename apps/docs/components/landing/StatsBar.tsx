@@ -2,7 +2,7 @@
 
 export default function StatsBar() {
   const stats = [
-    '32+ Components',
+    '33 Components',
     '33 npm packages',
     'TypeScript',
     'MIT License',

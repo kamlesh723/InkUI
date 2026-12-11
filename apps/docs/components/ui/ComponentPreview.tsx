@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { Copy, Check, Eye } from 'lucide-react';
+import LogViewPreview from './LogViewPreview';
 
 /* ── Animated preview atoms ──────────────────────────────────────── */
 const DOTS = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
@@ -1117,6 +1118,7 @@ const PREVIEWS: Record<string, () => React.ReactElement> = {
   panel:              PanelPreview,
   // Phase 3A — Layout & Navigation
   'scroll-area':      ScrollAreaPreview,
+  'log-view':         LogViewPreview,
   tabs:               TabsPreview,
   accordion:          AccordionPreview,
   // Phase 3B — AI-Era

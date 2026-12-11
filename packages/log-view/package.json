@@ -1,0 +1,43 @@
+{
+  "name": "@inkui-cli/log-view",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bounded terminal log viewport with severity labels and live tailing",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kamlesh723/InkUI.git",
+    "directory": "packages/log-view"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "demo": "tsx demo/index.tsx"
+  },
+  "dependencies": {
+    "@inkui-cli/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "ink": "^6.0.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "ink": "^6.0.0",
+    "ink-testing-library": "^4.0.0",
+    "react": "^19.0.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^3.0.0"
+  }
+}

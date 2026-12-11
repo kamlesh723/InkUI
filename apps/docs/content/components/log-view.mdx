@@ -1,0 +1,62 @@
+---
+title: LogView
+description: Follow streaming logs, pause on an entry, and scroll through bounded history.
+---
+
+LogView displays build, test, or deployment output with severity labels. It starts at the newest entry and keeps following as you append logs. Pause to read earlier output while the stream continues.
+
+<ComponentPreview id="log-view" />
+
+## Installation
+
+LogView is available in installer version 0.6.0 and later.
+
+```bash
+npx @inkui-cli/inkui add log-view
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { LogView, type LogEntry } from './components/ui/log-view';
+
+const entries: LogEntry[] = [
+  { id: 1, level: 'info', message: 'Building workspace packages' },
+  { id: 2, level: 'warn', message: 'Using fallback fonts for docs examples' },
+  { id: 3, level: 'success', message: 'Build completed' },
+];
+
+render(<LogView entries={entries} height={6} maxEntries={200} />);
+```
+
+Pass entries in oldest-to-newest order and give each entry a stable, unique ID. Add entries to your React state as your log source emits them. Keep the source array bounded too if you want to limit memory use. `maxEntries` limits the entries LogView displays and lets users scroll through.
+
+While paused, LogView keeps the top row anchored as the history changes. If that entry expires from the retained history, the view moves to the oldest retained entry. Each message fits on one terminal row. LogView removes terminal escape sequences, flattens line breaks, and truncates long rows at the terminal width.
+
+## Keyboard controls
+
+| Key | Action |
+| --- | --- |
+| `Space` | Pause or jump to the newest entry and resume |
+| `↑` / `k` | Pause and scroll up one row |
+| `↓` / `j` | Scroll down one row while paused |
+| `Page Up` / `Page Down` | Scroll one viewport at a time. Page Up pauses tailing. |
+| `Home` / `g` | Pause and jump to the oldest retained entry |
+| `End` / `G` | Jump to the newest entry and resume |
+
+Use `focus={false}` when a different component should receive keyboard input.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `entries` | `readonly LogEntry[]` | Required | Entries in chronological order |
+| `height` | `number` | `8` | Maximum visible entries, plus one status line |
+| `maxEntries` | `number` | `200` | Maximum entries available in scrollback |
+| `defaultFollow` | `boolean` | `true` | Start at the tail or start paused at the beginning |
+| `focus` | `boolean` | `true` | Handle keyboard input when the terminal supports it |
+| `theme` | `InkUITheme` | `darkTheme` | Colors for the severity labels, message, and status |
+
+A `LogEntry` has an `id` (string or number), a `message` (string), and an optional `level`. Levels are `debug`, `info`, `success`, `warn`, and `error`. Entries without a level use `info`.

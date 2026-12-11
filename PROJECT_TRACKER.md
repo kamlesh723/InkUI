@@ -1,12 +1,12 @@
 # InkUI project tracker
 
-Last updated December 9, 2026.
+Last updated December 12, 2026.
 
 ## Project map
 
 | Area | Where to start | What it does |
 | --- | --- | --- |
-| Terminal components | [packages](packages) | 32 component packages for input, feedback, layout, navigation, data and streaming. Panel also exports SplitPane. |
+| Terminal components | [packages](packages) | 33 component packages for input, feedback, layout, navigation, data and streaming. Panel also exports SplitPane. |
 | Shared code | [core](packages/core/src), [hooks](packages/hooks/src) | Theme and border tokens, focus management, key bindings, terminal size and async state. |
 | CLI | [apps/cli](apps/cli) | Lists and copies source, previews foundation components, and exports themes. The registry build copies package source and rewrites core imports to the generated `_core.ts`. |
 | Website | [apps/docs](apps/docs) | Next.js landing page, Fumadocs MDX, animated browser previews and a Fumadocs search endpoint. |
@@ -15,7 +15,14 @@ Last updated December 9, 2026.
 
 I reviewed the public repository, the deployed landing page and component docs, and the open issue discussion. The audit fixes were carried from the downloaded snapshot onto `fix/inkui-maintenance`, based on GitHub `main`. [Maintenance branch](https://github.com/kamlesh723/InkUI/tree/fix/inkui-maintenance) · [Deployed website](https://inkui-lib.vercel.app) · [Issue #1](https://github.com/kamlesh723/InkUI/issues/1)
 
-## Completed in this pass
+## LogView
+
+- Implemented severity labels, bounded scrollback, and keyboard navigation. Pausing anchors the viewport by entry ID so new log messages do not shift the visible rows.
+- Added LogView to the installer registry, terminal playground, simulated build demo, docs navigation, and landing-page showcase. [Component source](packages/log-view/src/LogView.tsx) · [Reference](apps/docs/content/components/log-view.mdx)
+- Added a Changeset for the installer release. The workspace package is private until it can be published and configured as a standalone npm package.
+- Passed the workspace build and tests, including five LogView tests. Verified that the built CLI can copy LogView and that the copied docs example type-checks and runs with piped input. Checked the production docs build's homepage, LogView reference, and search results.
+
+## Maintenance audit
 
 - Made `inkui add` keep existing files by default, restore missing files on retry, and report failed installs with a nonzero exit code. Added `--overwrite` for intentional replacement of component files.
 - Corrected CLI bundling for the `@inkui-cli` scope and added copied component sources to the Turbo cache inputs. Added CLI integration tests to CI and staged a Changeset.
@@ -36,7 +43,8 @@ I reviewed the public repository, the deployed landing page and component docs, 
 ## Maintenance backlog
 
 - [x] Merge the maintenance changes and verify main-branch CI and the production deploy. [Maintenance PR](https://github.com/kamlesh723/InkUI/pull/2)
-- [ ] Enable npm trusted publishing for `@inkui-cli/inkui` and `@inkui-cli/confirm`, then verify the pending versions from the release PR. [Release PR](https://github.com/kamlesh723/InkUI/pull/3)
+- [x] Enable npm trusted publishing and verify `@inkui-cli/inkui@0.5.1` and `@inkui-cli/confirm@0.1.2`. [Publish run](https://github.com/kamlesh723/InkUI/actions/runs/48808587553)
+- [ ] Publish the installer release that carries LogView, then verify that `npx @inkui-cli/inkui add log-view` works against npm.
 - [ ] Before releasing other existing packages, add their repository metadata and authorize `kamlesh723/InkUI` and `publish.yml` in each package's npm trusted-publisher settings. [npm setup guide](https://docs.npmjs.com/trusted-publishers/)
 - [ ] Run a clean packed-install check in CI on Windows and Linux, then verify ESM and CJS consumption of the standalone component packages on the supported Node versions.
 - [ ] Harden keyboard and state handling. Start with DataTable after search shrinks its pages, ScrollArea after its children shrink, and JSONViewer when focus moves beyond `maxHeight`.
@@ -49,10 +57,9 @@ I reviewed the public repository, the deployed landing page and component docs, 
 
 | Order | Component | First release |
 | --- | --- | --- |
-| 1 | **LogView** | Display appended, severity-labeled entries with pause/resume tailing, a bounded history and keyboard navigation. Demo it with simulated build output. |
-| 2 | **TaskList** | Show parallel jobs, each with its own state, elapsed time, and optional detail. Demo concurrent package builds. |
-| 3 | **CommandPalette** | Search actions by label and keywords, show shortcut hints, skip disabled actions, and invoke the selected action. |
-| 4 | **MessageList** | Validate the API first with a documented recipe using StreamingText, Markdown and CodeBlock. Extract a component when the recipe exposes a reusable message and scrolling model. |
+| 1 | **TaskList** | Show parallel jobs, each with its own state, elapsed time, and optional detail. Demo concurrent package builds. |
+| 2 | **CommandPalette** | Search actions by label and keywords, show shortcut hints, skip disabled actions, and invoke the selected action. |
+| 3 | **MessageList** | Validate the API first with a documented recipe using StreamingText, Markdown and CodeBlock. Extract a component when the recipe exposes a reusable message and scrolling model. |
 
 For each new component, add its package exports, copy registry entry, test, terminal demo, MDX page, and website navigation. Run the CLI against an empty consumer project and check that the copied example runs.
 

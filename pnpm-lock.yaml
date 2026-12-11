@@ -57,6 +57,9 @@ importers:
       '@inkui-cli/loading-bar':
         specifier: workspace:*
         version: link:../../packages/loading-bar
+      '@inkui-cli/log-view':
+        specifier: workspace:*
+        version: link:../../packages/log-view
       '@inkui-cli/multi-select':
         specifier: workspace:*
         version: link:../../packages/multi-select
@@ -749,6 +752,40 @@ importers:
       vitest:
         specifier: ^2.0.0
         version: 2.1.9(@types/node@20.19.39)(lightningcss@1.32.0)
+
+  packages/log-view:
+    dependencies:
+      '@inkui-cli/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.39
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.2.14
+      ink:
+        specifier: ^6.0.0
+        version: 6.8.0(@types/react@19.2.14)(react@19.2.4)
+      ink-testing-library:
+        specifier: ^4.0.0
+        version: 4.0.0(@types/react@19.2.14)
+      react:
+        specifier: ^19.0.0
+        version: 19.2.4
+      tsup:
+        specifier: ^8.0.0
+        version: 8.5.1(jiti@2.6.1)(postcss@8.5.8)(tsx@4.21.0)(typescript@5.9.3)
+      tsx:
+        specifier: ^4.0.0
+        version: 4.21.0
+      typescript:
+        specifier: ^5.4.0
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.0
+        version: 3.2.4(@types/debug@4.1.13)(@types/node@20.19.39)(lightningcss@1.32.0)
 
   packages/markdown:
     devDependencies:
