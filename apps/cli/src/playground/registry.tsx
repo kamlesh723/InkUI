@@ -16,6 +16,7 @@ import { KeyHint } from '@inkui-cli/key-hint';
 import { Divider } from '@inkui-cli/divider';
 import { Header } from '@inkui-cli/header';
 import { Panel } from '@inkui-cli/panel';
+import { LogView, type LogEntry } from '@inkui-cli/log-view';
 import { darkTheme } from '@inkui-cli/core';
 
 export interface PropDef {
@@ -34,6 +35,13 @@ export interface ComponentDef {
   render: (props: Record<string, string | boolean>) => React.ReactNode;
   code: (props: Record<string, string | boolean>) => string;
 }
+
+const buildLogs: LogEntry[] = [
+  { id: 1, message: 'Resolving dependencies' },
+  { id: 2, level: 'warn', message: 'Using cached assets' },
+  { id: 3, message: 'Building bundles' },
+  { id: 4, level: 'success', message: 'Build completed' },
+];
 
 // ── Helper: format prop for JSX code string ──────────────────
 function fmtProp(name: string, val: string | boolean): string {
@@ -559,6 +567,28 @@ export const registry: ComponentDef[] = [
     code: (p) =>
       `import { Panel } from './components/ui/panel';\n\n` +
       `<Panel\n${fmtProp('title', p.title)}\n${fmtProp('borderStyle', p.borderStyle)}\n>\n  <Text>Content here</Text>\n</Panel>`,
+  },
+  {
+    name: 'LogView',
+    pkg: 'log-view',
+    description: 'Bounded build logs with severity labels and live tailing',
+    props: [
+      {
+        name: 'defaultFollow',
+        type: 'boolean',
+        default: true,
+        description: 'Start at the newest entry',
+      },
+    ],
+    render: (p) => (
+      <LogView entries={buildLogs} height={3} defaultFollow={Boolean(p.defaultFollow)} focus={false} />
+    ),
+    code: (p) =>
+      `import { LogView, type LogEntry } from './components/ui/log-view';\n\n` +
+      `const entries: LogEntry[] = [\n` +
+      `  { id: 1, message: 'Building bundles' },\n` +
+      `  { id: 2, level: 'success', message: 'Build completed' },\n` +
+      `];\n\n<LogView entries={entries} height={3} defaultFollow={${p.defaultFollow}} />`,
   },
 ];
 

@@ -32,6 +32,7 @@
   "devDependencies": {
     "@inkui-cli/core": "workspace:*",
     "@inkui-cli/panel": "workspace:*",
+    "@inkui-cli/log-view": "workspace:*",
     "@inkui-cli/spinner": "workspace:*",
     "@inkui-cli/badge": "workspace:*",
     "@inkui-cli/progress-bar": "workspace:*",

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { Copy, Check } from 'lucide-react';
+import LogViewPreview from '@/components/ui/LogViewPreview';
 
 // ── Animated preview data ──────────────────────────────────────────────────
 
@@ -149,6 +150,23 @@ export default function App() {
   );
 }`,
   },
+  {
+    id: 'log-view',
+    label: 'LogView',
+    accent: '#4ADE80',
+    desc: 'Tail build output or pause to read earlier entries',
+    code: `import { LogView, type LogEntry } from './components/ui/log-view';
+
+const entries: LogEntry[] = [
+  { id: 1, message: 'Building workspace packages' },
+  { id: 2, level: 'warn', message: 'Using cached assets' },
+  { id: 3, level: 'success', message: 'Build completed' },
+];
+
+export default function App() {
+  return <LogView entries={entries} height={4} maxEntries={100} />;
+}`,
+  },
 ];
 
 // ── Animated preview components ────────────────────────────────────────────
@@ -287,6 +305,7 @@ const PREVIEWS: Record<string, () => React.ReactElement> = {
   progress: ProgressPreview,
   toast:   ToastPreview,
   badge:   BadgePreview,
+  'log-view': LogViewPreview,
 };
 
 // ── Copy button ─────────────────────────────────────────────────────────────
@@ -515,7 +534,7 @@ export default function ComponentShowcase() {
         {/* ── Browse all link ─── */}
         <div style={{ textAlign: 'center', marginTop: 28 }}>
           <a
-            href="/docs/components/spinner"
+            href={activeId === 'log-view' ? '/docs/components/log-view' : '/docs/components/spinner'}
             style={{
               color: '#06B6D4',
               fontSize: '0.875rem',
@@ -528,7 +547,7 @@ export default function ComponentShowcase() {
               transition: 'opacity 0.15s',
             }}
           >
-            Browse all 32 components →
+            {activeId === 'log-view' ? 'View LogView documentation →' : 'Browse all 33 components →'}
           </a>
         </div>
       </div>

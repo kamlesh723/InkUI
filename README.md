@@ -94,7 +94,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 
 ## Components
 
-**32 components across 4 phases.**
+**33 components, plus four terminal hooks.**
 
 ### Phase 1 & 2 — Foundations
 
@@ -122,6 +122,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 | Component | What it does | Install |
 |---|---|---|
 | **ScrollArea** | Scrollable region with visible scrollbar, keyboard nav (`↑↓ g G`) | `npx @inkui-cli/inkui add scroll-area` |
+| **LogView** | Follow build logs with severity labels, pause/resume, and bounded scrollback | `npx @inkui-cli/inkui add log-view` |
 | **Tabs** | Tab panels — `underline` `boxed` `pills`, badge counts, disabled tabs | `npx @inkui-cli/inkui add tabs` |
 | **Accordion** | Expand/collapse sections, single or multiple open, keyboard nav | `npx @inkui-cli/inkui add accordion` |
 
