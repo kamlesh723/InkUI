@@ -3,6 +3,11 @@
   "version": "0.5.1",
   "type": "module",
   "description": "shadcn-style CLI installer for InkUI terminal components",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kamlesh723/InkUI.git",
+    "directory": "apps/cli"
+  },
   "files": [
     "dist",
     "registry"

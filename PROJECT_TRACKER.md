@@ -35,7 +35,9 @@ I reviewed the public repository, the deployed landing page and component docs, 
 
 ## Maintenance backlog
 
-- [ ] Review the maintenance pull request and confirm CI before publishing.
+- [x] Merge the maintenance changes and verify main-branch CI and the production deploy. [Maintenance PR](https://github.com/kamlesh723/InkUI/pull/2)
+- [ ] Enable npm trusted publishing for `@inkui-cli/inkui` and `@inkui-cli/confirm`, then verify the pending versions from the release PR. [Release PR](https://github.com/kamlesh723/InkUI/pull/3)
+- [ ] Before releasing other existing packages, add their repository metadata and authorize `kamlesh723/InkUI` and `publish.yml` in each package's npm trusted-publisher settings. [npm setup guide](https://docs.npmjs.com/trusted-publishers/)
 - [ ] Run a clean packed-install check in CI on Windows and Linux, then verify ESM and CJS consumption of the standalone component packages on the supported Node versions.
 - [ ] Harden keyboard and state handling. Start with DataTable after search shrinks its pages, ScrollArea after its children shrink, and JSONViewer when focus moves beyond `maxHeight`.
 - [ ] Add interactive regressions for keyboard focus, multi-character paste, narrow terminals, and Unicode display width. Current tests lean heavily on static render checks.
