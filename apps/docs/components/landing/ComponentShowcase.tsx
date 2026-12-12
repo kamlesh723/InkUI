@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Copy, Check } from 'lucide-react';
 import LogViewPreview from '@/components/ui/LogViewPreview';
+import TaskListPreview from '@/components/ui/TaskListPreview';
 
 // ── Animated preview data ──────────────────────────────────────────────────
 
@@ -167,6 +168,24 @@ export default function App() {
   return <LogView entries={entries} height={4} maxEntries={100} />;
 }`,
   },
+  {
+    id: 'task-list',
+    label: 'TaskList',
+    accent: '#38BDF8',
+    desc: 'See which parallel builds are still running',
+    code: `import { TaskList, type TaskItem } from './components/ui/task-list';
+
+const startedAt = Date.now();
+const tasks: TaskItem[] = [
+  { id: 'core', label: 'Core', status: 'success', startedAt, finishedAt: startedAt },
+  { id: 'cli', label: 'Installer', status: 'running', startedAt, detail: 'Bundling registry' },
+  { id: 'docs', label: 'Documentation', status: 'running', startedAt },
+];
+
+export default function App() {
+  return <TaskList tasks={tasks} />;
+}`,
+  },
 ];
 
 // ── Animated preview components ────────────────────────────────────────────
@@ -306,6 +325,7 @@ const PREVIEWS: Record<string, () => React.ReactElement> = {
   toast:   ToastPreview,
   badge:   BadgePreview,
   'log-view': LogViewPreview,
+  'task-list': TaskListPreview,
 };
 
 // ── Copy button ─────────────────────────────────────────────────────────────
@@ -355,6 +375,7 @@ export default function ComponentShowcase() {
   const [activeId, setActiveId] = useState('spinner');
   const active     = ITEMS.find((it) => it.id === activeId)!;
   const PreviewComp = PREVIEWS[activeId];
+  const hasDirectDocsLink = activeId === 'log-view' || activeId === 'task-list';
 
   return (
     <section
@@ -534,7 +555,7 @@ export default function ComponentShowcase() {
         {/* ── Browse all link ─── */}
         <div style={{ textAlign: 'center', marginTop: 28 }}>
           <a
-            href={activeId === 'log-view' ? '/docs/components/log-view' : '/docs/components/spinner'}
+            href={hasDirectDocsLink ? `/docs/components/${activeId}` : '/docs/components/spinner'}
             style={{
               color: '#06B6D4',
               fontSize: '0.875rem',
@@ -547,7 +568,7 @@ export default function ComponentShowcase() {
               transition: 'opacity 0.15s',
             }}
           >
-            {activeId === 'log-view' ? 'View LogView documentation →' : 'Browse all 33 components →'}
+            {hasDirectDocsLink ? `View ${active.label} documentation →` : 'Browse all 34 components →'}
           </a>
         </div>
       </div>
