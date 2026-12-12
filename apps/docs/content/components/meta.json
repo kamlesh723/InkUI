@@ -7,7 +7,7 @@
     "confirm", "key-hint", "divider", "header", "panel",
     "scroll-area", "log-view", "tabs", "accordion",
     "streaming-text", "token-counter", "code-block", "diff-view", "typewriter",
-    "tree-view", "autocomplete", "stepper", "data-table",
+    "tree-view", "autocomplete", "stepper", "task-list", "data-table",
     "gauge", "sparkline", "markdown", "json-viewer"
   ]
 }

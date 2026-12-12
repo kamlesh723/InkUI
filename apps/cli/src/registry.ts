@@ -133,6 +133,10 @@ export const REGISTRY: Record<string, RegistryEntry> = {
     description: 'Multi-step wizard flow with visual progress indicator',
     files: ['Stepper.tsx', 'index.ts'],
   },
+  'task-list': {
+    description: 'Parallel jobs with individual statuses, elapsed times, and optional details',
+    files: ['TaskList.tsx', 'index.ts'],
+  },
   'data-table': {
     description: 'Interactive table with sorting, filtering, and pagination',
     files: ['DataTable.tsx', 'index.ts'],

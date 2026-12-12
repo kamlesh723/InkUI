@@ -1,0 +1,62 @@
+---
+title: TaskList
+description: Display parallel jobs with independent status, elapsed time, and optional details.
+---
+
+TaskList shows the state of several jobs at once. Supply job snapshots from your build or deployment runner and update them as each job starts or finishes.
+
+<ComponentPreview id="task-list" />
+
+## Installation
+
+TaskList is available in installer version 0.7.0 and later.
+
+```bash
+npx @inkui-cli/inkui add task-list
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { TaskList, type TaskItem } from './components/ui/task-list';
+
+const finishedAt = Date.now();
+const tasks: TaskItem[] = [
+  { id: 'core', label: 'Build core', status: 'success', startedAt: finishedAt - 2000, finishedAt },
+  {
+    id: 'cli',
+    label: 'Build installer',
+    status: 'error',
+    startedAt: finishedAt - 5000,
+    finishedAt,
+    detail: 'A build artifact was missing',
+  },
+  { id: 'docs', label: 'Build documentation', status: 'skipped' },
+];
+
+render(<TaskList tasks={tasks} />);
+```
+
+Use a stable, unique `id` for each job. When a job starts, set its status to `running` and save `startedAt: Date.now()`. Save `finishedAt: Date.now()` alongside its final status. Running timers update once a second. Completed timers show the difference between the recorded start and finish times. Pending jobs and jobs without the timestamps needed to calculate elapsed time show a dash.
+
+Jobs appear in the order you pass them. Details appear on their own line when supplied and are truncated to fit the terminal.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tasks` | `readonly TaskItem[]` | Required | Jobs in display order |
+| `theme` | `InkUITheme` | `darkTheme` | Colors for statuses, job names, and details |
+
+## TaskItem
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Stable, unique job ID |
+| `label` | `string` | Job name |
+| `status` | `TaskStatus` | `pending`, `running`, `success`, `error`, or `skipped` |
+| `detail` | `string` | Optional detail, such as a failure reason or the current operation |
+| `startedAt` | `number` | Optional start timestamp in Unix epoch milliseconds |
+| `finishedAt` | `number` | Optional finish timestamp in Unix epoch milliseconds |
