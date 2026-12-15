@@ -103,3 +103,7 @@ Release maintenance: website badges use the installer manifest and the website c
 TaskList and CommandPalette shipped with installer 0.7.0. The hourly maintenance schedule and release verification procedure are documented in the [operating guide](MAINTENANCE_AGENT.md).
 
 Implemented keyboard action search, aliases, scrolling, disabled states, cancellation and inactive focus. Added installer, playground, reference, demo and interaction tests. The minor installer release bundles CommandPalette and TaskList. TaskList timer assertions now use fixed clock readings under CI load.
+
+## December 15 configuration wizard components
+
+Verified today: TaskList and CommandPalette in installer 0.7.0 (two). In progress: ReviewSummary for checking settings while masking secrets, and ValidationSummary for field-level correction hints. Both support the configuration wizard roadmap. Verify both copied examples, public release and production references after merge.

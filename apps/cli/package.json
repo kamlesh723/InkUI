@@ -34,6 +34,8 @@
     "@inkui-cli/core": "workspace:*",
     "@inkui-cli/panel": "workspace:*",
     "@inkui-cli/log-view": "workspace:*",
+    "@inkui-cli/review-summary": "workspace:*",
+    "@inkui-cli/validation-summary": "workspace:*",
     "@inkui-cli/command-palette": "workspace:*",
     "@inkui-cli/task-list": "workspace:*",
     "@inkui-cli/spinner": "workspace:*",
