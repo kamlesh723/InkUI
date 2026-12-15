@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -17,13 +19,35 @@ interface Entry {
 
 interface Release {
   version: string;
-  date: string;
+  date?: string;
   entries: Entry[];
 }
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
+// Changesets maintains the installer history. Earlier project milestones are archived below.
+const history = readFileSync(resolve(process.cwd(), '../cli/CHANGELOG.md'), 'utf8').replace(/\r\n/g, '\n');
+const installerReleases: Release[] = [];
+for (const section of history.split(/^## /m).slice(1)) {
+  const [version, ...lines] = section.trim().split('\n');
+  const [major, minor] = version.split('.').map(Number);
+  if (major === 0 && minor < 5) continue;
+  const entries: Entry[] = [];
+  let category: Category = 'Changed';
+  for (const line of lines) {
+    if (line.startsWith('### ')) {
+      category = line.includes('Patch') ? 'Fixed' : 'Changed';
+    } else if (line.startsWith('- ')) {
+      entries.push({ category, text: line.replace(/^- (?:[a-f0-9]{7,40}: )?/, '').replace(/`/g, '') });
+    } else if (line.trim() && entries.length) {
+      entries[entries.length - 1].text += ' ' + line.trim().replace(/`/g, '');
+    }
+  }
+  installerReleases.push({ version: 'v' + version, entries });
+}
+
 const releases: Release[] = [
+  ...installerReleases,
   {
     version: 'v0.4.0',
     date: 'April 12, 2026',

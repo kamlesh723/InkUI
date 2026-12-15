@@ -54,7 +54,7 @@ export default function SiteNav() {
 
           {/* Version badge — desktop only */}
           <span className="desktop-nav version-badge">
-            v0.4.0
+            v{process.env.NEXT_PUBLIC_INKUI_VERSION}
           </span>
 
           {/* GitHub — icon always visible, text desktop-only */}
@@ -137,7 +137,7 @@ export default function SiteNav() {
             <Github size={14} /> GitHub
           </a>
           <div style={{ paddingTop: 4 }}>
-            <span className="version-badge">v0.4.0</span>
+            <span className="version-badge">v{process.env.NEXT_PUBLIC_INKUI_VERSION}</span>
           </div>
         </div>
       )}

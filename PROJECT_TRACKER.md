@@ -74,3 +74,19 @@ pnpm --filter @inkui-cli/inkui demo
 ```
 
 The workspace pins pnpm 10.33.0 and CI runs Node 20. On Windows, use `pnpm.cmd` if PowerShell blocks the `pnpm.ps1` shim. Update this file after each pass with checks run and any remaining release work.
+
+## Product research and next milestones (December 2026)
+
+| Priority | Deliverable | How to verify it |
+| --- | --- | --- |
+| 1 | Publish TaskList from PR #7, then ship a runnable build-monitor recipe combining TaskList and LogView. Link the same example from npm, GitHub and the website. | A first-time user can run the example from an empty directory, see a failed job and inspect its logs. |
+| 2 | Add CommandPalette over the existing autocomplete and key binding primitives. Include searchable aliases, disabled actions, keyboard help and focus return. | Complete a command with only the keyboard, cancel it, and resume typing in the original input. |
+| 3 | Add shared motion and output preferences. Give interactive progress a subtle transition, respect reduced motion in web previews and offer static terminal output, text status and explicit color controls. | Compare narrow terminals, NO_COLOR, piped output and a screen reader. A finished job prints once in plain mode. |
+| 4 | Prototype a support-chat recipe with MessageList, StreamingText and Markdown. Extract MessageList after validating scrollback and cancellation. | Read an older message while new tokens arrive, then jump to the latest message. |
+| 5 | Prototype a configuration wizard with validation, back and cancel using existing input, select, stepper and confirm components. | Correct a value on the previous screen without losing later answers. |
+
+These priorities reflect comparable tools and the existing catalog. Validate onboarding with first-time users and measure time to the first running example before expanding the catalog.
+
+Sources: [CLI Guidelines](https://clig.dev/), [Textual command palette](https://textual.textualize.io/guide/command_palette/), [Ink accessibility](https://github.com/vadimdemedes/ink#accessibility), [Bubbles components](https://github.com/charmbracelet/bubbles).
+
+Release maintenance: website badges use the installer manifest and the website changelog reads its Changesets history. Check the npm dist-tag, GitHub release and production changelog after publication. The installer README and homepage update with the next npm publication.
