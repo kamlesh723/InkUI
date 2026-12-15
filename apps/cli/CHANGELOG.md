@@ -1,5 +1,11 @@
 # @inkui-cli/cli
 
+## 0.8.0
+
+### Minor Changes
+
+- db2394b: Add ReviewSummary and ValidationSummary for reviewing configuration and explaining field errors in terminal setup flows.
+
 ## 0.7.0
 
 ### Minor Changes
