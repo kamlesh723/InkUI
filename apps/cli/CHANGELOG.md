@@ -1,5 +1,12 @@
 # @inkui-cli/cli
 
+## 0.7.0
+
+### Minor Changes
+
+- ab9a6bd: Add TaskList to the installer and playground. Copy it with `inkui add task-list` to show parallel jobs with individual statuses, elapsed times, and optional details.
+- 788189f: Add CommandPalette to search terminal actions by label or keyword and select them with the keyboard.
+
 ## 0.6.1
 
 ### Patch Changes
