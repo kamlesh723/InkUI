@@ -4,7 +4,7 @@
 
 ## Your controls
 
-Open **Scheduled** on the device that owns the automation and select **InkUI maintainer** to inspect, pause, edit or resume it. Change the schedule there. Its prompt limits new components to one per calendar day in Asia/Kolkata. Repairs and verification can continue every hour. You can ask for an immediate check in the chat.
+Open **Scheduled** on the device that owns the automation and select **InkUI maintainer** to inspect, pause, edit or resume it. Change the schedule there. The daily target is four to five distinct new components published through the npm installer per Asia/Kolkata calendar day. Repairs and verification can continue every hour. You can ask for an immediate check in the chat.
 
 Keep the configured checkout and GitHub access available. If you move the checkout, update the path in the automation. Manage npm publishing permissions through the existing trusted publisher. Pausing the schedule stops future checks. GitHub and Vercel manage workflows already in progress.
 
@@ -14,6 +14,10 @@ Keep the configured checkout and GitHub access available. If you move the checko
 2. Resume open work first. Repair a broken release before starting another feature. Check the tracker and open or merged PRs to avoid duplicate work.
 3. When healthy, look for an unmet terminal workflow in issues, the roadmap and comparable tools. Record who needs it, a concrete interaction and an acceptance check. Check existing components first. A run with no suitable work can finish without a commit.
 4. For example, a streaming message list should let someone read an older message while new tokens arrive. TaskList and CommandPalette already shipped with installer 0.7.0.
+
+## Daily release count
+
+Record each component name, npm version, publication day and clean-install result in the tracker. Related components can ship in one installer release. Count each component once, after verifying its public install. Include work already in flight when planning the remaining slots. Once five components are accounted for, continue checks and repairs. If fewer than four ship, record the blocker and the next action.
 
 ## How a component reaches users
 
