@@ -1,5 +1,11 @@
 # @inkui-cli/cli
 
+## 0.6.1
+
+### Patch Changes
+
+- 87ac82f: Add a quick start and documentation links to the npm package page.
+
 ## 0.6.0
 
 ### Minor Changes
