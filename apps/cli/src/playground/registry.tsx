@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Text } from 'ink';
 import { Spinner } from '@inkui-cli/spinner';
 import { Badge } from '@inkui-cli/badge';
@@ -17,6 +17,7 @@ import { Divider } from '@inkui-cli/divider';
 import { Header } from '@inkui-cli/header';
 import { Panel } from '@inkui-cli/panel';
 import { LogView, type LogEntry } from '@inkui-cli/log-view';
+import { TaskList, type TaskItem } from '@inkui-cli/task-list';
 import { darkTheme } from '@inkui-cli/core';
 
 export interface PropDef {
@@ -42,6 +43,16 @@ const buildLogs: LogEntry[] = [
   { id: 3, message: 'Building bundles' },
   { id: 4, level: 'success', message: 'Build completed' },
 ];
+
+function TaskListPreview({ showDetails }: { showDetails: boolean }) {
+  const [startedAt] = useState(Date.now);
+  const tasks: TaskItem[] = [
+    { id: 'core', label: 'Core', status: 'success', startedAt: 0, finishedAt: 2000 },
+    { id: 'cli', label: 'Installer', status: 'running', startedAt, detail: showDetails ? 'Bundling registry' : undefined },
+    { id: 'docs', label: 'Documentation', status: 'pending' },
+  ];
+  return <TaskList tasks={tasks} />;
+}
 
 // ── Helper: format prop for JSX code string ──────────────────
 function fmtProp(name: string, val: string | boolean): string {
@@ -589,6 +600,25 @@ export const registry: ComponentDef[] = [
       `  { id: 1, message: 'Building bundles' },\n` +
       `  { id: 2, level: 'success', message: 'Build completed' },\n` +
       `];\n\n<LogView entries={entries} height={3} defaultFollow={${p.defaultFollow}} />`,
+  },
+  {
+    name: 'TaskList',
+    pkg: 'task-list',
+    description: 'Parallel package builds with live elapsed time',
+    props: [{
+      name: 'showDetails',
+      type: 'boolean',
+      default: true,
+      description: 'Show a detail below the active job',
+    }],
+    render: ({ showDetails }) => <TaskListPreview showDetails={Boolean(showDetails)} />,
+    code: ({ showDetails }) =>
+      `import { TaskList } from './components/ui/task-list';\n\n` +
+      `const startedAt = Date.now();\n\n` +
+      `<TaskList tasks={[\n` +
+      `  { id: 'core', label: 'Core', status: 'success', startedAt: 0, finishedAt: 2000 },\n` +
+      `  { id: 'cli', label: 'Installer', status: 'running', startedAt${showDetails ? ", detail: 'Bundling registry'" : ''} },\n` +
+      `  { id: 'docs', label: 'Documentation', status: 'pending' },\n]} />`,
   },
 ];
 

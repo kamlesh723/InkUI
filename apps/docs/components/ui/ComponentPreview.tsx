@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Copy, Check, Eye } from 'lucide-react';
 import LogViewPreview from './LogViewPreview';
+import TaskListPreview from './TaskListPreview';
 
 /* ── Animated preview atoms ──────────────────────────────────────── */
 const DOTS = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
@@ -1131,6 +1132,7 @@ const PREVIEWS: Record<string, () => React.ReactElement> = {
   'tree-view':        TreeViewPreview,
   autocomplete:       AutocompletePreview,
   stepper:            StepperPreview,
+  'task-list':        TaskListPreview,
   'data-table':       DataTablePreview,
   gauge:              GaugePreview,
   sparkline:          SparklinePreview,

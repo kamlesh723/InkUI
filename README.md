@@ -94,7 +94,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 
 ## Components
 
-**33 components, plus four terminal hooks.**
+**34 components, plus four terminal hooks.**
 
 ### Phase 1 & 2 — Foundations
 
@@ -143,6 +143,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 | **TreeView** | Collapsible tree — vim keys, guide lines, expand/collapse state | `npx @inkui-cli/inkui add tree-view` |
 | **Autocomplete** | Live-filter input with dropdown, Tab-to-complete, Esc to clear | `npx @inkui-cli/inkui add autocomplete` |
 | **Stepper** | Multi-step wizard progress — horizontal/vertical, completed/error states | `npx @inkui-cli/inkui add stepper` |
+| **TaskList** | Parallel jobs with status, elapsed time, and optional details | `npx @inkui-cli/inkui add task-list` |
 | **DataTable** | Sort, filter, paginate, select rows — keyboard driven | `npx @inkui-cli/inkui add data-table` |
 | **Gauge** | Metric bar with color thresholds — bar/arc/ring variants | `npx @inkui-cli/inkui add gauge` |
 | **Sparkline** | Inline `▁▂▃▄▅▆▇█` mini chart — live time-series, auto-downsampling | `npx @inkui-cli/inkui add sparkline` |
