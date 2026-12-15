@@ -17,6 +17,7 @@ import { Divider } from '@inkui-cli/divider';
 import { Header } from '@inkui-cli/header';
 import { Panel } from '@inkui-cli/panel';
 import { LogView, type LogEntry } from '@inkui-cli/log-view';
+import { CommandPalette } from '@inkui-cli/command-palette';
 import { TaskList, type TaskItem } from '@inkui-cli/task-list';
 import { darkTheme } from '@inkui-cli/core';
 
@@ -600,6 +601,14 @@ export const registry: ComponentDef[] = [
       `  { id: 1, message: 'Building bundles' },\n` +
       `  { id: 2, level: 'success', message: 'Build completed' },\n` +
       `];\n\n<LogView entries={entries} height={3} defaultFollow={${p.defaultFollow}} />`,
+  },
+  {
+    name: 'CommandPalette',
+    pkg: 'command-palette',
+    description: 'Search terminal actions by label or keyword',
+    props: [],
+    render: () => <CommandPalette commands={[{ id: 'logs', label: 'Open logs' }]} focus={false} onSelect={() => {}} onCancel={() => {}} />,
+    code: () => `import { CommandPalette } from './components/ui/command-palette';\n\n<CommandPalette commands={[{ id: 'logs', label: 'Open logs' }]} onSelect={command => console.log(command.id)} onCancel={() => {}} />`,
   },
   {
     name: 'TaskList',

@@ -97,3 +97,7 @@ These priorities reflect comparable tools and the existing catalog. Validate onb
 Sources: [CLI Guidelines](https://clig.dev/), [Textual command palette](https://textual.textualize.io/guide/command_palette/), [Ink accessibility](https://github.com/vadimdemedes/ink#accessibility), [Bubbles components](https://github.com/charmbracelet/bubbles).
 
 Release maintenance: website badges use the installer manifest and the website changelog reads its Changesets history. Check the npm dist-tag, GitHub release and production changelog after publication. The installer README and homepage update with the next npm publication.
+
+## CommandPalette release
+
+Implemented keyboard action search, aliases, scrolling, disabled states, cancellation and inactive focus. Added installer, playground, reference, demo and interaction tests. The minor installer release bundles CommandPalette and TaskList. TaskList timer assertions now use fixed clock readings under CI load.

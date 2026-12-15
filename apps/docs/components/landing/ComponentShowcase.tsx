@@ -568,7 +568,7 @@ export default function ComponentShowcase() {
               transition: 'opacity 0.15s',
             }}
           >
-            {hasDirectDocsLink ? `View ${active.label} documentation →` : 'Browse all 34 components →'}
+            {hasDirectDocsLink ? `View ${active.label} documentation →` : 'Browse all 35 components →'}
           </a>
         </div>
       </div>

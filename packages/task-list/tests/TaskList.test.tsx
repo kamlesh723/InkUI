@@ -10,7 +10,7 @@ function plain(frame: string | undefined): string {
 
 afterEach(() => {
   cleanup();
-  vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 describe('TaskList', () => {
@@ -26,8 +26,7 @@ describe('TaskList', () => {
   });
 
   test('updates two running jobs independently and keeps finished durations fixed', async () => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(100_000);
+    const now = vi.spyOn(Date, 'now').mockReturnValue(100_000);
     const tasks: TaskItem[] = [
       { id: 'lint', label: 'Lint', status: 'success', startedAt: 90_000, finishedAt: 95_000 },
       { id: 'core', label: 'Core', status: 'running', startedAt: 96_000 },
@@ -36,7 +35,7 @@ describe('TaskList', () => {
     const { lastFrame, rerender } = render(<TaskList tasks={tasks} />);
     expect(plain(lastFrame())).toMatch(/Running\s+Core\s+00:04\nRunning\s+Installer\s+00:01/);
 
-    vi.setSystemTime(103_000);
+    now.mockReturnValue(103_000);
     await vi.waitFor(() => {
       expect(plain(lastFrame())).toMatch(/Succeeded\s+Lint\s+00:05\nRunning\s+Core\s+00:07\nRunning\s+Installer\s+00:04/);
     }, { timeout: 2500 });
@@ -46,7 +45,7 @@ describe('TaskList', () => {
       { ...tasks[1], status: 'success', finishedAt: 103_000 },
       tasks[2],
     ]} />);
-    vi.setSystemTime(105_000);
+    now.mockReturnValue(105_000);
     await vi.waitFor(() => {
       expect(plain(lastFrame())).toMatch(/Succeeded\s+Core\s+00:07\nRunning\s+Installer\s+00:06/);
     }, { timeout: 2500 });

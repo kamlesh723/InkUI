@@ -34,6 +34,7 @@
     "@inkui-cli/core": "workspace:*",
     "@inkui-cli/panel": "workspace:*",
     "@inkui-cli/log-view": "workspace:*",
+    "@inkui-cli/command-palette": "workspace:*",
     "@inkui-cli/task-list": "workspace:*",
     "@inkui-cli/spinner": "workspace:*",
     "@inkui-cli/badge": "workspace:*",

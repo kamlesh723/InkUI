@@ -1,0 +1,33 @@
+---
+title: CommandPalette
+description: Find and run terminal actions by label or keyword.
+---
+
+Install the source in your Ink project.
+
+```sh
+npx @inkui-cli/inkui add command-palette
+```
+
+```tsx
+import React, { useState } from 'react';
+import { render, Text } from 'ink';
+import { CommandPalette } from './components/ui/command-palette/index.js';
+
+function App() {
+  const [result, setResult] = useState('');
+  if (result) return <Text>{result}</Text>;
+  return <CommandPalette
+    commands={[
+      { id: 'logs', label: 'Open build logs', keywords: ['output'] },
+      { id: 'retry', label: 'Retry failed jobs', disabled: true },
+    ]}
+    onSelect={command => setResult(command.label)}
+    onCancel={() => setResult('Closed')}
+  />;
+}
+
+render(<App />);
+```
+
+Supply stable unique IDs. Type to fuzzy-match a label or keyword, move with the arrow keys, press Enter to select, or Escape to cancel. Shortcut strings are display hints. The parent owns action execution, opening and closing, and focus return. Set `focus={false}` to suspend input, `maxVisible` to limit rows (default 6), or `theme` to customize colors.
