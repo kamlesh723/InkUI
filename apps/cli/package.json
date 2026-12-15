@@ -1,6 +1,6 @@
 {
   "name": "@inkui-cli/inkui",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "type": "module",
   "description": "shadcn-style CLI installer for InkUI terminal components",
   "homepage": "https://inkui-lib.vercel.app",
