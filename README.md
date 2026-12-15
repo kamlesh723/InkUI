@@ -665,6 +665,8 @@ cd apps/docs && pnpm dev        # Next.js on :3000
 
 ## Contributing
 
+See the [maintenance agent guide](MAINTENANCE_AGENT.md) for component selection, release checks and failure recovery.
+
 - **Bug fixes** — open a PR directly
 - **New components** — open an issue first to discuss the API shape
 - **Theme additions** — PRs welcome

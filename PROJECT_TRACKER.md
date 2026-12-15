@@ -100,4 +100,6 @@ Release maintenance: website badges use the installer manifest and the website c
 
 ## CommandPalette release
 
+TaskList and CommandPalette shipped with installer 0.7.0. The hourly maintenance schedule and release verification procedure are documented in the [operating guide](MAINTENANCE_AGENT.md).
+
 Implemented keyboard action search, aliases, scrolling, disabled states, cancellation and inactive focus. Added installer, playground, reference, demo and interaction tests. The minor installer release bundles CommandPalette and TaskList. TaskList timer assertions now use fixed clock readings under CI load.
