@@ -1,0 +1,18 @@
+---
+title: ReviewSummary
+description: Review configuration before confirming.
+---
+
+Pass ordered fields with stable IDs and string, numeric or boolean values. Mark a field sensitive to display a fixed placeholder regardless of its length. The optional title defaults to Review settings.
+
+```sh
+npx @inkui-cli/inkui add review-summary
+```
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { ReviewSummary } from './components/ui/review-summary/index.js';
+
+render(<ReviewSummary fields={[{ id: 'region', label: 'Region', value: 'eu-west' }]} />);
+```

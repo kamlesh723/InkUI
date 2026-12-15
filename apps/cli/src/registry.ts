@@ -133,6 +133,14 @@ export const REGISTRY: Record<string, RegistryEntry> = {
     description: 'Multi-step wizard flow with visual progress indicator',
     files: ['Stepper.tsx', 'index.ts'],
   },
+  'review-summary': {
+    description: 'Review configuration before confirming',
+    files: ['ReviewSummary.tsx', 'index.ts'],
+  },
+  'validation-summary': {
+    description: 'Show field errors and correction hints',
+    files: ['ValidationSummary.tsx', 'index.ts'],
+  },
   'command-palette': {
     description: 'Search and run terminal actions with the keyboard',
     files: ['CommandPalette.tsx', 'index.ts'],

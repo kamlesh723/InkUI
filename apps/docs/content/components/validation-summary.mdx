@@ -1,0 +1,18 @@
+---
+title: ValidationSummary
+description: Show field errors and correction hints.
+---
+
+Pass the current issues in display order. Each issue has a stable ID, field label, message and optional correction hint. Clearing the issues removes the summary. Your application owns validation and focus.
+
+```sh
+npx @inkui-cli/inkui add validation-summary
+```
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { ValidationSummary } from './components/ui/validation-summary/index.js';
+
+render(<ValidationSummary issues={[{ id: 'port', field: 'Port', message: 'Enter a number from 1 to 65535.' }]} />);
+```

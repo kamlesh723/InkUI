@@ -17,6 +17,8 @@ import { Divider } from '@inkui-cli/divider';
 import { Header } from '@inkui-cli/header';
 import { Panel } from '@inkui-cli/panel';
 import { LogView, type LogEntry } from '@inkui-cli/log-view';
+import { ReviewSummary } from '@inkui-cli/review-summary';
+import { ValidationSummary } from '@inkui-cli/validation-summary';
 import { CommandPalette } from '@inkui-cli/command-palette';
 import { TaskList, type TaskItem } from '@inkui-cli/task-list';
 import { darkTheme } from '@inkui-cli/core';
@@ -601,6 +603,22 @@ export const registry: ComponentDef[] = [
       `  { id: 1, message: 'Building bundles' },\n` +
       `  { id: 2, level: 'success', message: 'Build completed' },\n` +
       `];\n\n<LogView entries={entries} height={3} defaultFollow={${p.defaultFollow}} />`,
+  },
+  {
+    name: 'ReviewSummary',
+    pkg: 'review-summary',
+    description: 'Review configuration before confirming',
+    props: [],
+    render: () => <ReviewSummary fields={[{ id: 'region', label: 'Region', value: 'eu-west' }]} />,
+    code: () => `import { ReviewSummary } from './components/ui/review-summary';\n\n<ReviewSummary fields={[{ id: 'region', label: 'Region', value: 'eu-west' }]} />`,
+  },
+  {
+    name: 'ValidationSummary',
+    pkg: 'validation-summary',
+    description: 'Show field errors and correction hints',
+    props: [],
+    render: () => <ValidationSummary issues={[{ id: 'port', field: 'Port', message: 'Enter a number from 1 to 65535.' }]} />,
+    code: () => `import { ValidationSummary } from './components/ui/validation-summary';\n\n<ValidationSummary issues={[{ id: 'port', field: 'Port', message: 'Enter a number from 1 to 65535.' }]} />`,
   },
   {
     name: 'CommandPalette',
