@@ -18,12 +18,19 @@ export function MessageList({ messages, maxVisible = 5, focus = true }: MessageL
   const [anchor, setAnchor] = useState<string | null>(null);
   const count = Number.isFinite(maxVisible) ? Math.max(1, Math.floor(maxVisible)) : 5;
   const tail = Math.max(0, messages.length - count);
-  const start = anchor === null ? tail : Math.max(0, Math.min(tail, messages.findIndex(m => m.id === anchor)));
+  const position = (id: string | null) => id === null ? tail : Math.max(0, Math.min(tail, messages.findIndex(m => m.id === id)));
+  const start = position(anchor);
   const { isRawModeSupported } = useStdin();
   useInput((_, key) => {
-    if (key.end || (key.downArrow && start + 1 >= tail)) setAnchor(null);
-    else if (key.upArrow && start > 0) setAnchor(messages[start - 1].id);
-    else if (key.downArrow && start < tail) setAnchor(messages[start + 1].id);
+    if (key.end) setAnchor(null);
+    else if (key.upArrow || key.downArrow) {
+      setAnchor(previous => {
+        const current = position(previous);
+        if (key.downArrow && current + 1 >= tail) return null;
+        const next = Math.max(0, current + (key.upArrow ? -1 : 1));
+        return messages[next]?.id ?? null;
+      });
+    }
   }, { isActive: focus && Boolean(isRawModeSupported) });
   return <Box flexDirection="column">
     {!messages.length && <Text>No messages yet</Text>}
