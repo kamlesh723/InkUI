@@ -94,7 +94,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 
 ## Components
 
-**37 components, plus four terminal hooks.**
+**39 components, plus four terminal hooks.**
 
 ### Phase 1 & 2 — Foundations
 
@@ -144,6 +144,8 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 | **Autocomplete** | Live-filter input with dropdown, Tab-to-complete, Esc to clear | `npx @inkui-cli/inkui add autocomplete` |
 | **Stepper** | Multi-step wizard progress — horizontal/vertical, completed/error states | `npx @inkui-cli/inkui add stepper` |
 | **TaskList** | Parallel jobs with status, elapsed time, and optional details | `npx @inkui-cli/inkui add task-list` |
+| **MessageList** | Browse streaming chat history | `npx @inkui-cli/inkui add message-list` |
+| **MessageComposer** | Edit and submit multiline drafts | `npx @inkui-cli/inkui add message-composer` |
 | **ReviewSummary** | Review configuration before confirming | `npx @inkui-cli/inkui add review-summary` |
 | **ValidationSummary** | Show field errors and correction hints | `npx @inkui-cli/inkui add validation-summary` |
 | **CommandPalette** | Keyboard-searchable terminal actions | `npx @inkui-cli/inkui add command-palette` |

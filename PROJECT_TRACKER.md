@@ -114,3 +114,5 @@ Implemented keyboard action search, aliases, scrolling, disabled states, cancell
 The configuration summaries were implemented on December 15 and published after midnight in India. Both components installed together in an empty directory using the public 0.8.0 installer. Both copied examples rendered, and both production reference pages and the changelog were available. Release CI, publishing and Vercel passed. [Feature PR](https://github.com/kamlesh723/InkUI/pull/10) · [Release PR](https://github.com/kamlesh723/InkUI/pull/11) · [CI](https://github.com/kamlesh723/InkUI/actions/runs/49627106077) · [Publish](https://github.com/kamlesh723/InkUI/actions/runs/49627105976)
 
 Next: prototype the streaming transcript in the MessageList roadmap item, checking that incoming output preserves the reader's position, then evaluate a multiline composer for the same workflow. Two further verified components would reach the December 16 minimum.
+
+In progress: MessageList and MessageComposer for the streaming transcript workflow. Verify anchored history during appends, multiline submission and copied consumer examples.
