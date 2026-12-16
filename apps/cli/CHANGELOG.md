@@ -1,5 +1,11 @@
 # @inkui-cli/cli
 
+## 0.9.0
+
+### Minor Changes
+
+- d4a37ba: Add MessageList and MessageComposer for terminal chat history and multiline drafts.
+
 ## 0.8.0
 
 ### Minor Changes
