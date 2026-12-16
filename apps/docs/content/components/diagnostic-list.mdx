@@ -1,0 +1,21 @@
+---
+title: DiagnosticList
+description: Group compiler errors and warnings by source file.
+---
+
+Supply unique IDs, a file path, a one-based line, an optional column, severity and message. Entries are grouped in first-seen file order.
+
+```sh
+npx @inkui-cli/inkui add diagnostic-list
+```
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { DiagnosticList } from './components/ui/diagnostic-list/index.js';
+
+render(<DiagnosticList diagnostics={[
+  { id: 'a', path: 'api.ts', line: 12, column: 4, severity: 'error', message: 'Missing return' },
+  { id: 'b', path: 'api.ts', line: 24, severity: 'warning', message: 'Unused import' }
+]} />);
+```

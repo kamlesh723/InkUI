@@ -141,6 +141,22 @@ export const REGISTRY: Record<string, RegistryEntry> = {
     description: 'Edit and submit multiline drafts',
     files: ['MessageComposer.tsx', 'index.ts'],
   },
+  'test-summary': {
+    description: 'Summarize test outcomes and list failing cases',
+    files: ['TestSummary.tsx', 'index.ts'],
+  },
+  'coverage-report': {
+    description: 'Compare covered lines against per-file targets',
+    files: ['CoverageReport.tsx', 'index.ts'],
+  },
+  'artifact-list': {
+    description: 'Display build output sizes and budget overruns',
+    files: ['ArtifactList.tsx', 'index.ts'],
+  },
+  'diagnostic-list': {
+    description: 'Group compiler errors and warnings by source file',
+    files: ['DiagnosticList.tsx', 'index.ts'],
+  },
   'review-summary': {
     description: 'Review configuration before confirming',
     files: ['ReviewSummary.tsx', 'index.ts'],

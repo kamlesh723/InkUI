@@ -1,0 +1,21 @@
+---
+title: TestSummary
+description: Summarize test outcomes and list failing cases.
+---
+
+Use unique IDs and a status of passed, failed or skipped. Only failures expand to show their optional reason.
+
+```sh
+npx @inkui-cli/inkui add test-summary
+```
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { TestSummary } from './components/ui/test-summary/index.js';
+
+render(<TestSummary results={[
+  { id: '1', name: 'login', status: 'failed', reason: 'Timeout' },
+  { id: '2', name: 'logout', status: 'passed' }
+]} />);
+```

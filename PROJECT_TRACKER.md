@@ -117,3 +117,7 @@ The configuration summaries were implemented on December 15 and published after 
 Both terminal chat components installed from public npm 0.9.0 in an empty consumer directory and their documented examples ran. CI caught a rapid-navigation failure. The fix applies each scroll key to the latest anchor. The release commit passed CI, Publish and Vercel, and both production component pages and the changelog were verified. [Feature PR](https://github.com/kamlesh723/InkUI/pull/12) · [Release PR](https://github.com/kamlesh723/InkUI/pull/13) · [CI](https://github.com/kamlesh723/InkUI/actions/runs/49762844241) · [Publish](https://github.com/kamlesh723/InkUI/actions/runs/49762844326)
 
 Next: exercise both components in a keyboard-driven support-chat recipe with focus switching and cancellation. The December 16 minimum has been reached.
+
+## December 17 build monitor
+
+Build tool authors need final results alongside TaskList and LogView. In progress: verify failing tests in TestSummary, line targets in CoverageReport, size budgets in ArtifactList and file grouping in DiagnosticList.

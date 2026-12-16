@@ -1,0 +1,21 @@
+---
+title: CoverageReport
+description: Compare covered lines against per-file targets.
+---
+
+Each entry has a unique ID, path and line counts. Set an optional target percentage from 0 to 100. Empty or invalid counts display N/A.
+
+```sh
+npx @inkui-cli/inkui add coverage-report
+```
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { CoverageReport } from './components/ui/coverage-report/index.js';
+
+render(<CoverageReport entries={[
+  { id: 'a', path: 'app.ts', covered: 7, total: 10, target: 80 },
+  { id: 'b', path: 'empty.ts', covered: 0, total: 0 }
+]} />);
+```

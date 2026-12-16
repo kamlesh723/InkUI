@@ -1,0 +1,21 @@
+---
+title: ArtifactList
+description: Display build output sizes and budget overruns.
+---
+
+Supply unique IDs, paths and nonnegative integer byte counts. The optional budget is in bytes. The total excludes invalid sizes.
+
+```sh
+npx @inkui-cli/inkui add artifact-list
+```
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { ArtifactList } from './components/ui/artifact-list/index.js';
+
+render(<ArtifactList artifacts={[
+  { id: 'web', path: 'app.js', bytes: 2048, budget: 1024 },
+  { id: 'css', path: 'style.css', bytes: 512 }
+]} />);
+```
