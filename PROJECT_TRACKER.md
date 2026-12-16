@@ -111,6 +111,7 @@ Implemented keyboard action search, aliases, scrolling, disabled states, cancell
 | December 15, 2026 | 0.7.0 | TaskList, CommandPalette | 2 |
 | December 16, 2026 | 0.8.0 | ReviewSummary, ValidationSummary | 2 |
 | December 16, 2026 | 0.9.0 | MessageList, MessageComposer | 4 |
+| December 17, 2026 | 0.10.0 | TestSummary, CoverageReport, ArtifactList, DiagnosticList | 4 |
 
 The configuration summaries were implemented on December 15 and published after midnight in India. Both components installed together in an empty directory using the public 0.8.0 installer. Both copied examples rendered, and both production reference pages and the changelog were available. Release CI, publishing and Vercel passed. [Feature PR](https://github.com/kamlesh723/InkUI/pull/10) · [Release PR](https://github.com/kamlesh723/InkUI/pull/11) · [CI](https://github.com/kamlesh723/InkUI/actions/runs/49627106077) · [Publish](https://github.com/kamlesh723/InkUI/actions/runs/49627105976)
 
@@ -120,4 +121,6 @@ Next: exercise both components in a keyboard-driven support-chat recipe with foc
 
 ## December 17 build monitor
 
-Build tool authors need final results alongside TaskList and LogView. In progress: verify failing tests in TestSummary, line targets in CoverageReport, size budgets in ArtifactList and file grouping in DiagnosticList.
+All four components installed from public npm 0.10.0 in an empty directory. The copied docs examples rendered failed tests, line coverage targets, artifact budget overruns and diagnostics grouped by file. All 96 local tasks passed. The production changelog and all four reference pages were available. [Feature PR](https://github.com/kamlesh723/InkUI/pull/14) · [Release PR](https://github.com/kamlesh723/InkUI/pull/15) · [Release checks](https://github.com/kamlesh723/InkUI/commit/9ef4e9cd65f2bc409228b6edc8c017555f2aa830/checks)
+
+Next: combine the reports with TaskList and LogView in the runnable build monitor recipe.
