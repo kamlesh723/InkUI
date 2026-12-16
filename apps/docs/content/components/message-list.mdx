@@ -1,0 +1,18 @@
+---
+title: MessageList
+description: Browse messages while new replies stream.
+---
+
+Pass messages in chronological order with stable unique IDs. Update a message body as tokens arrive. The newest messages stay visible until Up moves into history. Down scrolls forward and End resumes following. The limit counts messages, including multiline messages. When combining this with MessageComposer, give keyboard focus to one component at a time.
+
+```sh
+npx @inkui-cli/inkui add message-list
+```
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { MessageList } from './components/ui/message-list/index.js';
+
+render(<MessageList messages={[{ id: 'first', author: 'Assistant', body: 'Build complete.' }]} />);
+```

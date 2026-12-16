@@ -17,6 +17,8 @@ import { Divider } from '@inkui-cli/divider';
 import { Header } from '@inkui-cli/header';
 import { Panel } from '@inkui-cli/panel';
 import { LogView, type LogEntry } from '@inkui-cli/log-view';
+import { MessageList } from '@inkui-cli/message-list';
+import { MessageComposer } from '@inkui-cli/message-composer';
 import { ReviewSummary } from '@inkui-cli/review-summary';
 import { ValidationSummary } from '@inkui-cli/validation-summary';
 import { CommandPalette } from '@inkui-cli/command-palette';
@@ -603,6 +605,22 @@ export const registry: ComponentDef[] = [
       `  { id: 1, message: 'Building bundles' },\n` +
       `  { id: 2, level: 'success', message: 'Build completed' },\n` +
       `];\n\n<LogView entries={entries} height={3} defaultFollow={${p.defaultFollow}} />`,
+  },
+  {
+    name: 'MessageList',
+    pkg: 'message-list',
+    description: 'Browse streaming chat history',
+    props: [],
+    render: () => <MessageList messages={[{ id: '1', author: 'Assistant', body: 'Build complete.' }]} focus={false} />,
+    code: () => `import { MessageList } from './components/ui/message-list';\n\n<MessageList messages={[{ id: '1', author: 'Assistant', body: 'Build complete.' }]} />`,
+  },
+  {
+    name: 'MessageComposer',
+    pkg: 'message-composer',
+    description: 'Edit and submit multiline drafts',
+    props: [],
+    render: () => <MessageComposer value="Draft message" onChange={() => {}} onSubmit={() => {}} focus={false} />,
+    code: () => `import { MessageComposer } from './components/ui/message-composer';\n\n<MessageComposer value="Draft message" onChange={() => {}} onSubmit={() => {}} />`,
   },
   {
     name: 'ReviewSummary',

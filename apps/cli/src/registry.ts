@@ -133,6 +133,14 @@ export const REGISTRY: Record<string, RegistryEntry> = {
     description: 'Multi-step wizard flow with visual progress indicator',
     files: ['Stepper.tsx', 'index.ts'],
   },
+  'message-list': {
+    description: 'Browse streaming chat history',
+    files: ['MessageList.tsx', 'index.ts'],
+  },
+  'message-composer': {
+    description: 'Edit and submit multiline drafts',
+    files: ['MessageComposer.tsx', 'index.ts'],
+  },
   'review-summary': {
     description: 'Review configuration before confirming',
     files: ['ReviewSummary.tsx', 'index.ts'],
