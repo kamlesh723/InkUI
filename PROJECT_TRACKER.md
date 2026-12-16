@@ -110,9 +110,10 @@ Implemented keyboard action search, aliases, scrolling, disabled states, cancell
 | --- | --- | --- | --- |
 | December 15, 2026 | 0.7.0 | TaskList, CommandPalette | 2 |
 | December 16, 2026 | 0.8.0 | ReviewSummary, ValidationSummary | 2 |
+| December 16, 2026 | 0.9.0 | MessageList, MessageComposer | 4 |
 
 The configuration summaries were implemented on December 15 and published after midnight in India. Both components installed together in an empty directory using the public 0.8.0 installer. Both copied examples rendered, and both production reference pages and the changelog were available. Release CI, publishing and Vercel passed. [Feature PR](https://github.com/kamlesh723/InkUI/pull/10) · [Release PR](https://github.com/kamlesh723/InkUI/pull/11) · [CI](https://github.com/kamlesh723/InkUI/actions/runs/49627106077) · [Publish](https://github.com/kamlesh723/InkUI/actions/runs/49627105976)
 
-Next: prototype the streaming transcript in the MessageList roadmap item, checking that incoming output preserves the reader's position, then evaluate a multiline composer for the same workflow. Two further verified components would reach the December 16 minimum.
+Both terminal chat components installed from public npm 0.9.0 in an empty consumer directory and their documented examples ran. CI caught a rapid-navigation failure. The fix applies each scroll key to the latest anchor. The release commit passed CI, Publish and Vercel, and both production component pages and the changelog were verified. [Feature PR](https://github.com/kamlesh723/InkUI/pull/12) · [Release PR](https://github.com/kamlesh723/InkUI/pull/13) · [CI](https://github.com/kamlesh723/InkUI/actions/runs/49762844241) · [Publish](https://github.com/kamlesh723/InkUI/actions/runs/49762844326)
 
-In progress: MessageList and MessageComposer for the streaming transcript workflow. Verify anchored history during appends, multiline submission and copied consumer examples.
+Next: exercise both components in a keyboard-driven support-chat recipe with focus switching and cancellation. The December 16 minimum has been reached.
