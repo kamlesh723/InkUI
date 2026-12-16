@@ -104,6 +104,13 @@ TaskList and CommandPalette shipped with installer 0.7.0. The hourly maintenance
 
 Implemented keyboard action search, aliases, scrolling, disabled states, cancellation and inactive focus. Added installer, playground, reference, demo and interaction tests. The minor installer release bundles CommandPalette and TaskList. TaskList timer assertions now use fixed clock readings under CI load.
 
-## December 15 configuration wizard components
+## Verified component releases (Asia/Kolkata)
 
-Verified today: TaskList and CommandPalette in installer 0.7.0 (two). In progress: ReviewSummary for checking settings while masking secrets, and ValidationSummary for field-level correction hints. Both support the configuration wizard roadmap. Verify both copied examples, public release and production references after merge.
+| Publication day | Installer | Components verified from public npm | Daily count |
+| --- | --- | --- | --- |
+| December 15, 2026 | 0.7.0 | TaskList, CommandPalette | 2 |
+| December 16, 2026 | 0.8.0 | ReviewSummary, ValidationSummary | 2 |
+
+The configuration summaries were implemented on December 15 and published after midnight in India. Both components installed together in an empty directory using the public 0.8.0 installer. Both copied examples rendered, and both production reference pages and the changelog were available. Release CI, publishing and Vercel passed. [Feature PR](https://github.com/kamlesh723/InkUI/pull/10) · [Release PR](https://github.com/kamlesh723/InkUI/pull/11) · [CI](https://github.com/kamlesh723/InkUI/actions/runs/49627106077) · [Publish](https://github.com/kamlesh723/InkUI/actions/runs/49627105976)
+
+Next: prototype the streaming transcript in the MessageList roadmap item, checking that incoming output preserves the reader's position, then evaluate a multiline composer for the same workflow. Two further verified components would reach the December 16 minimum.
