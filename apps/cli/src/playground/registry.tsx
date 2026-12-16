@@ -19,6 +19,10 @@ import { Panel } from '@inkui-cli/panel';
 import { LogView, type LogEntry } from '@inkui-cli/log-view';
 import { MessageList } from '@inkui-cli/message-list';
 import { MessageComposer } from '@inkui-cli/message-composer';
+import { TestSummary } from '@inkui-cli/test-summary';
+import { CoverageReport } from '@inkui-cli/coverage-report';
+import { ArtifactList } from '@inkui-cli/artifact-list';
+import { DiagnosticList } from '@inkui-cli/diagnostic-list';
 import { ReviewSummary } from '@inkui-cli/review-summary';
 import { ValidationSummary } from '@inkui-cli/validation-summary';
 import { CommandPalette } from '@inkui-cli/command-palette';
@@ -621,6 +625,38 @@ export const registry: ComponentDef[] = [
     props: [],
     render: () => <MessageComposer value="Draft message" onChange={() => {}} onSubmit={() => {}} focus={false} />,
     code: () => `import { MessageComposer } from './components/ui/message-composer';\n\n<MessageComposer value="Draft message" onChange={() => {}} onSubmit={() => {}} />`,
+  },
+  {
+    name: 'TestSummary',
+    pkg: 'test-summary',
+    description: 'Summarize test outcomes and list failing cases',
+    props: [],
+    render: () => <TestSummary results={[{ id: '1', name: 'login', status: 'failed', reason: 'Timeout' }, { id: '2', name: 'logout', status: 'passed' }]} />,
+    code: () => `import { TestSummary } from './components/ui/test-summary';\n\n<TestSummary results={[{ id: '1', name: 'login', status: 'failed', reason: 'Timeout' }, { id: '2', name: 'logout', status: 'passed' }]} />`,
+  },
+  {
+    name: 'CoverageReport',
+    pkg: 'coverage-report',
+    description: 'Compare covered lines against per-file targets',
+    props: [],
+    render: () => <CoverageReport entries={[{ id: 'a', path: 'app.ts', covered: 7, total: 10, target: 80 }, { id: 'b', path: 'empty.ts', covered: 0, total: 0 }]} />,
+    code: () => `import { CoverageReport } from './components/ui/coverage-report';\n\n<CoverageReport entries={[{ id: 'a', path: 'app.ts', covered: 7, total: 10, target: 80 }, { id: 'b', path: 'empty.ts', covered: 0, total: 0 }]} />`,
+  },
+  {
+    name: 'ArtifactList',
+    pkg: 'artifact-list',
+    description: 'Display build output sizes and budget overruns',
+    props: [],
+    render: () => <ArtifactList artifacts={[{ id: 'web', path: 'app.js', bytes: 2048, budget: 1024 }, { id: 'css', path: 'style.css', bytes: 512 }]} />,
+    code: () => `import { ArtifactList } from './components/ui/artifact-list';\n\n<ArtifactList artifacts={[{ id: 'web', path: 'app.js', bytes: 2048, budget: 1024 }, { id: 'css', path: 'style.css', bytes: 512 }]} />`,
+  },
+  {
+    name: 'DiagnosticList',
+    pkg: 'diagnostic-list',
+    description: 'Group compiler errors and warnings by source file',
+    props: [],
+    render: () => <DiagnosticList diagnostics={[{ id: 'a', path: 'api.ts', line: 12, column: 4, severity: 'error', message: 'Missing return' }, { id: 'b', path: 'api.ts', line: 24, severity: 'warning', message: 'Unused import' }]} />,
+    code: () => `import { DiagnosticList } from './components/ui/diagnostic-list';\n\n<DiagnosticList diagnostics={[{ id: 'a', path: 'api.ts', line: 12, column: 4, severity: 'error', message: 'Missing return' }, { id: 'b', path: 'api.ts', line: 24, severity: 'warning', message: 'Unused import' }]} />`,
   },
   {
     name: 'ReviewSummary',

@@ -94,7 +94,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 
 ## Components
 
-**39 components, plus four terminal hooks.**
+**43 components, plus four terminal hooks.**
 
 ### Phase 1 & 2 — Foundations
 
@@ -146,6 +146,10 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 | **TaskList** | Parallel jobs with status, elapsed time, and optional details | `npx @inkui-cli/inkui add task-list` |
 | **MessageList** | Browse streaming chat history | `npx @inkui-cli/inkui add message-list` |
 | **MessageComposer** | Edit and submit multiline drafts | `npx @inkui-cli/inkui add message-composer` |
+| **TestSummary** | Summarize test outcomes and list failing cases | `npx @inkui-cli/inkui add test-summary` |
+| **CoverageReport** | Compare covered lines against per-file targets | `npx @inkui-cli/inkui add coverage-report` |
+| **ArtifactList** | Display build output sizes and budget overruns | `npx @inkui-cli/inkui add artifact-list` |
+| **DiagnosticList** | Group compiler errors and warnings by source file | `npx @inkui-cli/inkui add diagnostic-list` |
 | **ReviewSummary** | Review configuration before confirming | `npx @inkui-cli/inkui add review-summary` |
 | **ValidationSummary** | Show field errors and correction hints | `npx @inkui-cli/inkui add validation-summary` |
 | **CommandPalette** | Keyboard-searchable terminal actions | `npx @inkui-cli/inkui add command-palette` |
