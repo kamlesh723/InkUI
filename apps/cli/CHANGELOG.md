@@ -1,5 +1,11 @@
 # @inkui-cli/cli
 
+## 0.10.0
+
+### Minor Changes
+
+- 53b5649: Add TestSummary, CoverageReport, ArtifactList and DiagnosticList for reporting build results in terminal apps.
+
 ## 0.9.0
 
 ### Minor Changes
