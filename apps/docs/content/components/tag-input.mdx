@@ -1,0 +1,25 @@
+---
+title: TagInput
+description: Collect editable tags without a predefined list.
+---
+
+Type a tag and press Enter or comma to add it. Exact duplicates and blanks are ignored. Escape clears the draft. Backspace edits it or removes the final tag when the draft is empty.
+
+The parent owns the value. Set `focus={false}` while another field has focus or use `disabled` to lock the control. Piped input leaves the control in display mode.
+
+```sh
+npx @inkui-cli/inkui add tag-input
+```
+
+```tsx
+import React, { useState } from 'react';
+import { render } from 'ink';
+import { TagInput } from './components/ui/tag-input/index.js';
+
+function App() {
+  const [value, setValue] = useState<string[]>(['build']);
+  return <TagInput label="Tags" value={value} onChange={setValue} />;
+}
+
+render(<App />);
+```

@@ -124,3 +124,7 @@ Next: exercise both components in a keyboard-driven support-chat recipe with foc
 All four components installed from public npm 0.10.0 in an empty directory. The copied docs examples rendered failed tests, line coverage targets, artifact budget overruns and diagnostics grouped by file. All 96 local tasks passed. The production changelog and all four reference pages were available. [Feature PR](https://github.com/kamlesh723/InkUI/pull/14) · [Release PR](https://github.com/kamlesh723/InkUI/pull/15) · [Release checks](https://github.com/kamlesh723/InkUI/commit/9ef4e9cd65f2bc409228b6edc8c017555f2aa830/checks)
 
 Next: combine the reports with TaskList and LogView in the runnable build monitor recipe.
+
+## December 18 configuration controls
+
+The configuration wizard needs a reversible boolean switch, a bounded integer editor, inline environment selection and free-form tags. Verify keyboard changes and inactive states for Toggle, NumberStepper, SegmentedControl and TagInput.

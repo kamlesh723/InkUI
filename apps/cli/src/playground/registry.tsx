@@ -23,6 +23,10 @@ import { TestSummary } from '@inkui-cli/test-summary';
 import { CoverageReport } from '@inkui-cli/coverage-report';
 import { ArtifactList } from '@inkui-cli/artifact-list';
 import { DiagnosticList } from '@inkui-cli/diagnostic-list';
+import { Toggle } from '@inkui-cli/toggle';
+import { NumberStepper } from '@inkui-cli/number-stepper';
+import { SegmentedControl } from '@inkui-cli/segmented-control';
+import { TagInput } from '@inkui-cli/tag-input';
 import { ReviewSummary } from '@inkui-cli/review-summary';
 import { ValidationSummary } from '@inkui-cli/validation-summary';
 import { CommandPalette } from '@inkui-cli/command-palette';
@@ -657,6 +661,38 @@ export const registry: ComponentDef[] = [
     props: [],
     render: () => <DiagnosticList diagnostics={[{ id: 'a', path: 'api.ts', line: 12, column: 4, severity: 'error', message: 'Missing return' }, { id: 'b', path: 'api.ts', line: 24, severity: 'warning', message: 'Unused import' }]} />,
     code: () => `import { DiagnosticList } from './components/ui/diagnostic-list';\n\n<DiagnosticList diagnostics={[{ id: 'a', path: 'api.ts', line: 12, column: 4, severity: 'error', message: 'Missing return' }, { id: 'b', path: 'api.ts', line: 24, severity: 'warning', message: 'Unused import' }]} />`,
+  },
+  {
+    name: 'Toggle',
+    pkg: 'toggle',
+    description: 'Switch a setting on or off',
+    props: [],
+    render: () => <Toggle label="Telemetry" value={false} onChange={() => {}} focus={false} />,
+    code: () => "import React, { useState } from 'react';\nimport { render } from 'ink';\nimport { Toggle } from './components/ui/toggle/index.js';\n\nfunction App() {\n  const [value, setValue] = useState<boolean>(false);\n  return <Toggle label=\"Telemetry\" value={value} onChange={setValue} />;\n}\n\nrender(<App />);\n",
+  },
+  {
+    name: 'NumberStepper',
+    pkg: 'number-stepper',
+    description: 'Adjust a bounded integer with arrow keys',
+    props: [],
+    render: () => <NumberStepper label="Retries" min={0} max={4} value={3} onChange={() => {}} focus={false} />,
+    code: () => "import React, { useState } from 'react';\nimport { render } from 'ink';\nimport { NumberStepper } from './components/ui/number-stepper/index.js';\n\nfunction App() {\n  const [value, setValue] = useState<number>(3);\n  return <NumberStepper label=\"Retries\" min={0} max={4} value={value} onChange={setValue} />;\n}\n\nrender(<App />);\n",
+  },
+  {
+    name: 'SegmentedControl',
+    pkg: 'segmented-control',
+    description: 'Choose one option in a horizontal row',
+    props: [],
+    render: () => <SegmentedControl options={['Dev', 'Stage', 'Prod']} value={'Dev'} onChange={() => {}} focus={false} />,
+    code: () => "import React, { useState } from 'react';\nimport { render } from 'ink';\nimport { SegmentedControl } from './components/ui/segmented-control/index.js';\n\nfunction App() {\n  const [value, setValue] = useState<string>('Dev');\n  return <SegmentedControl options={['Dev', 'Stage', 'Prod']} value={value} onChange={setValue} />;\n}\n\nrender(<App />);\n",
+  },
+  {
+    name: 'TagInput',
+    pkg: 'tag-input',
+    description: 'Collect editable tags without a predefined list',
+    props: [],
+    render: () => <TagInput label="Tags" value={['build']} onChange={() => {}} focus={false} />,
+    code: () => "import React, { useState } from 'react';\nimport { render } from 'ink';\nimport { TagInput } from './components/ui/tag-input/index.js';\n\nfunction App() {\n  const [value, setValue] = useState<string[]>(['build']);\n  return <TagInput label=\"Tags\" value={value} onChange={setValue} />;\n}\n\nrender(<App />);\n",
   },
   {
     name: 'ReviewSummary',

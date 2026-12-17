@@ -157,6 +157,22 @@ export const REGISTRY: Record<string, RegistryEntry> = {
     description: 'Group compiler errors and warnings by source file',
     files: ['DiagnosticList.tsx', 'index.ts'],
   },
+  'toggle': {
+    description: 'Switch a setting on or off',
+    files: ['Toggle.tsx', 'index.ts'],
+  },
+  'number-stepper': {
+    description: 'Adjust a bounded integer with arrow keys',
+    files: ['NumberStepper.tsx', 'index.ts'],
+  },
+  'segmented-control': {
+    description: 'Choose one option in a horizontal row',
+    files: ['SegmentedControl.tsx', 'index.ts'],
+  },
+  'tag-input': {
+    description: 'Collect editable tags without a predefined list',
+    files: ['TagInput.tsx', 'index.ts'],
+  },
   'review-summary': {
     description: 'Review configuration before confirming',
     files: ['ReviewSummary.tsx', 'index.ts'],

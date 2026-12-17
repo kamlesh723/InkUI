@@ -1,0 +1,25 @@
+---
+title: Toggle
+description: Switch a setting on or off.
+---
+
+Space or Enter toggles the labeled setting. The text and checkbox show the state even without color.
+
+The parent owns the value. Set `focus={false}` while another field has focus or use `disabled` to lock the control. Piped input leaves the control in display mode.
+
+```sh
+npx @inkui-cli/inkui add toggle
+```
+
+```tsx
+import React, { useState } from 'react';
+import { render } from 'ink';
+import { Toggle } from './components/ui/toggle/index.js';
+
+function App() {
+  const [value, setValue] = useState<boolean>(false);
+  return <Toggle label="Telemetry" value={value} onChange={setValue} />;
+}
+
+render(<App />);
+```
