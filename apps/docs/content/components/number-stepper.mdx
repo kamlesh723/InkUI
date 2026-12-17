@@ -1,0 +1,25 @@
+---
+title: NumberStepper
+description: Adjust a bounded integer with arrow keys.
+---
+
+Up adds one and Down subtracts one. Choose a positive integer step to change the increment. Values stop at the inclusive bounds. Use safe integers for all numeric props.
+
+The parent owns the value. Set `focus={false}` while another field has focus or use `disabled` to lock the control. Piped input leaves the control in display mode.
+
+```sh
+npx @inkui-cli/inkui add number-stepper
+```
+
+```tsx
+import React, { useState } from 'react';
+import { render } from 'ink';
+import { NumberStepper } from './components/ui/number-stepper/index.js';
+
+function App() {
+  const [value, setValue] = useState<number>(3);
+  return <NumberStepper label="Retries" min={0} max={4} value={value} onChange={setValue} />;
+}
+
+render(<App />);
+```

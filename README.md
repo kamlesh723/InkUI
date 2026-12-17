@@ -94,7 +94,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 
 ## Components
 
-**43 components, plus four terminal hooks.**
+**47 components, plus four terminal hooks.**
 
 ### Phase 1 & 2 — Foundations
 
@@ -150,6 +150,10 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 | **CoverageReport** | Compare covered lines against per-file targets | `npx @inkui-cli/inkui add coverage-report` |
 | **ArtifactList** | Display build output sizes and budget overruns | `npx @inkui-cli/inkui add artifact-list` |
 | **DiagnosticList** | Group compiler errors and warnings by source file | `npx @inkui-cli/inkui add diagnostic-list` |
+| **Toggle** | Switch a setting on or off | `npx @inkui-cli/inkui add toggle` |
+| **NumberStepper** | Adjust a bounded integer with arrow keys | `npx @inkui-cli/inkui add number-stepper` |
+| **SegmentedControl** | Choose one option in a horizontal row | `npx @inkui-cli/inkui add segmented-control` |
+| **TagInput** | Collect editable tags without a predefined list | `npx @inkui-cli/inkui add tag-input` |
 | **ReviewSummary** | Review configuration before confirming | `npx @inkui-cli/inkui add review-summary` |
 | **ValidationSummary** | Show field errors and correction hints | `npx @inkui-cli/inkui add validation-summary` |
 | **CommandPalette** | Keyboard-searchable terminal actions | `npx @inkui-cli/inkui add command-palette` |

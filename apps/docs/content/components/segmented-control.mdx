@@ -1,0 +1,25 @@
+---
+title: SegmentedControl
+description: Choose one option in a horizontal row.
+---
+
+Supply unique string options. Left and Right wrap around the row. The selected value appears in brackets. An empty array disables navigation.
+
+The parent owns the value. Set `focus={false}` while another field has focus or use `disabled` to lock the control. Piped input leaves the control in display mode.
+
+```sh
+npx @inkui-cli/inkui add segmented-control
+```
+
+```tsx
+import React, { useState } from 'react';
+import { render } from 'ink';
+import { SegmentedControl } from './components/ui/segmented-control/index.js';
+
+function App() {
+  const [value, setValue] = useState<string>('Dev');
+  return <SegmentedControl options={['Dev', 'Stage', 'Prod']} value={value} onChange={setValue} />;
+}
+
+render(<App />);
+```
