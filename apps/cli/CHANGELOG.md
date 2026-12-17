@@ -1,5 +1,11 @@
 # @inkui-cli/cli
 
+## 0.11.0
+
+### Minor Changes
+
+- 5ff2d55: Add Toggle, NumberStepper, SegmentedControl and TagInput for keyboard-driven terminal setup forms.
+
 ## 0.10.0
 
 ### Minor Changes
