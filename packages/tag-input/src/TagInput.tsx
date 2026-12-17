@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Text, useInput, useStdin } from 'ink';
 
 export interface TagInputProps {
@@ -13,21 +13,27 @@ export function TagInput({
   label, value, onChange, focus = true, disabled = false,
 }: TagInputProps) {
   const [draft, setDraft] = useState('');
+  // Input events can arrive before Ink refreshes its callback after rendering.
+  const pending = useRef('');
+  function edit(text: string) {
+    pending.current = text;
+    setDraft(text);
+  }
   const { isRawModeSupported } = useStdin();
   const active = focus && !disabled && Boolean(isRawModeSupported);
   useInput((input, key) => {
     if (key.ctrl || key.meta) return;
     if (key.return || input === ',') {
-      const tag = draft.trim();
+      const tag = pending.current.trim();
       if (tag && !value.includes(tag)) onChange([...value, tag]);
-      setDraft('');
+      edit('');
     } else if (key.backspace || key.delete) {
-      if (draft) setDraft(text => Array.from(text).slice(0, -1).join(''));
+      if (pending.current) edit(Array.from(pending.current).slice(0, -1).join(''));
       else if (value.length) onChange(value.slice(0, -1));
     } else if (key.escape) {
-      setDraft('');
+      edit('');
     } else if (input && !/[\x00-\x1f\x7f]/.test(input)) {
-      setDraft(text => text + input);
+      edit(pending.current + input);
     }
   }, { isActive: active });
 
