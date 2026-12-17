@@ -112,6 +112,7 @@ Implemented keyboard action search, aliases, scrolling, disabled states, cancell
 | December 16, 2026 | 0.8.0 | ReviewSummary, ValidationSummary | 2 |
 | December 16, 2026 | 0.9.0 | MessageList, MessageComposer | 4 |
 | December 17, 2026 | 0.10.0 | TestSummary, CoverageReport, ArtifactList, DiagnosticList | 4 |
+| December 18, 2026 | 0.11.0 | Toggle, NumberStepper, SegmentedControl, TagInput | 4 |
 
 The configuration summaries were implemented on December 15 and published after midnight in India. Both components installed together in an empty directory using the public 0.8.0 installer. Both copied examples rendered, and both production reference pages and the changelog were available. Release CI, publishing and Vercel passed. [Feature PR](https://github.com/kamlesh723/InkUI/pull/10) · [Release PR](https://github.com/kamlesh723/InkUI/pull/11) · [CI](https://github.com/kamlesh723/InkUI/actions/runs/49627106077) · [Publish](https://github.com/kamlesh723/InkUI/actions/runs/49627105976)
 
@@ -127,4 +128,6 @@ Next: combine the reports with TaskList and LogView in the runnable build monito
 
 ## December 18 configuration controls
 
-The configuration wizard needs a reversible boolean switch, a bounded integer editor, inline environment selection and free-form tags. Verify keyboard changes and inactive states for Toggle, NumberStepper, SegmentedControl and TagInput.
+All four controls installed from public npm 0.11.0 in an empty directory. The copied examples rendered, and the four production pages and changelog were verified. CI exposed a rapid tag submission issue. The fix preserves the latest draft between input events. Release CI, publishing and Vercel passed. [Feature PR](https://github.com/kamlesh723/InkUI/pull/16) · [Release PR](https://github.com/kamlesh723/InkUI/pull/17) · [Checks](https://github.com/kamlesh723/InkUI/commit/d2a1d0de5390ae7f7ae4096a2c1752a53b04241a/checks)
+
+Next: combine the controls with ValidationSummary and ReviewSummary in a configuration wizard recipe that preserves answers across steps.
