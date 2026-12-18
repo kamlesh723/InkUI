@@ -27,6 +27,10 @@ import { Toggle } from '@inkui-cli/toggle';
 import { NumberStepper } from '@inkui-cli/number-stepper';
 import { SegmentedControl } from '@inkui-cli/segmented-control';
 import { TagInput } from '@inkui-cli/tag-input';
+import { BarChart } from '@inkui-cli/bar-chart';
+import { Histogram } from '@inkui-cli/histogram';
+import { Heatmap } from '@inkui-cli/heatmap';
+import { PercentileSummary } from '@inkui-cli/percentile-summary';
 import { ReviewSummary } from '@inkui-cli/review-summary';
 import { ValidationSummary } from '@inkui-cli/validation-summary';
 import { CommandPalette } from '@inkui-cli/command-palette';
@@ -693,6 +697,38 @@ export const registry: ComponentDef[] = [
     props: [],
     render: () => <TagInput label="Tags" value={['build']} onChange={() => {}} focus={false} />,
     code: () => "import React, { useState } from 'react';\nimport { render } from 'ink';\nimport { TagInput } from './components/ui/tag-input/index.js';\n\nfunction App() {\n  const [value, setValue] = useState<string[]>(['build']);\n  return <TagInput label=\"Tags\" value={value} onChange={setValue} />;\n}\n\nrender(<App />);\n",
+  },
+  {
+    name: 'BarChart',
+    pkg: 'bar-chart',
+    description: 'Compare category totals on a common scale',
+    props: [],
+    render: () => <BarChart items={[{ label: 'Build', value: 4 }, { label: 'Test', value: 2 }]} width={6} />,
+    code: () => `import { BarChart } from './components/ui/bar-chart';\n\n<BarChart items={[{ label: 'Build', value: 4 }, { label: 'Test', value: 2 }]} width={6} />`,
+  },
+  {
+    name: 'Histogram',
+    pkg: 'histogram',
+    description: 'Count samples in threshold buckets',
+    props: [],
+    render: () => <Histogram samples={[2, 5, 5, 10, 11]} thresholds={[5, 10]} width={6} />,
+    code: () => `import { Histogram } from './components/ui/histogram';\n\n<Histogram samples={[2, 5, 5, 10, 11]} thresholds={[5, 10]} width={6} />`,
+  },
+  {
+    name: 'Heatmap',
+    pkg: 'heatmap',
+    description: 'Compare activity across rows and time slots',
+    props: [],
+    render: () => <Heatmap rows={[{ label: 'Mon', values: [0, 1, 2, 3, 4] }, { label: 'Tue', values: [4, 0, 2] }]}  />,
+    code: () => `import { Heatmap } from './components/ui/heatmap';\n\n<Heatmap rows={[{ label: 'Mon', values: [0, 1, 2, 3, 4] }, { label: 'Tue', values: [4, 0, 2] }]}  />`,
+  },
+  {
+    name: 'PercentileSummary',
+    pkg: 'percentile-summary',
+    description: 'Report median and tail latency from raw samples',
+    props: [],
+    render: () => <PercentileSummary samples={[20, 10, 30, 40, 120]} unit="ms" />,
+    code: () => `import { PercentileSummary } from './components/ui/percentile-summary';\n\n<PercentileSummary samples={[20, 10, 30, 40, 120]} unit="ms" />`,
   },
   {
     name: 'ReviewSummary',

@@ -173,6 +173,22 @@ export const REGISTRY: Record<string, RegistryEntry> = {
     description: 'Collect editable tags without a predefined list',
     files: ['TagInput.tsx', 'index.ts'],
   },
+  'bar-chart': {
+    description: 'Compare category totals on a common scale',
+    files: ['BarChart.tsx', 'index.ts'],
+  },
+  'histogram': {
+    description: 'Count samples in threshold buckets',
+    files: ['Histogram.tsx', 'index.ts'],
+  },
+  'heatmap': {
+    description: 'Compare activity across rows and time slots',
+    files: ['Heatmap.tsx', 'index.ts'],
+  },
+  'percentile-summary': {
+    description: 'Report median and tail latency from raw samples',
+    files: ['PercentileSummary.tsx', 'index.ts'],
+  },
   'review-summary': {
     description: 'Review configuration before confirming',
     files: ['ReviewSummary.tsx', 'index.ts'],

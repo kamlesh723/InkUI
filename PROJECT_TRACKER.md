@@ -131,3 +131,7 @@ Next: combine the reports with TaskList and LogView in the runnable build monito
 All four controls installed from public npm 0.11.0 in an empty directory. The copied examples rendered, and the four production pages and changelog were verified. CI exposed a rapid tag submission issue. The fix preserves the latest draft between input events. Release CI, publishing and Vercel passed. [Feature PR](https://github.com/kamlesh723/InkUI/pull/16) · [Release PR](https://github.com/kamlesh723/InkUI/pull/17) · [Checks](https://github.com/kamlesh723/InkUI/commit/d2a1d0de5390ae7f7ae4096a2c1752a53b04241a/checks)
 
 Next: combine the controls with ValidationSummary and ReviewSummary in a configuration wizard recipe that preserves answers across steps.
+
+## December 19 terminal metrics
+
+Build-monitor authors need to compare stage durations and spot slow runs. Check category scaling, threshold boundaries, activity across time slots and nearest-rank tail latency using BarChart, Histogram, Heatmap and PercentileSummary.
