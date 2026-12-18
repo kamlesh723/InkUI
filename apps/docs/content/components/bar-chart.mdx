@@ -1,0 +1,18 @@
+---
+title: BarChart
+description: Compare category totals on a common scale.
+---
+
+Set width to the maximum bar length in cells (default 20). Nonnegative values scale to the largest category. Negative and nonfinite values show N/A.
+
+```sh
+npx @inkui-cli/inkui add bar-chart
+```
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { BarChart } from './components/ui/bar-chart/index.js';
+
+render(<BarChart items={[{ label: 'Build', value: 4 }, { label: 'Test', value: 2 }]} width={6} />);
+```

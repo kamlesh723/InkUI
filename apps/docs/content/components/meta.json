@@ -8,6 +8,6 @@
     "scroll-area", "log-view", "tabs", "accordion",
     "streaming-text", "token-counter", "code-block", "diff-view", "typewriter",
     "tree-view", "autocomplete", "stepper", "message-list", "message-composer", "test-summary", "coverage-report", "artifact-list", "diagnostic-list", "toggle", "number-stepper", "segmented-control", "tag-input", "review-summary", "validation-summary", "command-palette", "task-list", "data-table",
-    "gauge", "sparkline", "markdown", "json-viewer"
+    "gauge", "bar-chart", "histogram", "heatmap", "percentile-summary", "sparkline", "markdown", "json-viewer"
   ]
 }

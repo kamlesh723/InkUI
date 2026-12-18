@@ -1,0 +1,18 @@
+---
+title: Heatmap
+description: Compare activity across rows and time slots.
+---
+
+Each row contains a label and an ordered array of counts. All rows share one intensity scale. Dots mark zero and question marks flag invalid counts.
+
+```sh
+npx @inkui-cli/inkui add heatmap
+```
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { Heatmap } from './components/ui/heatmap/index.js';
+
+render(<Heatmap rows={[{ label: 'Mon', values: [0, 1, 2, 3, 4] }, { label: 'Tue', values: [4, 0, 2] }]} />);
+```

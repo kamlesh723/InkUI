@@ -94,7 +94,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 
 ## Components
 
-**47 components, plus four terminal hooks.**
+**51 components, plus four terminal hooks.**
 
 ### Phase 1 & 2 — Foundations
 
@@ -154,6 +154,10 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 | **NumberStepper** | Adjust a bounded integer with arrow keys | `npx @inkui-cli/inkui add number-stepper` |
 | **SegmentedControl** | Choose one option in a horizontal row | `npx @inkui-cli/inkui add segmented-control` |
 | **TagInput** | Collect editable tags without a predefined list | `npx @inkui-cli/inkui add tag-input` |
+| **BarChart** | Compare category totals on a common scale | `npx @inkui-cli/inkui add bar-chart` |
+| **Histogram** | Count samples in threshold buckets | `npx @inkui-cli/inkui add histogram` |
+| **Heatmap** | Compare activity across rows and time slots | `npx @inkui-cli/inkui add heatmap` |
+| **PercentileSummary** | Report median and tail latency from raw samples | `npx @inkui-cli/inkui add percentile-summary` |
 | **ReviewSummary** | Review configuration before confirming | `npx @inkui-cli/inkui add review-summary` |
 | **ValidationSummary** | Show field errors and correction hints | `npx @inkui-cli/inkui add validation-summary` |
 | **CommandPalette** | Keyboard-searchable terminal actions | `npx @inkui-cli/inkui add command-palette` |

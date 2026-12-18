@@ -1,0 +1,18 @@
+---
+title: PercentileSummary
+description: Report median and tail latency from raw samples.
+---
+
+The summary uses nearest-rank percentiles. Nonfinite samples are excluded. The optional unit is appended to each result. Input order is preserved.
+
+```sh
+npx @inkui-cli/inkui add percentile-summary
+```
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { PercentileSummary } from './components/ui/percentile-summary/index.js';
+
+render(<PercentileSummary samples={[20, 10, 30, 40, 120]} unit="ms" />);
+```
