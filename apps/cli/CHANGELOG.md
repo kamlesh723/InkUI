@@ -1,5 +1,11 @@
 # @inkui-cli/cli
 
+## 0.12.0
+
+### Minor Changes
+
+- e3af84d: Add BarChart, Histogram, Heatmap and PercentileSummary for terminal performance dashboards.
+
 ## 0.11.0
 
 ### Minor Changes
