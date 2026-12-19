@@ -1,5 +1,11 @@
 # @inkui-cli/cli
 
+## 0.12.1
+
+### Patch Changes
+
+- 01b1bcd: Link to the searchable live component gallery from the CLI README and show an example of Histogram output.
+
 ## 0.12.0
 
 ### Minor Changes
