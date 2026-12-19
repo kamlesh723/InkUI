@@ -3,11 +3,17 @@ title: Histogram
 description: Count samples in threshold buckets.
 ---
 
+<ComponentPreview id="histogram" />
+
 Pass numeric cutoffs in thresholds. Each bucket includes its upper cutoff and excludes the previous one. Repeated cutoffs are merged and nonfinite numbers ignored. Width sets the longest bar (default 20).
+
+## Installation
 
 ```sh
 npx @inkui-cli/inkui add histogram
 ```
+
+## Usage
 
 ```tsx
 import React from 'react';

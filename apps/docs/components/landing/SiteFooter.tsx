@@ -69,7 +69,7 @@ export default function SiteFooter() {
           </div>
           <nav style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <Link href="/docs/getting-started/introduction" className="footer-link">Docs</Link>
-            <Link href="/docs/components/spinner" className="footer-link">Components</Link>
+            <Link href="/components" className="footer-link">Components</Link>
             <Link href="/changelog" className="footer-link">
               Changelog
             </Link>

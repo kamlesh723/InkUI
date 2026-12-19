@@ -45,7 +45,7 @@ export default function SiteNav() {
           style={{ gap: 24, flex: 1, alignItems: 'center' }}
         >
           <Link href="/docs/getting-started/introduction" className="nav-link" style={{ lineHeight: 1 }}>Docs</Link>
-          <Link href="/docs/components/spinner" className="nav-link" style={{ lineHeight: 1 }}>Components</Link>
+          <Link href="/components" className="nav-link" style={{ lineHeight: 1 }}>Components</Link>
           <Link href="/changelog" className="nav-link" style={{ lineHeight: 1 }}>Changelog</Link>
         </nav>
 
@@ -112,7 +112,7 @@ export default function SiteNav() {
             Docs
           </Link>
           <Link
-            href="/docs/components/spinner"
+            href="/components"
             className="nav-link"
             onClick={() => setMenuOpen(false)}
             style={{ fontSize: '0.9rem' }}

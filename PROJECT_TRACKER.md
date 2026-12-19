@@ -1,12 +1,18 @@
 # InkUI project tracker
 
-Last updated December 12, 2026.
+Last updated December 19, 2026.
+
+## Component previews
+
+- Added browser demos for the 17 missing components, a [searchable gallery](https://inkui-lib.vercel.app/components), sitemap and README examples.
+- The docs build checks each rendered page against the CLI registry. For new components, compare demo interactions and sample output with the actual Ink component.
+- Next, collect feedback on the gallery and identify demos that need more terminal states.
 
 ## Project map
 
 | Area | Where to start | What it does |
 | --- | --- | --- |
-| Terminal components | [packages](packages) | 34 component packages for input, feedback, layout, navigation, data and streaming. Panel also exports SplitPane. |
+| Terminal components | [packages](packages) | 51 component packages for input, feedback, layout, navigation, data and streaming. Panel also exports SplitPane. |
 | Shared code | [core](packages/core/src), [hooks](packages/hooks/src) | Theme and border tokens, focus management, key bindings, terminal size and async state. |
 | CLI | [apps/cli](apps/cli) | Lists and copies source, previews foundation components, and exports themes. The registry build copies package source and rewrites core imports to the generated `_core.ts`. |
 | Website | [apps/docs](apps/docs) | Next.js landing page, Fumadocs MDX, animated browser previews and a Fumadocs search endpoint. |

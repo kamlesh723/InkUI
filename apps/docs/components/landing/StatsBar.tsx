@@ -1,9 +1,10 @@
 'use client';
 
+import meta from '@/content/components/meta.json';
 export default function StatsBar() {
   const stats = [
-    '34 Components',
-    '33 npm packages',
+    `${meta.pages.length} Components`,
+    'Live previews',
     'TypeScript',
     'MIT License',
   ];

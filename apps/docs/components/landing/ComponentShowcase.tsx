@@ -555,7 +555,7 @@ export default function ComponentShowcase() {
         {/* ── Browse all link ─── */}
         <div style={{ textAlign: 'center', marginTop: 28 }}>
           <a
-            href={hasDirectDocsLink ? `/docs/components/${activeId}` : '/docs/components/spinner'}
+            href={hasDirectDocsLink ? `/docs/components/${activeId}` : '/components'}
             style={{
               color: '#06B6D4',
               fontSize: '0.875rem',

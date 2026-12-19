@@ -3,11 +3,17 @@ title: MessageList
 description: Browse messages while new replies stream.
 ---
 
+<ComponentPreview id="message-list" />
+
 Pass messages in chronological order with stable unique IDs. Update a message body as tokens arrive. The newest messages stay visible until Up moves into history. Down scrolls forward and End resumes following. The limit counts messages, including multiline messages. When combining this with MessageComposer, give keyboard focus to one component at a time.
+
+## Installation
 
 ```sh
 npx @inkui-cli/inkui add message-list
 ```
+
+## Usage
 
 ```tsx
 import React from 'react';

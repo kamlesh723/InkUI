@@ -1,3 +1,4 @@
+import meta from '@/content/components/meta.json';
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
@@ -112,7 +113,7 @@ export default function OGImage() {
             gap: 16,
           }}
         >
-          {['15+ Components', 'TypeScript', 'MIT License'].map((label) => (
+          {[`${meta.pages.length} Components`, 'TypeScript', 'MIT License'].map((label) => (
             <div
               key={label}
               style={{
