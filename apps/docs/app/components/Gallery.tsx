@@ -22,7 +22,10 @@ export default function Gallery({ items }: { items: Item[] }) {
     <div className={styles.grid}>
       <div>
         <input type="search" aria-label="Search components" placeholder="Search components…" value={query}
-          onChange={e => setQuery(e.target.value)} />
+          onChange={e => {
+            setQuery(e.target.value);
+            setSelected(e.target.value.trim().toLowerCase() || 'histogram');
+          }} />
         <div className={styles.list} key={query}>
           {results.map(item => <button key={item.id} aria-pressed={item === active}
             onClick={() => setSelected(item.id)}>{item.title}</button>)}
