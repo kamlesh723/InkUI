@@ -3,13 +3,19 @@ title: SegmentedControl
 description: Choose one option in a horizontal row.
 ---
 
+<ComponentPreview id="segmented-control" />
+
 Supply unique string options. Left and Right wrap around the row. The selected value appears in brackets. An empty array disables navigation.
 
 The parent owns the value. Set `focus={false}` while another field has focus or use `disabled` to lock the control. Piped input leaves the control in display mode.
 
+## Installation
+
 ```sh
 npx @inkui-cli/inkui add segmented-control
 ```
+
+## Usage
 
 ```tsx
 import React, { useState } from 'react';

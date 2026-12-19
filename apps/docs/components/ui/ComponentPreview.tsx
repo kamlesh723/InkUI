@@ -1,5 +1,6 @@
 'use client';
 
+import { terminalExamples } from './TerminalExamples';
 import { useState, useEffect, useCallback } from 'react';
 import { Copy, Check, Eye } from 'lucide-react';
 import LogViewPreview from './LogViewPreview';
@@ -138,26 +139,26 @@ function TablePreview() {
   return (
     <div style={{ fontFamily: 'var(--font-geist-mono, monospace)', fontSize: '0.78rem', lineHeight: 1.8 }}>
       <div style={{ marginBottom: 8, color: '#5E7A96', fontSize: '0.72rem' }}>Table · auto-column sizing</div>
-      <div style={{ color: '#2D4460' }}>{'┌─────────────┬──────┬──────────┐'}</div>
+      <div style={{ color: '#8099b4' }}>{'┌─────────────┬──────┬──────────┐'}</div>
       <div>
-        <span style={{ color: '#2D4460' }}>{'│ '}</span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>{'Name        '}</span>
-        <span style={{ color: '#2D4460' }}>{'│ '}</span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>{' PID'}</span>
-        <span style={{ color: '#2D4460' }}>{'  │ '}</span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>{'Status  '}</span>
-        <span style={{ color: '#2D4460' }}>{'│'}</span>
+        <span style={{ color: '#8099b4' }}>{'│ '}</span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>{'Name        '}</span>
+        <span style={{ color: '#8099b4' }}>{'│ '}</span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>{' PID'}</span>
+        <span style={{ color: '#8099b4' }}>{'  │ '}</span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>{'Status  '}</span>
+        <span style={{ color: '#8099b4' }}>{'│'}</span>
       </div>
-      <div style={{ color: '#2D4460' }}>{'├─────────────┼──────┼──────────┤'}</div>
+      <div style={{ color: '#8099b4' }}>{'├─────────────┼──────┼──────────┤'}</div>
       {rows.map((row) => (
         <div key={row.name}>
-          <span style={{ color: '#2D4460' }}>{'│ '}</span>
+          <span style={{ color: '#8099b4' }}>{'│ '}</span>
           <span style={{ color: '#94A3B8' }}>{row.name.padEnd(12)}</span>
-          <span style={{ color: '#2D4460' }}>{'│ '}</span>
+          <span style={{ color: '#8099b4' }}>{'│ '}</span>
           <span style={{ color: '#94A3B8' }}>{row.pid.padStart(4) + '  '}</span>
-          <span style={{ color: '#2D4460' }}>{'│ '}</span>
+          <span style={{ color: '#8099b4' }}>{'│ '}</span>
           <span style={{ color: sc[row.status] }}>{row.status.padEnd(8)}</span>
-          <span style={{ color: '#2D4460' }}>{'│'}</span>
+          <span style={{ color: '#8099b4' }}>{'│'}</span>
         </div>
       ))}
-      <div style={{ color: '#2D4460' }}>{'└─────────────┴──────┴──────────┘'}</div>
+      <div style={{ color: '#8099b4' }}>{'└─────────────┴──────┴──────────┘'}</div>
     </div>
   );
 }
@@ -424,10 +425,10 @@ function DividerPreview() {
     <div style={{ fontFamily: 'var(--font-geist-mono, monospace)', fontSize: '0.82rem', width: '100%', overflow: 'hidden' }}>
       <div style={{ marginBottom: 12, color: '#5E7A96', fontSize: '0.72rem' }}>Divider · separator styles</div>
       {[
-        { chars: '─', label: 'default',  color: '#2D4460' },
+        { chars: '─', label: 'default',  color: '#8099b4' },
         { chars: '═', label: 'double',   color: '#3D5068' },
         { chars: '━', label: 'bold',     color: '#06B6D4' },
-        { chars: '┄', label: 'dashed',   color: '#2D4460' },
+        { chars: '┄', label: 'dashed',   color: '#8099b4' },
       ].map(({ chars, label, color }) => (
         <div key={label} style={{ marginBottom: 10, display: 'flex', alignItems: 'center', gap: 8, overflow: 'hidden' }}>
           <span style={{ color: '#5E7A96', fontSize: '0.7rem', flexShrink: 0, minWidth: 48 }}>{label}</span>
@@ -445,7 +446,7 @@ function HeaderPreview() {
       <div style={{ marginBottom: 10, background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.2)', padding: '5px 12px', borderRadius: 4, color: '#06B6D4' }}>
         ◆ MyApp <span style={{ color: '#3D5068' }}>v2.1.0</span>
       </div>
-      <div style={{ color: '#2D4460', marginBottom: 10, overflow: 'hidden', whiteSpace: 'nowrap' }}>
+      <div style={{ color: '#8099b4', marginBottom: 10, overflow: 'hidden', whiteSpace: 'nowrap' }}>
         {'═'.repeat(28)}
       </div>
       <div style={{ color: '#5E7A96', marginBottom: 2, overflow: 'hidden', whiteSpace: 'nowrap' }}>{'┌' + '─'.repeat(26) + '┐'}</div>
@@ -636,13 +637,13 @@ function CodeBlockPreview() {
   return (
     <div style={{ fontFamily: 'var(--font-geist-mono, monospace)', fontSize: '0.78rem', lineHeight: 1.9 }}>
       <div style={{ marginBottom: 8, color: '#5E7A96', fontSize: '0.72rem' }}>CodeBlock · syntax highlight + line nav</div>
-      <div style={{ color: '#2D4460' }}>╭─ server.ts ──────────────────────╮</div>
-      <div style={hl(0)}><span style={{ color: '#2D4460' }}>│ </span><span style={{ color: '#3D5068' }}>1</span><span style={{ color: '#2D4460' }}> │ </span><span style={{ color: '#A855F7' }}>import</span><span style={{ color: '#94A3B8' }}> express </span><span style={{ color: '#A855F7' }}>from</span><span style={{ color: '#22C55E' }}> 'express'</span><span style={{ color: '#2D4460' }}> │</span></div>
-      <div style={hl(1)}><span style={{ color: '#2D4460' }}>│ </span><span style={{ color: '#3D5068' }}>2</span><span style={{ color: '#2D4460' }}> │ </span><span style={{ color: '#A855F7' }}>import</span><span style={{ color: '#94A3B8' }}> path </span><span style={{ color: '#A855F7' }}>from</span><span style={{ color: '#22C55E' }}> 'path'</span><span style={{ color: '#2D4460' }}>   │</span></div>
-      <div style={hl(2)}><span style={{ color: '#2D4460' }}>│ </span><span style={{ color: '#3D5068' }}>3</span><span style={{ color: '#2D4460' }}> │ </span><span style={{ color: '#A855F7' }}>const</span><span style={{ color: '#94A3B8' }}> app </span><span style={{ color: '#06B6D4' }}>=</span><span style={{ color: '#EAB308' }}> express</span><span style={{ color: '#94A3B8' }}>()</span><span style={{ color: '#2D4460' }}>   │</span></div>
-      <div style={hl(3)}><span style={{ color: '#2D4460' }}>│ </span><span style={{ color: '#3D5068' }}>4</span><span style={{ color: '#2D4460' }}> │ </span><span style={{ color: '#A855F7' }}>const</span><span style={{ color: '#94A3B8' }}> PORT </span><span style={{ color: '#06B6D4' }}>=</span><span style={{ color: '#06B6D4' }}> 3000</span><span style={{ color: '#2D4460' }}>        │</span></div>
-      <div style={hl(4)}><span style={{ color: '#2D4460' }}>│ </span><span style={{ color: '#3D5068' }}>5</span><span style={{ color: '#2D4460' }}> │ </span><span style={{ color: '#EAB308' }}>app</span><span style={{ color: '#94A3B8' }}>.</span><span style={{ color: '#EAB308' }}>listen</span><span style={{ color: '#94A3B8' }}>(PORT)</span><span style={{ color: '#2D4460' }}>     │</span></div>
-      <div style={{ color: '#2D4460' }}>╰──────────────────────────────────╯</div>
+      <div style={{ color: '#8099b4' }}>╭─ server.ts ──────────────────────╮</div>
+      <div style={hl(0)}><span style={{ color: '#8099b4' }}>│ </span><span style={{ color: '#3D5068' }}>1</span><span style={{ color: '#8099b4' }}> │ </span><span style={{ color: '#A855F7' }}>import</span><span style={{ color: '#94A3B8' }}> express </span><span style={{ color: '#A855F7' }}>from</span><span style={{ color: '#22C55E' }}> 'express'</span><span style={{ color: '#8099b4' }}> │</span></div>
+      <div style={hl(1)}><span style={{ color: '#8099b4' }}>│ </span><span style={{ color: '#3D5068' }}>2</span><span style={{ color: '#8099b4' }}> │ </span><span style={{ color: '#A855F7' }}>import</span><span style={{ color: '#94A3B8' }}> path </span><span style={{ color: '#A855F7' }}>from</span><span style={{ color: '#22C55E' }}> 'path'</span><span style={{ color: '#8099b4' }}>   │</span></div>
+      <div style={hl(2)}><span style={{ color: '#8099b4' }}>│ </span><span style={{ color: '#3D5068' }}>3</span><span style={{ color: '#8099b4' }}> │ </span><span style={{ color: '#A855F7' }}>const</span><span style={{ color: '#94A3B8' }}> app </span><span style={{ color: '#06B6D4' }}>=</span><span style={{ color: '#EAB308' }}> express</span><span style={{ color: '#94A3B8' }}>()</span><span style={{ color: '#8099b4' }}>   │</span></div>
+      <div style={hl(3)}><span style={{ color: '#8099b4' }}>│ </span><span style={{ color: '#3D5068' }}>4</span><span style={{ color: '#8099b4' }}> │ </span><span style={{ color: '#A855F7' }}>const</span><span style={{ color: '#94A3B8' }}> PORT </span><span style={{ color: '#06B6D4' }}>=</span><span style={{ color: '#06B6D4' }}> 3000</span><span style={{ color: '#8099b4' }}>        │</span></div>
+      <div style={hl(4)}><span style={{ color: '#8099b4' }}>│ </span><span style={{ color: '#3D5068' }}>5</span><span style={{ color: '#8099b4' }}> │ </span><span style={{ color: '#EAB308' }}>app</span><span style={{ color: '#94A3B8' }}>.</span><span style={{ color: '#EAB308' }}>listen</span><span style={{ color: '#94A3B8' }}>(PORT)</span><span style={{ color: '#8099b4' }}>     │</span></div>
+      <div style={{ color: '#8099b4' }}>╰──────────────────────────────────╯</div>
     </div>
   );
 }
@@ -849,33 +850,33 @@ function DataTablePreview() {
   return (
     <div style={{ fontFamily: 'var(--font-geist-mono, monospace)', fontSize: '0.78rem', lineHeight: 1.8 }}>
       <div style={{ marginBottom: 6, color: '#5E7A96', fontSize: '0.72rem' }}>DataTable · live values · sort / filter</div>
-      <div style={{ color: '#2D4460' }}>{'┌──────────┬───────┬──────────┬─────────┐'}</div>
+      <div style={{ color: '#8099b4' }}>{'┌──────────┬───────┬──────────┬─────────┐'}</div>
       <div>
-        <span style={{ color: '#2D4460' }}>│ </span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>Process  </span>
-        <span style={{ color: '#2D4460' }}>│ </span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>CPU   </span>
-        <span style={{ color: '#2D4460' }}>│ </span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>Memory  </span>
-        <span style={{ color: '#2D4460' }}>│ </span><span style={{ color: '#06B6D4', fontWeight: 600 }}>State   </span>
-        <span style={{ color: '#2D4460' }}>│</span>
+        <span style={{ color: '#8099b4' }}>│ </span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>Process  </span>
+        <span style={{ color: '#8099b4' }}>│ </span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>CPU   </span>
+        <span style={{ color: '#8099b4' }}>│ </span><span style={{ color: '#E2E8F0', fontWeight: 600 }}>Memory  </span>
+        <span style={{ color: '#8099b4' }}>│ </span><span style={{ color: '#06B6D4', fontWeight: 600 }}>State   </span>
+        <span style={{ color: '#8099b4' }}>│</span>
       </div>
-      <div style={{ color: '#2D4460' }}>{'├──────────┼───────┼──────────┼─────────┤'}</div>
+      <div style={{ color: '#8099b4' }}>{'├──────────┼───────┼──────────┼─────────┤'}</div>
       {rows.map((r, i) => {
         const sel = i === activeRow;
         const sc = r.status === 'running' ? '#22C55E' : r.status === 'idle' ? '#06B6D4' : '#EF4444';
         return (
           <div key={r.name} style={{ background: sel ? 'rgba(6,182,212,0.07)' : 'transparent' }}>
-            <span style={{ color: sel ? '#06B6D4' : '#2D4460' }}>│ </span>
+            <span style={{ color: sel ? '#06B6D4' : '#8099b4' }}>│ </span>
             <span style={{ color: sel ? '#E2E8F0' : '#94A3B8' }}>{r.name.padEnd(8)}</span>
-            <span style={{ color: sel ? '#06B6D4' : '#2D4460' }}>│ </span>
+            <span style={{ color: sel ? '#06B6D4' : '#8099b4' }}>│ </span>
             <span style={{ color: sel ? '#E2E8F0' : '#94A3B8' }}>{r.cpu.padEnd(5)}</span>
-            <span style={{ color: sel ? '#06B6D4' : '#2D4460' }}>│ </span>
+            <span style={{ color: sel ? '#06B6D4' : '#8099b4' }}>│ </span>
             <span style={{ color: sel ? '#E2E8F0' : '#94A3B8' }}>{r.mem.padEnd(8)}</span>
-            <span style={{ color: sel ? '#06B6D4' : '#2D4460' }}>│ </span>
+            <span style={{ color: sel ? '#06B6D4' : '#8099b4' }}>│ </span>
             <span style={{ color: sc }}>{r.status.padEnd(7)}</span>
-            <span style={{ color: sel ? '#06B6D4' : '#2D4460' }}>│</span>
+            <span style={{ color: sel ? '#06B6D4' : '#8099b4' }}>│</span>
           </div>
         );
       })}
-      <div style={{ color: '#2D4460' }}>{'└──────────┴───────┴──────────┴─────────┘'}</div>
+      <div style={{ color: '#8099b4' }}>{'└──────────┴───────┴──────────┴─────────┘'}</div>
     </div>
   );
 }
@@ -1062,44 +1063,32 @@ function PanelPreview() {
       <div style={{ marginBottom: 8, color: '#5E7A96', fontSize: '0.72rem' }}>Panel · SplitPane layout</div>
       <div style={{ display: 'flex', gap: 8 }}>
         <div>
-          <div style={{ color: '#2D4460' }}>╭─ Files ─────╮</div>
+          <div style={{ color: '#8099b4' }}>╭─ Files ─────╮</div>
           {files.map((f, i) => (
             <div key={f}>
-              <span style={{ color: '#2D4460' }}>│ </span>
+              <span style={{ color: '#8099b4' }}>│ </span>
               <span style={{ color: i === activeFile ? '#06B6D4' : '#3D5068' }}>
                 {i === activeFile ? '❯ ' : '  '}{f.padEnd(9)}
               </span>
-              <span style={{ color: '#2D4460' }}>│</span>
+              <span style={{ color: '#8099b4' }}>│</span>
             </div>
           ))}
-          <div style={{ color: '#2D4460' }}>╰─────────────╯</div>
+          <div style={{ color: '#8099b4' }}>╰─────────────╯</div>
         </div>
         <div>
-          <div style={{ color: '#2D4460' }}>╭─ {files[activeFile].padEnd(12)}──╮</div>
+          <div style={{ color: '#8099b4' }}>╭─ {files[activeFile].padEnd(12)}──╮</div>
           {previews[activeFile].map((line, i) => (
-            <div key={i}><span style={{ color: '#2D4460' }}>│ </span>{line}<span style={{ color: '#2D4460' }}> │</span></div>
+            <div key={i}><span style={{ color: '#8099b4' }}>│ </span>{line}<span style={{ color: '#8099b4' }}> │</span></div>
           ))}
-          <div style={{ color: '#2D4460' }}>╰────────────────╯</div>
+          <div style={{ color: '#8099b4' }}>╰────────────────╯</div>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function GenericPreview({ id }: { id: string }) {
-  return (
-    <div style={{ fontFamily: 'var(--font-geist-mono, monospace)', fontSize: '0.85rem', color: '#5E7A96' }}>
-      <div style={{ marginBottom: 8, fontSize: '0.72rem' }}>{id} · preview</div>
-      <div style={{ color: '#94A3B8' }}>Component running in terminal...</div>
-      <div style={{ marginTop: 8 }}>
-        <span style={{ color: '#22C55E' }}>✓</span>
-        <span style={{ color: '#5E7A96' }}> Ready</span>
       </div>
     </div>
   );
 }
 
 const PREVIEWS: Record<string, () => React.ReactElement> = {
+  ...terminalExamples,
   // Phase 1 & 2
   spinner:            SpinnerPreview,
   badge:              BadgePreview,
@@ -1176,11 +1165,13 @@ function CopyBtn({ text }: { text: string }) {
 
 /* ── Main export ─────────────────────────────────────────────────── */
 export default function ComponentPreview({ id }: { id: string }) {
-  const PreviewComp = PREVIEWS[id] ?? (() => <GenericPreview id={id} />);
+  const PreviewComp = PREVIEWS[id];
+  if (!PreviewComp) throw new Error(`Missing preview for ${id}`);
   const installCmd  = `npx @inkui-cli/inkui add ${id}`;
 
   return (
     <div
+      data-preview={id}
       style={{
         margin: '20px 0 16px',
         border: '1px solid rgba(6,182,212,0.18)',
@@ -1242,7 +1233,7 @@ export default function ComponentPreview({ id }: { id: string }) {
           minHeight: 120,
           display: 'flex',
           alignItems: 'center',
-          overflow: 'hidden',
+          overflowX: 'auto',
           maxWidth: '100%',
           boxSizing: 'border-box',
         }}
@@ -1255,7 +1246,7 @@ export default function ComponentPreview({ id }: { id: string }) {
         style={{
           padding: '8px 14px',
           borderTop: '1px solid rgba(255,255,255,0.04)',
-          color: '#2D4460',
+          color: '#8099b4',
           fontSize: '0.68rem',
           fontFamily: 'var(--font-geist-mono, monospace)',
           display: 'flex',

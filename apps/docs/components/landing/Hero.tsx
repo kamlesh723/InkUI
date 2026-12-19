@@ -167,7 +167,7 @@ export default function Hero() {
             Get Started →
           </Link>
           <Link
-            href="/#components"
+            href="/components"
             onMouseEnter={() => setSecondaryHovered(true)}
             onMouseLeave={() => setSecondaryHovered(false)}
             style={{

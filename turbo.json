@@ -8,7 +8,7 @@
     },
     "@inkui-cli/docs#build": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/cli/CHANGELOG.md", "$TURBO_ROOT$/apps/cli/package.json"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/cli/CHANGELOG.md", "$TURBO_ROOT$/apps/cli/package.json", "$TURBO_ROOT$/apps/cli/src/registry.ts"],
       "outputs": [".next/**", "!.next/cache/**"]
     },
     "build": {

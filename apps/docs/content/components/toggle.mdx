@@ -3,13 +3,19 @@ title: Toggle
 description: Switch a setting on or off.
 ---
 
+<ComponentPreview id="toggle" />
+
 Space or Enter toggles the labeled setting. The text and checkbox show the state even without color.
 
 The parent owns the value. Set `focus={false}` while another field has focus or use `disabled` to lock the control. Piped input leaves the control in display mode.
 
+## Installation
+
 ```sh
 npx @inkui-cli/inkui add toggle
 ```
+
+## Usage
 
 ```tsx
 import React, { useState } from 'react';

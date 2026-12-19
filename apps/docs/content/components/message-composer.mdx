@@ -3,11 +3,17 @@ title: MessageComposer
 description: Compose and submit multiline terminal messages.
 ---
 
+<ComponentPreview id="message-composer" />
+
 Enter inserts a newline and Ctrl+S submits a nonblank draft. Backspace removes the final Unicode code point. The parent controls the text and decides when to clear it. Set focus to false while navigating the transcript. With piped input, the component renders the draft without capturing keys.
+
+## Installation
 
 ```sh
 npx @inkui-cli/inkui add message-composer
 ```
+
+## Usage
 
 ```tsx
 import React, { useState } from 'react';

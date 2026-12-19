@@ -3,13 +3,19 @@ title: TagInput
 description: Collect editable tags without a predefined list.
 ---
 
+<ComponentPreview id="tag-input" />
+
 Type a tag and press Enter or comma to add it. Exact duplicates and blanks are ignored. Escape clears the draft. Backspace edits it or removes the final tag when the draft is empty.
 
 The parent owns the value. Set `focus={false}` while another field has focus or use `disabled` to lock the control. Piped input leaves the control in display mode.
 
+## Installation
+
 ```sh
 npx @inkui-cli/inkui add tag-input
 ```
+
+## Usage
 
 ```tsx
 import React, { useState } from 'react';

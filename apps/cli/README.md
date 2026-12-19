@@ -11,3 +11,19 @@ npx @inkui-cli/inkui add spinner log-view
 Run the installer from your application directory. Edit the generated files under `components/ui`. Existing component files are preserved unless you pass `--overwrite`.
 
 [Getting started](https://inkui-lib.vercel.app/docs/getting-started/introduction) | [LogView example](https://inkui-lib.vercel.app/docs/components/log-view) | [Release history](https://inkui-lib.vercel.app/changelog)
+
+## Try a component
+
+[Browse the live gallery](https://inkui-lib.vercel.app/components) or [switch datasets in Histogram](https://inkui-lib.vercel.app/docs/components/histogram).
+
+For samples `[2, 5, 5, 10, 11]` and cutoffs `[5, 10]`, Histogram renders these bucket counts at width 6.
+
+```text
+≤ 5  3 ██████
+> 5 and ≤ 10  1 ██
+> 10  1 ██
+```
+
+```sh
+npx @inkui-cli/inkui add histogram
+```

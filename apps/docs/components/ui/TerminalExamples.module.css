@@ -1,0 +1,28 @@
+.terminal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  color: #d4e4f5;
+  font: 14px/1.65 var(--font-geist-mono), monospace;
+  overflow-wrap: anywhere;
+}
+.terminal b, .terminal small { color: #93b6d2; }
+.output { white-space: pre-wrap; max-width: 100%; }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; max-width: 100%; }
+.terminal :is(button,input,textarea) {
+  font: inherit;
+  color: #cceaf7;
+  background: #0c1d30;
+  border: 1px solid #294460;
+  border-radius: 6px;
+  padding: 5px 10px;
+  max-width: 100%;
+}
+.terminal textarea { width: 100%; }
+.terminal button { cursor: pointer; font-size: 13px; text-align: left; }
+.terminal button:is(:hover, [aria-pressed=true], [aria-checked=true]) { border-color: #22d3ee; color: #67e8f9; }
+.terminal :focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+.terminal button:disabled { opacity: .6; cursor: default; }

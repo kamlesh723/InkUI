@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://inkui-lib.vercel.app">inkui-lib.vercel.app</a> ·
   <a href="https://inkui-lib.vercel.app/docs/getting-started/introduction">Docs</a> ·
-  <a href="https://inkui-lib.vercel.app/docs/components/spinner">Components</a>
+  <a href="https://inkui-lib.vercel.app/components">Live previews</a>
 </p>
 
 <p align="center">
@@ -35,6 +35,22 @@
 <br/>
 
 ---
+
+## Try a component
+
+[Browse the live gallery](https://inkui-lib.vercel.app/components) or [switch datasets in Histogram](https://inkui-lib.vercel.app/docs/components/histogram).
+
+For samples `[2, 5, 5, 10, 11]` and cutoffs `[5, 10]`, Histogram renders these bucket counts at width 6.
+
+```text
+≤ 5  3 ██████
+> 5 and ≤ 10  1 ██
+> 10  1 ██
+```
+
+```sh
+npx @inkui-cli/inkui add histogram
+```
 
 ## The idea
 
@@ -100,72 +116,72 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 
 | Component | What it does | Install |
 |---|---|---|
-| **Spinner** | Animated spinner — `dots` `line` `arc` `bounce` | `npx @inkui-cli/inkui add spinner` |
-| **Badge** | Status chip — `default` `success` `warning` `error` `info` | `npx @inkui-cli/inkui add badge` |
-| **ProgressBar** | Fill bar with `%`, auto-sizes to terminal width | `npx @inkui-cli/inkui add progress-bar` |
-| **TextInput** | Cursor, arrows, backspace, placeholder, password mask | `npx @inkui-cli/inkui add text-input` |
-| **Select** | Arrow-key single-select, skips disabled items, generic `Select<T>` | `npx @inkui-cli/inkui add select` |
-| **MultiSelect** | Space-to-toggle checkboxes, pre-selection, generic `MultiSelect<T>` | `npx @inkui-cli/inkui add multi-select` |
-| **Table** | Auto column widths, overflow truncation, 5 border styles | `npx @inkui-cli/inkui add table` |
-| **Dialog** | Modal — title, message, keyboard-navigable action buttons | `npx @inkui-cli/inkui add dialog` |
-| **Toast** | Auto-dismissing notifications — `success` `warning` `error` `info` | `npx @inkui-cli/inkui add toast` |
-| **StatusIndicator** | Animated dot + label for service/connection health | `npx @inkui-cli/inkui add status-indicator` |
-| **LoadingBar** | Slim bar — indeterminate bounce or determinate `value` | `npx @inkui-cli/inkui add loading-bar` |
-| **Confirm** | `y/N` prompt with default, resolves to static confirmation line | `npx @inkui-cli/inkui add confirm` |
-| **KeyHint** | Row of `[key] label` keyboard shortcut hints | `npx @inkui-cli/inkui add key-hint` |
-| **Divider** | Full-width separator — `single` `double` `dashed` `bold`, optional title | `npx @inkui-cli/inkui add divider` |
-| **Header** | App header bar — `box` `line` `filled` styles, title + subtitle | `npx @inkui-cli/inkui add header` |
-| **Panel** | Bordered panel with optional title + `SplitPane` for split layouts | `npx @inkui-cli/inkui add panel` |
+| [**Spinner**](https://inkui-lib.vercel.app/docs/components/spinner) | Animated spinner — `dots` `line` `arc` `bounce` | `npx @inkui-cli/inkui add spinner` |
+| [**Badge**](https://inkui-lib.vercel.app/docs/components/badge) | Status chip — `default` `success` `warning` `error` `info` | `npx @inkui-cli/inkui add badge` |
+| [**ProgressBar**](https://inkui-lib.vercel.app/docs/components/progress-bar) | Fill bar with `%`, auto-sizes to terminal width | `npx @inkui-cli/inkui add progress-bar` |
+| [**TextInput**](https://inkui-lib.vercel.app/docs/components/text-input) | Cursor, arrows, backspace, placeholder, password mask | `npx @inkui-cli/inkui add text-input` |
+| [**Select**](https://inkui-lib.vercel.app/docs/components/select) | Arrow-key single-select, skips disabled items, generic `Select<T>` | `npx @inkui-cli/inkui add select` |
+| [**MultiSelect**](https://inkui-lib.vercel.app/docs/components/multi-select) | Space-to-toggle checkboxes, pre-selection, generic `MultiSelect<T>` | `npx @inkui-cli/inkui add multi-select` |
+| [**Table**](https://inkui-lib.vercel.app/docs/components/table) | Auto column widths, overflow truncation, 5 border styles | `npx @inkui-cli/inkui add table` |
+| [**Dialog**](https://inkui-lib.vercel.app/docs/components/dialog) | Modal — title, message, keyboard-navigable action buttons | `npx @inkui-cli/inkui add dialog` |
+| [**Toast**](https://inkui-lib.vercel.app/docs/components/toast) | Auto-dismissing notifications — `success` `warning` `error` `info` | `npx @inkui-cli/inkui add toast` |
+| [**StatusIndicator**](https://inkui-lib.vercel.app/docs/components/status-indicator) | Animated dot + label for service/connection health | `npx @inkui-cli/inkui add status-indicator` |
+| [**LoadingBar**](https://inkui-lib.vercel.app/docs/components/loading-bar) | Slim bar — indeterminate bounce or determinate `value` | `npx @inkui-cli/inkui add loading-bar` |
+| [**Confirm**](https://inkui-lib.vercel.app/docs/components/confirm) | `y/N` prompt with default, resolves to static confirmation line | `npx @inkui-cli/inkui add confirm` |
+| [**KeyHint**](https://inkui-lib.vercel.app/docs/components/key-hint) | Row of `[key] label` keyboard shortcut hints | `npx @inkui-cli/inkui add key-hint` |
+| [**Divider**](https://inkui-lib.vercel.app/docs/components/divider) | Full-width separator — `single` `double` `dashed` `bold`, optional title | `npx @inkui-cli/inkui add divider` |
+| [**Header**](https://inkui-lib.vercel.app/docs/components/header) | App header bar — `box` `line` `filled` styles, title + subtitle | `npx @inkui-cli/inkui add header` |
+| [**Panel**](https://inkui-lib.vercel.app/docs/components/panel) | Bordered panel with optional title + `SplitPane` for split layouts | `npx @inkui-cli/inkui add panel` |
 
 ### Phase 3A — Layout & Navigation
 
 | Component | What it does | Install |
 |---|---|---|
-| **ScrollArea** | Scrollable region with visible scrollbar, keyboard nav (`↑↓ g G`) | `npx @inkui-cli/inkui add scroll-area` |
-| **LogView** | Follow build logs with severity labels, pause/resume, and bounded scrollback | `npx @inkui-cli/inkui add log-view` |
-| **Tabs** | Tab panels — `underline` `boxed` `pills`, badge counts, disabled tabs | `npx @inkui-cli/inkui add tabs` |
-| **Accordion** | Expand/collapse sections, single or multiple open, keyboard nav | `npx @inkui-cli/inkui add accordion` |
+| [**ScrollArea**](https://inkui-lib.vercel.app/docs/components/scroll-area) | Scrollable region with visible scrollbar, keyboard nav (`↑↓ g G`) | `npx @inkui-cli/inkui add scroll-area` |
+| [**LogView**](https://inkui-lib.vercel.app/docs/components/log-view) | Follow build logs with severity labels, pause/resume, and bounded scrollback | `npx @inkui-cli/inkui add log-view` |
+| [**Tabs**](https://inkui-lib.vercel.app/docs/components/tabs) | Tab panels — `underline` `boxed` `pills`, badge counts, disabled tabs | `npx @inkui-cli/inkui add tabs` |
+| [**Accordion**](https://inkui-lib.vercel.app/docs/components/accordion) | Expand/collapse sections, single or multiple open, keyboard nav | `npx @inkui-cli/inkui add accordion` |
 
 ### Phase 3B — AI-Era Components
 
 | Component | What it does | Install |
 |---|---|---|
-| **StreamingText** | Token-by-token LLM output with blinking cursor and `onComplete` | `npx @inkui-cli/inkui add streaming-text` |
-| **TokenCounter** | Token budget bar — green→yellow→red as usage climbs | `npx @inkui-cli/inkui add token-counter` |
-| **CodeBlock** | Syntax highlighting, line numbers, title, 13 languages — no external deps | `npx @inkui-cli/inkui add code-block` |
-| **DiffView** | Unified diff with LCS algorithm — add/remove highlighting, context lines | `npx @inkui-cli/inkui add diff-view` |
-| **Typewriter** | Character-by-character animation — speed, delay, loop | `npx @inkui-cli/inkui add typewriter` |
+| [**StreamingText**](https://inkui-lib.vercel.app/docs/components/streaming-text) | Token-by-token LLM output with blinking cursor and `onComplete` | `npx @inkui-cli/inkui add streaming-text` |
+| [**TokenCounter**](https://inkui-lib.vercel.app/docs/components/token-counter) | Token budget bar — green→yellow→red as usage climbs | `npx @inkui-cli/inkui add token-counter` |
+| [**CodeBlock**](https://inkui-lib.vercel.app/docs/components/code-block) | Syntax highlighting, line numbers, title, 13 languages — no external deps | `npx @inkui-cli/inkui add code-block` |
+| [**DiffView**](https://inkui-lib.vercel.app/docs/components/diff-view) | Unified diff with LCS algorithm — add/remove highlighting, context lines | `npx @inkui-cli/inkui add diff-view` |
+| [**Typewriter**](https://inkui-lib.vercel.app/docs/components/typewriter) | Character-by-character animation — speed, delay, loop | `npx @inkui-cli/inkui add typewriter` |
 
 ### Phase 3C — Data & Power
 
 | Component | What it does | Install |
 |---|---|---|
-| **TreeView** | Collapsible tree — vim keys, guide lines, expand/collapse state | `npx @inkui-cli/inkui add tree-view` |
-| **Autocomplete** | Live-filter input with dropdown, Tab-to-complete, Esc to clear | `npx @inkui-cli/inkui add autocomplete` |
-| **Stepper** | Multi-step wizard progress — horizontal/vertical, completed/error states | `npx @inkui-cli/inkui add stepper` |
-| **TaskList** | Parallel jobs with status, elapsed time, and optional details | `npx @inkui-cli/inkui add task-list` |
-| **MessageList** | Browse streaming chat history | `npx @inkui-cli/inkui add message-list` |
-| **MessageComposer** | Edit and submit multiline drafts | `npx @inkui-cli/inkui add message-composer` |
-| **TestSummary** | Summarize test outcomes and list failing cases | `npx @inkui-cli/inkui add test-summary` |
-| **CoverageReport** | Compare covered lines against per-file targets | `npx @inkui-cli/inkui add coverage-report` |
-| **ArtifactList** | Display build output sizes and budget overruns | `npx @inkui-cli/inkui add artifact-list` |
-| **DiagnosticList** | Group compiler errors and warnings by source file | `npx @inkui-cli/inkui add diagnostic-list` |
-| **Toggle** | Switch a setting on or off | `npx @inkui-cli/inkui add toggle` |
-| **NumberStepper** | Adjust a bounded integer with arrow keys | `npx @inkui-cli/inkui add number-stepper` |
-| **SegmentedControl** | Choose one option in a horizontal row | `npx @inkui-cli/inkui add segmented-control` |
-| **TagInput** | Collect editable tags without a predefined list | `npx @inkui-cli/inkui add tag-input` |
-| **BarChart** | Compare category totals on a common scale | `npx @inkui-cli/inkui add bar-chart` |
-| **Histogram** | Count samples in threshold buckets | `npx @inkui-cli/inkui add histogram` |
-| **Heatmap** | Compare activity across rows and time slots | `npx @inkui-cli/inkui add heatmap` |
-| **PercentileSummary** | Report median and tail latency from raw samples | `npx @inkui-cli/inkui add percentile-summary` |
-| **ReviewSummary** | Review configuration before confirming | `npx @inkui-cli/inkui add review-summary` |
-| **ValidationSummary** | Show field errors and correction hints | `npx @inkui-cli/inkui add validation-summary` |
-| **CommandPalette** | Keyboard-searchable terminal actions | `npx @inkui-cli/inkui add command-palette` |
-| **DataTable** | Sort, filter, paginate, select rows — keyboard driven | `npx @inkui-cli/inkui add data-table` |
-| **Gauge** | Metric bar with color thresholds — bar/arc/ring variants | `npx @inkui-cli/inkui add gauge` |
-| **Sparkline** | Inline `▁▂▃▄▅▆▇█` mini chart — live time-series, auto-downsampling | `npx @inkui-cli/inkui add sparkline` |
-| **Markdown** | Terminal Markdown — headings, lists, bold/italic, code, blockquotes | `npx @inkui-cli/inkui add markdown` |
-| **JSONViewer** | Interactive JSON explorer — expand/collapse, syntax colors, vim nav | `npx @inkui-cli/inkui add json-viewer` |
+| [**TreeView**](https://inkui-lib.vercel.app/docs/components/tree-view) | Collapsible tree — vim keys, guide lines, expand/collapse state | `npx @inkui-cli/inkui add tree-view` |
+| [**Autocomplete**](https://inkui-lib.vercel.app/docs/components/autocomplete) | Live-filter input with dropdown, Tab-to-complete, Esc to clear | `npx @inkui-cli/inkui add autocomplete` |
+| [**Stepper**](https://inkui-lib.vercel.app/docs/components/stepper) | Multi-step wizard progress — horizontal/vertical, completed/error states | `npx @inkui-cli/inkui add stepper` |
+| [**TaskList**](https://inkui-lib.vercel.app/docs/components/task-list) | Parallel jobs with status, elapsed time, and optional details | `npx @inkui-cli/inkui add task-list` |
+| [**MessageList**](https://inkui-lib.vercel.app/docs/components/message-list) | Browse streaming chat history | `npx @inkui-cli/inkui add message-list` |
+| [**MessageComposer**](https://inkui-lib.vercel.app/docs/components/message-composer) | Edit and submit multiline drafts | `npx @inkui-cli/inkui add message-composer` |
+| [**TestSummary**](https://inkui-lib.vercel.app/docs/components/test-summary) | Summarize test outcomes and list failing cases | `npx @inkui-cli/inkui add test-summary` |
+| [**CoverageReport**](https://inkui-lib.vercel.app/docs/components/coverage-report) | Compare covered lines against per-file targets | `npx @inkui-cli/inkui add coverage-report` |
+| [**ArtifactList**](https://inkui-lib.vercel.app/docs/components/artifact-list) | Display build output sizes and budget overruns | `npx @inkui-cli/inkui add artifact-list` |
+| [**DiagnosticList**](https://inkui-lib.vercel.app/docs/components/diagnostic-list) | Group compiler errors and warnings by source file | `npx @inkui-cli/inkui add diagnostic-list` |
+| [**Toggle**](https://inkui-lib.vercel.app/docs/components/toggle) | Switch a setting on or off | `npx @inkui-cli/inkui add toggle` |
+| [**NumberStepper**](https://inkui-lib.vercel.app/docs/components/number-stepper) | Adjust a bounded integer with arrow keys | `npx @inkui-cli/inkui add number-stepper` |
+| [**SegmentedControl**](https://inkui-lib.vercel.app/docs/components/segmented-control) | Choose one option in a horizontal row | `npx @inkui-cli/inkui add segmented-control` |
+| [**TagInput**](https://inkui-lib.vercel.app/docs/components/tag-input) | Collect editable tags without a predefined list | `npx @inkui-cli/inkui add tag-input` |
+| [**BarChart**](https://inkui-lib.vercel.app/docs/components/bar-chart) | Compare category totals on a common scale | `npx @inkui-cli/inkui add bar-chart` |
+| [**Histogram**](https://inkui-lib.vercel.app/docs/components/histogram) | Count samples in threshold buckets | `npx @inkui-cli/inkui add histogram` |
+| [**Heatmap**](https://inkui-lib.vercel.app/docs/components/heatmap) | Compare activity across rows and time slots | `npx @inkui-cli/inkui add heatmap` |
+| [**PercentileSummary**](https://inkui-lib.vercel.app/docs/components/percentile-summary) | Report median and tail latency from raw samples | `npx @inkui-cli/inkui add percentile-summary` |
+| [**ReviewSummary**](https://inkui-lib.vercel.app/docs/components/review-summary) | Review configuration before confirming | `npx @inkui-cli/inkui add review-summary` |
+| [**ValidationSummary**](https://inkui-lib.vercel.app/docs/components/validation-summary) | Show field errors and correction hints | `npx @inkui-cli/inkui add validation-summary` |
+| [**CommandPalette**](https://inkui-lib.vercel.app/docs/components/command-palette) | Keyboard-searchable terminal actions | `npx @inkui-cli/inkui add command-palette` |
+| [**DataTable**](https://inkui-lib.vercel.app/docs/components/data-table) | Sort, filter, paginate, select rows — keyboard driven | `npx @inkui-cli/inkui add data-table` |
+| [**Gauge**](https://inkui-lib.vercel.app/docs/components/gauge) | Metric bar with color thresholds — bar/arc/ring variants | `npx @inkui-cli/inkui add gauge` |
+| [**Sparkline**](https://inkui-lib.vercel.app/docs/components/sparkline) | Inline `▁▂▃▄▅▆▇█` mini chart — live time-series, auto-downsampling | `npx @inkui-cli/inkui add sparkline` |
+| [**Markdown**](https://inkui-lib.vercel.app/docs/components/markdown) | Terminal Markdown — headings, lists, bold/italic, code, blockquotes | `npx @inkui-cli/inkui add markdown` |
+| [**JSONViewer**](https://inkui-lib.vercel.app/docs/components/json-viewer) | Interactive JSON explorer — expand/collapse, syntax colors, vim nav | `npx @inkui-cli/inkui add json-viewer` |
 
 ### Phase 3D — Hooks
 

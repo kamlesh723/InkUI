@@ -1,5 +1,6 @@
 'use client';
 
+import meta from '@/content/components/meta.json';
 import { Copy, Code, Palette, Layers, Terminal, Zap } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -41,7 +42,7 @@ const features: {
     iconBg: 'rgba(6,182,212,0.1)',
     iconColor: '#06B6D4',
     iconRgb: '6,182,212',
-    title: '15+ Components',
+    title: `${meta.pages.length} Components`,
     body: 'Spinner, Badge, ProgressBar, TextInput, Select, Table, Toast, Dialog, and more — growing fast.',
   },
   {

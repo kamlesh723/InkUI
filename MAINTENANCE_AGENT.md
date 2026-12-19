@@ -60,3 +60,7 @@ npx --yes @inkui-cli/inkui@VERSION add COMPONENT
 ## Following progress
 
 Use the [project tracker](PROJECT_TRACKER.md) for priorities and handoffs, [open PRs](https://github.com/kamlesh723/InkUI/pulls) for work under review and [Actions](https://github.com/kamlesh723/InkUI/actions) for individual run logs. Verify shipped versions against [GitHub releases](https://github.com/kamlesh723/InkUI/releases), [npm](https://www.npmjs.com/package/@inkui-cli/inkui) and the [production changelog](https://inkui-lib.vercel.app/changelog).
+
+## Preview coverage for every batch
+
+Register a working demo in apps/docs/components/ui/ComponentPreview.tsx or TerminalExamples.tsx. Include the matching ComponentPreview in each MDX page before installation and usage, add the slug to the gallery metadata and link the component name to its preview from README.md. Compare the sample with actual Ink output and exercise controls. Run the docs production build including check-previews.mjs. After deployment verify the gallery and the data-preview attribute on every new public page. Fix missing demos before release.
