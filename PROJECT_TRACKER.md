@@ -4,7 +4,9 @@ Last updated December 20, 2026.
 
 ## December 20 build diagnostics
 
-Build maintainers investigating slow stages need to distinguish parallel work from elapsed time, regressions from absolute duration, backoff from execution and bypassed caches from misses. Add StageTimeline, DurationDiff, RetryHistory and CacheReport to the build monitor toolkit. Verify a 90ms timeline for two overlapping 60ms jobs, a zero baseline, split work and wait totals, and a cache rate that excludes bypasses. Public install pending.
+Installed all four components from public npm 0.13.0 in a clean project and rendered each documented example. StageTimeline showed 90ms elapsed for two overlapping 60ms jobs. DurationDiff showed the baseline change, RetryHistory separated work from backoff and CacheReport excluded bypassed stages from the hit rate. All 120 local tasks passed. Production previews, changelog, CI and publishing were verified. [Feature PR](https://github.com/kamlesh723/InkUI/pull/22) · [Release PR](https://github.com/kamlesh723/InkUI/pull/23) · [Release checks](https://github.com/kamlesh723/InkUI/commit/33cf69b7bfa8c83a582ed69a2455c8bd782a83a8/checks)
+
+Next, use a recorded build to demonstrate how a cache miss and a retry affect elapsed time.
 
 ## Component previews
 
@@ -16,7 +18,7 @@ Build maintainers investigating slow stages need to distinguish parallel work fr
 
 | Area | Where to start | What it does |
 | --- | --- | --- |
-| Terminal components | [packages](packages) | 51 component packages for input, feedback, layout, navigation, data and streaming. Panel also exports SplitPane. |
+| Terminal components | [packages](packages) | 55 component packages for input, feedback, layout, navigation, data and streaming. Panel also exports SplitPane. |
 | Shared code | [core](packages/core/src), [hooks](packages/hooks/src) | Theme and border tokens, focus management, key bindings, terminal size and async state. |
 | CLI | [apps/cli](apps/cli) | Lists and copies source, previews foundation components, and exports themes. The registry build copies package source and rewrites core imports to the generated `_core.ts`. |
 | Website | [apps/docs](apps/docs) | Next.js landing page, Fumadocs MDX, animated browser previews and a Fumadocs search endpoint. |
@@ -124,6 +126,7 @@ Implemented keyboard action search, aliases, scrolling, disabled states, cancell
 | December 17, 2026 | 0.10.0 | TestSummary, CoverageReport, ArtifactList, DiagnosticList | 4 |
 | December 18, 2026 | 0.11.0 | Toggle, NumberStepper, SegmentedControl, TagInput | 4 |
 | December 19, 2026 | 0.12.0 | BarChart, Histogram, Heatmap, PercentileSummary | 4 |
+| December 20, 2026 | 0.13.0 | StageTimeline, DurationDiff, RetryHistory, CacheReport | 4 |
 
 The configuration summaries were implemented on December 15 and published after midnight in India. Both components installed together in an empty directory using the public 0.8.0 installer. Both copied examples rendered, and both production reference pages and the changelog were available. Release CI, publishing and Vercel passed. [Feature PR](https://github.com/kamlesh723/InkUI/pull/10) · [Release PR](https://github.com/kamlesh723/InkUI/pull/11) · [CI](https://github.com/kamlesh723/InkUI/actions/runs/49627106077) · [Publish](https://github.com/kamlesh723/InkUI/actions/runs/49627105976)
 
