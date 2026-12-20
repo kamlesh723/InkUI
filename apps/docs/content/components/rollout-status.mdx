@@ -1,0 +1,24 @@
+---
+title: RolloutStatus
+description: Show ready replicas per service and rollout state.
+---
+
+<ComponentPreview id="rollout-status" />
+
+Pass the ready and desired replica counts for each service. A service is ready once the ready count reaches the desired count. A desired count of zero shows “scaled down” once no replicas remain. Invalid counts show “unknown.”
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add rollout-status
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { RolloutStatus } from './components/ui/rollout-status/index.js';
+
+render(<RolloutStatus services={[{ name: 'api', ready: 2, desired: 3 }, { name: 'worker', ready: 1, desired: 1 }]} />);
+```

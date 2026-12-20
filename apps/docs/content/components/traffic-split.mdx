@@ -1,0 +1,24 @@
+---
+title: TrafficSplit
+description: Compare configured traffic allocation by target.
+---
+
+<ComponentPreview id="traffic-split" />
+
+Pass nonnegative relative weights. Percentages are normalized over all supplied targets, then rounded to one decimal place. All-zero or invalid weights display “N/A.” The component only displays supplied data.
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add traffic-split
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { TrafficSplit } from './components/ui/traffic-split/index.js';
+
+render(<TrafficSplit targets={[{ name: 'stable', weight: 90 }, { name: 'canary', weight: 10 }]} />);
+```

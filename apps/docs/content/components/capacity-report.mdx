@@ -1,0 +1,24 @@
+---
+title: CapacityReport
+description: Show deployment headroom against per-resource limits.
+---
+
+<ComponentPreview id="capacity-report" />
+
+Pass usage and the limit in the same unit for each resource. The free or over amount is rounded for display to six decimal places. Include any spacing in the optional unit suffix. Invalid or negative readings show “unknown.”
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add capacity-report
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { CapacityReport } from './components/ui/capacity-report/index.js';
+
+render(<CapacityReport resources={[{ name: 'CPU', used: 6, limit: 8, unit: ' cores' }, { name: 'Memory', used: 17, limit: 16, unit: ' GiB' }]} />);
+```

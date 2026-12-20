@@ -33,6 +33,10 @@ import { Heatmap } from '@inkui-cli/heatmap';
 import { StageTimeline } from '@inkui-cli/stage-timeline';
 import { DurationDiff } from '@inkui-cli/duration-diff';
 import { RetryHistory } from '@inkui-cli/retry-history';
+import { RolloutStatus } from '@inkui-cli/rollout-status';
+import { TrafficSplit } from '@inkui-cli/traffic-split';
+import { VersionMatrix } from '@inkui-cli/version-matrix';
+import { CapacityReport } from '@inkui-cli/capacity-report';
 import { CacheReport } from '@inkui-cli/cache-report';
 import { PercentileSummary } from '@inkui-cli/percentile-summary';
 import { ReviewSummary } from '@inkui-cli/review-summary';
@@ -749,6 +753,38 @@ export const registry: ComponentDef[] = [
     props: [],
     render: () => <RetryHistory attempts={[{ status: 'failed', durationMs: 80, detail: 'Timeout' }, { status: 'passed', delayBeforeMs: 100, durationMs: 20 }]} />,
     code: () => `import { RetryHistory } from './components/ui/retry-history';\n\n<RetryHistory attempts={[{ status: 'failed', durationMs: 80, detail: 'Timeout' }, { status: 'passed', delayBeforeMs: 100, durationMs: 20 }]} />`,
+  },
+  {
+    name: 'RolloutStatus',
+    pkg: 'rollout-status',
+    description: 'Show ready replicas per service and rollout state',
+    props: [],
+    render: () => <RolloutStatus services={[{ name: 'api', ready: 2, desired: 3 }, { name: 'worker', ready: 1, desired: 1 }]} />,
+    code: () => `import { RolloutStatus } from './components/ui/rollout-status';\n\n<RolloutStatus services={[{ name: 'api', ready: 2, desired: 3 }, { name: 'worker', ready: 1, desired: 1 }]} />`,
+  },
+  {
+    name: 'TrafficSplit',
+    pkg: 'traffic-split',
+    description: 'Compare configured traffic allocation by target',
+    props: [],
+    render: () => <TrafficSplit targets={[{ name: 'stable', weight: 90 }, { name: 'canary', weight: 10 }]} />,
+    code: () => `import { TrafficSplit } from './components/ui/traffic-split';\n\n<TrafficSplit targets={[{ name: 'stable', weight: 90 }, { name: 'canary', weight: 10 }]} />`,
+  },
+  {
+    name: 'VersionMatrix',
+    pkg: 'version-matrix',
+    description: 'Compare deployed and desired versions across environments',
+    props: [],
+    render: () => <VersionMatrix environments={[{ name: 'staging', deployed: '2.1.0', desired: '2.1.0' }, { name: 'prod', deployed: '2.0.0', desired: '2.1.0' }]} />,
+    code: () => `import { VersionMatrix } from './components/ui/version-matrix';\n\n<VersionMatrix environments={[{ name: 'staging', deployed: '2.1.0', desired: '2.1.0' }, { name: 'prod', deployed: '2.0.0', desired: '2.1.0' }]} />`,
+  },
+  {
+    name: 'CapacityReport',
+    pkg: 'capacity-report',
+    description: 'Show deployment headroom against per-resource limits',
+    props: [],
+    render: () => <CapacityReport resources={[{ name: 'CPU', used: 6, limit: 8, unit: ' cores' }, { name: 'Memory', used: 17, limit: 16, unit: ' GiB' }]} />,
+    code: () => `import { CapacityReport } from './components/ui/capacity-report';\n\n<CapacityReport resources={[{ name: 'CPU', used: 6, limit: 8, unit: ' cores' }, { name: 'Memory', used: 17, limit: 16, unit: ' GiB' }]} />`,
   },
   {
     name: 'CacheReport',
