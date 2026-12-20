@@ -30,6 +30,10 @@ import { TagInput } from '@inkui-cli/tag-input';
 import { BarChart } from '@inkui-cli/bar-chart';
 import { Histogram } from '@inkui-cli/histogram';
 import { Heatmap } from '@inkui-cli/heatmap';
+import { StageTimeline } from '@inkui-cli/stage-timeline';
+import { DurationDiff } from '@inkui-cli/duration-diff';
+import { RetryHistory } from '@inkui-cli/retry-history';
+import { CacheReport } from '@inkui-cli/cache-report';
 import { PercentileSummary } from '@inkui-cli/percentile-summary';
 import { ReviewSummary } from '@inkui-cli/review-summary';
 import { ValidationSummary } from '@inkui-cli/validation-summary';
@@ -721,6 +725,38 @@ export const registry: ComponentDef[] = [
     props: [],
     render: () => <Heatmap rows={[{ label: 'Mon', values: [0, 1, 2, 3, 4] }, { label: 'Tue', values: [4, 0, 2] }]}  />,
     code: () => `import { Heatmap } from './components/ui/heatmap';\n\n<Heatmap rows={[{ label: 'Mon', values: [0, 1, 2, 3, 4] }, { label: 'Tue', values: [4, 0, 2] }]}  />`,
+  },
+  {
+    name: 'StageTimeline',
+    pkg: 'stage-timeline',
+    description: 'See overlapping build stages on a shared time axis',
+    props: [],
+    render: () => <StageTimeline stages={[{ label: 'Build', startMs: 0, durationMs: 60 }, { label: 'Test', startMs: 30, durationMs: 60 }]} width={9} />,
+    code: () => `import { StageTimeline } from './components/ui/stage-timeline';\n\n<StageTimeline stages={[{ label: 'Build', startMs: 0, durationMs: 60 }, { label: 'Test', startMs: 30, durationMs: 60 }]} width={9} />`,
+  },
+  {
+    name: 'DurationDiff',
+    pkg: 'duration-diff',
+    description: 'Compare stage times with a previous build',
+    props: [],
+    render: () => <DurationDiff stages={[{ label: 'Build', beforeMs: 100, afterMs: 120 }, { label: 'Test', beforeMs: 80, afterMs: 60 }]} />,
+    code: () => `import { DurationDiff } from './components/ui/duration-diff';\n\n<DurationDiff stages={[{ label: 'Build', beforeMs: 100, afterMs: 120 }, { label: 'Test', beforeMs: 80, afterMs: 60 }]} />`,
+  },
+  {
+    name: 'RetryHistory',
+    pkg: 'retry-history',
+    description: 'Inspect failed attempts and retry delays',
+    props: [],
+    render: () => <RetryHistory attempts={[{ status: 'failed', durationMs: 80, detail: 'Timeout' }, { status: 'passed', delayBeforeMs: 100, durationMs: 20 }]} />,
+    code: () => `import { RetryHistory } from './components/ui/retry-history';\n\n<RetryHistory attempts={[{ status: 'failed', durationMs: 80, detail: 'Timeout' }, { status: 'passed', delayBeforeMs: 100, durationMs: 20 }]} />`,
+  },
+  {
+    name: 'CacheReport',
+    pkg: 'cache-report',
+    description: 'Track build cache hits and misses by stage',
+    props: [],
+    render: () => <CacheReport entries={[{ label: 'Build', status: 'hit' }, { label: 'Test', status: 'miss' }, { label: 'Deploy', status: 'bypass' }]} />,
+    code: () => `import { CacheReport } from './components/ui/cache-report';\n\n<CacheReport entries={[{ label: 'Build', status: 'hit' }, { label: 'Test', status: 'miss' }, { label: 'Deploy', status: 'bypass' }]} />`,
   },
   {
     name: 'PercentileSummary',

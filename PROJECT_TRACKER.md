@@ -1,6 +1,10 @@
 # InkUI project tracker
 
-Last updated December 19, 2026.
+Last updated December 20, 2026.
+
+## December 20 build diagnostics
+
+Build maintainers investigating slow stages need to distinguish parallel work from elapsed time, regressions from absolute duration, backoff from execution and bypassed caches from misses. Add StageTimeline, DurationDiff, RetryHistory and CacheReport to the build monitor toolkit. Verify a 90ms timeline for two overlapping 60ms jobs, a zero baseline, split work and wait totals, and a cache rate that excludes bypasses. Public install pending.
 
 ## Component previews
 

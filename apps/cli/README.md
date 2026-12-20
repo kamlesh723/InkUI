@@ -12,6 +12,14 @@ Run the installer from your application directory. Edit the generated files unde
 
 [Getting started](https://inkui-lib.vercel.app/docs/getting-started/introduction) | [LogView example](https://inkui-lib.vercel.app/docs/components/log-view) | [Release history](https://inkui-lib.vercel.app/changelog)
 
+## Investigate slow builds
+
+Compare [stage overlap](https://inkui-lib.vercel.app/docs/components/stage-timeline) and [timing changes](https://inkui-lib.vercel.app/docs/components/duration-diff), then inspect [retry delays](https://inkui-lib.vercel.app/docs/components/retry-history) and [cache misses](https://inkui-lib.vercel.app/docs/components/cache-report).
+
+```sh
+npx @inkui-cli/inkui add stage-timeline duration-diff retry-history cache-report
+```
+
 ## Try a component
 
 [Browse the live gallery](https://inkui-lib.vercel.app/components) or [switch datasets in Histogram](https://inkui-lib.vercel.app/docs/components/histogram).

@@ -185,6 +185,22 @@ export const REGISTRY: Record<string, RegistryEntry> = {
     description: 'Compare activity across rows and time slots',
     files: ['Heatmap.tsx', 'index.ts'],
   },
+  'stage-timeline': {
+    description: 'See overlapping build stages on a shared time axis',
+    files: ['StageTimeline.tsx', 'index.ts'],
+  },
+  'duration-diff': {
+    description: 'Compare stage times with a previous build',
+    files: ['DurationDiff.tsx', 'index.ts'],
+  },
+  'retry-history': {
+    description: 'Inspect failed attempts and retry delays',
+    files: ['RetryHistory.tsx', 'index.ts'],
+  },
+  'cache-report': {
+    description: 'Track build cache hits and misses by stage',
+    files: ['CacheReport.tsx', 'index.ts'],
+  },
   'percentile-summary': {
     description: 'Report median and tail latency from raw samples',
     files: ['PercentileSummary.tsx', 'index.ts'],
