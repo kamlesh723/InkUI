@@ -197,6 +197,22 @@ export const REGISTRY: Record<string, RegistryEntry> = {
     description: 'Inspect failed attempts and retry delays',
     files: ['RetryHistory.tsx', 'index.ts'],
   },
+  'rollout-status': {
+    description: 'Show ready replicas per service and rollout state',
+    files: ['RolloutStatus.tsx', 'index.ts'],
+  },
+  'traffic-split': {
+    description: 'Compare configured traffic allocation by target',
+    files: ['TrafficSplit.tsx', 'index.ts'],
+  },
+  'version-matrix': {
+    description: 'Compare deployed and desired versions across environments',
+    files: ['VersionMatrix.tsx', 'index.ts'],
+  },
+  'capacity-report': {
+    description: 'Show deployment headroom against per-resource limits',
+    files: ['CapacityReport.tsx', 'index.ts'],
+  },
   'cache-report': {
     description: 'Track build cache hits and misses by stage',
     files: ['CacheReport.tsx', 'index.ts'],

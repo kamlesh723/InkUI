@@ -1,0 +1,24 @@
+---
+title: VersionMatrix
+description: Compare deployed and desired versions across environments.
+---
+
+<ComponentPreview id="version-matrix" />
+
+Pass opaque version labels. Equality is exact so image tags, commit IDs and application versions all work. Leave deployed undefined when its value is unavailable.
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add version-matrix
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { VersionMatrix } from './components/ui/version-matrix/index.js';
+
+render(<VersionMatrix environments={[{ name: 'staging', deployed: '2.1.0', desired: '2.1.0' }, { name: 'prod', deployed: '2.0.0', desired: '2.1.0' }]} />);
+```

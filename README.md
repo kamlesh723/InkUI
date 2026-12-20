@@ -110,7 +110,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 
 ## Components
 
-**55 components, plus four terminal hooks.**
+**59 components, plus four terminal hooks.**
 
 ### Phase 1 & 2 — Foundations
 
@@ -176,6 +176,10 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 | [**StageTimeline**](https://inkui-lib.vercel.app/docs/components/stage-timeline) | See overlapping build stages on a shared time axis | `npx @inkui-cli/inkui add stage-timeline` |
 | [**DurationDiff**](https://inkui-lib.vercel.app/docs/components/duration-diff) | Compare stage times with a previous build | `npx @inkui-cli/inkui add duration-diff` |
 | [**RetryHistory**](https://inkui-lib.vercel.app/docs/components/retry-history) | Inspect failed attempts and retry delays | `npx @inkui-cli/inkui add retry-history` |
+| [**RolloutStatus**](https://inkui-lib.vercel.app/docs/components/rollout-status) | Show ready replicas per service and rollout state | `npx @inkui-cli/inkui add rollout-status` |
+| [**TrafficSplit**](https://inkui-lib.vercel.app/docs/components/traffic-split) | Compare configured traffic allocation by target | `npx @inkui-cli/inkui add traffic-split` |
+| [**VersionMatrix**](https://inkui-lib.vercel.app/docs/components/version-matrix) | Compare deployed and desired versions across environments | `npx @inkui-cli/inkui add version-matrix` |
+| [**CapacityReport**](https://inkui-lib.vercel.app/docs/components/capacity-report) | Show deployment headroom against per-resource limits | `npx @inkui-cli/inkui add capacity-report` |
 | [**CacheReport**](https://inkui-lib.vercel.app/docs/components/cache-report) | Track build cache hits and misses by stage | `npx @inkui-cli/inkui add cache-report` |
 | [**PercentileSummary**](https://inkui-lib.vercel.app/docs/components/percentile-summary) | Report median and tail latency from raw samples | `npx @inkui-cli/inkui add percentile-summary` |
 | [**ReviewSummary**](https://inkui-lib.vercel.app/docs/components/review-summary) | Review configuration before confirming | `npx @inkui-cli/inkui add review-summary` |
