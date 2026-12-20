@@ -1,5 +1,11 @@
 # @inkui-cli/cli
 
+## 0.14.0
+
+### Minor Changes
+
+- 1c31a6e: Add RolloutStatus, TrafficSplit, VersionMatrix and CapacityReport for deployment dashboards.
+
 ## 0.13.0
 
 ### Minor Changes
