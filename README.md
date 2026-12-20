@@ -110,7 +110,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 
 ## Components
 
-**51 components, plus four terminal hooks.**
+**55 components, plus four terminal hooks.**
 
 ### Phase 1 & 2 — Foundations
 
@@ -173,6 +173,10 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 | [**BarChart**](https://inkui-lib.vercel.app/docs/components/bar-chart) | Compare category totals on a common scale | `npx @inkui-cli/inkui add bar-chart` |
 | [**Histogram**](https://inkui-lib.vercel.app/docs/components/histogram) | Count samples in threshold buckets | `npx @inkui-cli/inkui add histogram` |
 | [**Heatmap**](https://inkui-lib.vercel.app/docs/components/heatmap) | Compare activity across rows and time slots | `npx @inkui-cli/inkui add heatmap` |
+| [**StageTimeline**](https://inkui-lib.vercel.app/docs/components/stage-timeline) | See overlapping build stages on a shared time axis | `npx @inkui-cli/inkui add stage-timeline` |
+| [**DurationDiff**](https://inkui-lib.vercel.app/docs/components/duration-diff) | Compare stage times with a previous build | `npx @inkui-cli/inkui add duration-diff` |
+| [**RetryHistory**](https://inkui-lib.vercel.app/docs/components/retry-history) | Inspect failed attempts and retry delays | `npx @inkui-cli/inkui add retry-history` |
+| [**CacheReport**](https://inkui-lib.vercel.app/docs/components/cache-report) | Track build cache hits and misses by stage | `npx @inkui-cli/inkui add cache-report` |
 | [**PercentileSummary**](https://inkui-lib.vercel.app/docs/components/percentile-summary) | Report median and tail latency from raw samples | `npx @inkui-cli/inkui add percentile-summary` |
 | [**ReviewSummary**](https://inkui-lib.vercel.app/docs/components/review-summary) | Review configuration before confirming | `npx @inkui-cli/inkui add review-summary` |
 | [**ValidationSummary**](https://inkui-lib.vercel.app/docs/components/validation-summary) | Show field errors and correction hints | `npx @inkui-cli/inkui add validation-summary` |

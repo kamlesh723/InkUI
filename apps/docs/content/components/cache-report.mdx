@@ -1,0 +1,35 @@
+---
+title: CacheReport
+description: Track build cache hits and misses by stage.
+---
+
+<ComponentPreview id="cache-report" />
+
+Supply one entry per stage. Use bypass when caching was disabled. The hit rate counts only actual lookups, so bypassed stages never lower the rate. If all stages bypassed the cache, the footer shows N/A.
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add cache-report
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { CacheReport } from './components/ui/cache-report/index.js';
+
+render(<CacheReport entries={[{ label: 'Build', status: 'hit' }, { label: 'Test', status: 'miss' }, { label: 'Deploy', status: 'bypass' }]} />);
+```
+
+## API
+
+Pass a readonly array of `CacheEntry` objects as `entries`.
+
+```ts
+interface CacheEntry {
+  label: string;
+  status: 'hit' | 'miss' | 'bypass';
+}
+```

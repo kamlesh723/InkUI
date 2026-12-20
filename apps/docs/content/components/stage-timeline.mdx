@@ -1,0 +1,36 @@
+---
+title: StageTimeline
+description: See overlapping build stages on a shared time axis.
+---
+
+<ComponentPreview id="stage-timeline" />
+
+Pass stages in display order with offsets from the same origin. Each bar spans the occupied cells from start to finish. Elapsed time includes idle time and counts overlapping work once. Width controls the bar only (default 24, range 1–120). Zero-duration stages have no filled cells. Invalid or negative timings are skipped.
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add stage-timeline
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { StageTimeline } from './components/ui/stage-timeline/index.js';
+
+render(<StageTimeline stages={[{ label: 'Build', startMs: 0, durationMs: 60 }, { label: 'Test', startMs: 30, durationMs: 60 }]} width={9} />);
+```
+
+## API
+
+Pass a readonly array of `StageSpan` objects as `stages`.
+
+```ts
+interface StageSpan {
+  label: string;
+  startMs: number;
+  durationMs: number;
+}
+```

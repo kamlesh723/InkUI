@@ -1,0 +1,37 @@
+---
+title: RetryHistory
+description: Inspect failed attempts and retry delays.
+---
+
+<ComponentPreview id="retry-history" />
+
+Supply attempts in chronological order. Set delayBeforeMs to the backoff before each attempt. The footer sums execution and wait times separately. Omitted delays count as zero. Attempts with negative or nonfinite durations or delays are skipped. The component displays history and never schedules retries.
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add retry-history
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { RetryHistory } from './components/ui/retry-history/index.js';
+
+render(<RetryHistory attempts={[{ status: 'failed', durationMs: 80, detail: 'Timeout' }, { status: 'passed', delayBeforeMs: 100, durationMs: 20 }]} />);
+```
+
+## API
+
+Pass a readonly array of `RetryAttempt` objects as `attempts`.
+
+```ts
+interface RetryAttempt {
+  status: 'failed' | 'passed';
+  durationMs: number;
+  delayBeforeMs?: number;
+  detail?: string;
+}
+```

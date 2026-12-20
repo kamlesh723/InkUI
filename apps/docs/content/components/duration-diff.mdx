@@ -1,0 +1,36 @@
+---
+title: DurationDiff
+description: Compare stage times with a previous build.
+---
+
+<ComponentPreview id="duration-diff" />
+
+Provide paired timings in milliseconds. Positive changes indicate slower work. Percentages use the previous run as the denominator and round to one decimal place. A zero baseline shows only the absolute change. Negative or nonfinite pairs are omitted.
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add duration-diff
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { DurationDiff } from './components/ui/duration-diff/index.js';
+
+render(<DurationDiff stages={[{ label: 'Build', beforeMs: 100, afterMs: 120 }, { label: 'Test', beforeMs: 80, afterMs: 60 }]} />);
+```
+
+## API
+
+Pass a readonly array of `DurationComparison` objects as `stages`.
+
+```ts
+interface DurationComparison {
+  label: string;
+  beforeMs: number;
+  afterMs: number;
+}
+```
