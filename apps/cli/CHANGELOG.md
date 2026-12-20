@@ -1,5 +1,11 @@
 # @inkui-cli/cli
 
+## 0.13.0
+
+### Minor Changes
+
+- 7774de0: Add StageTimeline, DurationDiff, RetryHistory and CacheReport to the installer and playground for investigating build performance.
+
 ## 0.12.1
 
 ### Patch Changes
