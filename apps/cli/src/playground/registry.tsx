@@ -36,6 +36,10 @@ import { RetryHistory } from '@inkui-cli/retry-history';
 import { RolloutStatus } from '@inkui-cli/rollout-status';
 import { TrafficSplit } from '@inkui-cli/traffic-split';
 import { VersionMatrix } from '@inkui-cli/version-matrix';
+import { ErrorBudget } from '@inkui-cli/error-budget';
+import { CanaryComparison } from '@inkui-cli/canary-comparison';
+import { SampleCoverage } from '@inkui-cli/sample-coverage';
+import { ObservationWindow } from '@inkui-cli/observation-window';
 import { CapacityReport } from '@inkui-cli/capacity-report';
 import { CacheReport } from '@inkui-cli/cache-report';
 import { PercentileSummary } from '@inkui-cli/percentile-summary';
@@ -777,6 +781,38 @@ export const registry: ComponentDef[] = [
     props: [],
     render: () => <VersionMatrix environments={[{ name: 'staging', deployed: '2.1.0', desired: '2.1.0' }, { name: 'prod', deployed: '2.0.0', desired: '2.1.0' }]} />,
     code: () => `import { VersionMatrix } from './components/ui/version-matrix';\n\n<VersionMatrix environments={[{ name: 'staging', deployed: '2.1.0', desired: '2.1.0' }, { name: 'prod', deployed: '2.0.0', desired: '2.1.0' }]} />`,
+  },
+  {
+    name: 'ErrorBudget',
+    pkg: 'error-budget',
+    description: 'Show remaining permitted failures for an observation window',
+    props: [],
+    render: () => <ErrorBudget failures={3} allowance={10} />,
+    code: () => `import { ErrorBudget } from './components/ui/error-budget';\n\n<ErrorBudget failures={3} allowance={10} />`,
+  },
+  {
+    name: 'CanaryComparison',
+    pkg: 'canary-comparison',
+    description: 'Compare error rates for stable and canary requests',
+    props: [],
+    render: () => <CanaryComparison stable={{ requests: 1000, errors: 10 }} canary={{ requests: 200, errors: 2 }} />,
+    code: () => `import { CanaryComparison } from './components/ui/canary-comparison';\n\n<CanaryComparison stable={{ requests: 1000, errors: 10 }} canary={{ requests: 200, errors: 2 }} />`,
+  },
+  {
+    name: 'SampleCoverage',
+    pkg: 'sample-coverage',
+    description: 'Show which deployment regions have enough observations',
+    props: [],
+    render: () => <SampleCoverage regions={[{ name: 'east', observed: 150, minimum: 100 }, { name: 'west', observed: 30, minimum: 100 }]} />,
+    code: () => `import { SampleCoverage } from './components/ui/sample-coverage';\n\n<SampleCoverage regions={[{ name: 'east', observed: 150, minimum: 100 }, { name: 'west', observed: 30, minimum: 100 }]} />`,
+  },
+  {
+    name: 'ObservationWindow',
+    pkg: 'observation-window',
+    description: 'Show time remaining before a rollout can be reviewed',
+    props: [],
+    render: () => <ObservationWindow startedAtMs={1000} nowMs={3500} requiredMs={5000} />,
+    code: () => `import { ObservationWindow } from './components/ui/observation-window';\n\n<ObservationWindow startedAtMs={1000} nowMs={3500} requiredMs={5000} />`,
   },
   {
     name: 'CapacityReport',

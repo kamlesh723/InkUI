@@ -1,0 +1,38 @@
+---
+title: SampleCoverage
+description: Show which deployment regions have enough observations.
+---
+
+<ComponentPreview id="sample-coverage" />
+
+Supply observation counts and minimum requirements per region or cohort. Extra observations in one region do not make up for missing observations elsewhere.
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add sample-coverage
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { SampleCoverage } from './components/ui/sample-coverage/index.js';
+
+render(<SampleCoverage regions={[{ name: 'east', observed: 150, minimum: 100 }, { name: 'west', observed: 30, minimum: 100 }]} />);
+```
+
+## API
+
+```ts
+export interface RegionSample {
+  name: string;
+  observed: number;
+  minimum: number;
+}
+
+interface SampleCoverageProps {
+  regions: readonly RegionSample[];
+}
+```

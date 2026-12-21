@@ -110,7 +110,7 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 
 ## Components
 
-**59 components, plus four terminal hooks.**
+**63 components, plus four terminal hooks.**
 
 ### Phase 1 & 2 — Foundations
 
@@ -179,6 +179,10 @@ See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos
 | [**RolloutStatus**](https://inkui-lib.vercel.app/docs/components/rollout-status) | Show ready replicas per service and rollout state | `npx @inkui-cli/inkui add rollout-status` |
 | [**TrafficSplit**](https://inkui-lib.vercel.app/docs/components/traffic-split) | Compare configured traffic allocation by target | `npx @inkui-cli/inkui add traffic-split` |
 | [**VersionMatrix**](https://inkui-lib.vercel.app/docs/components/version-matrix) | Compare deployed and desired versions across environments | `npx @inkui-cli/inkui add version-matrix` |
+| [**ErrorBudget**](https://inkui-lib.vercel.app/docs/components/error-budget) | Show remaining permitted failures for an observation window | `npx @inkui-cli/inkui add error-budget` |
+| [**CanaryComparison**](https://inkui-lib.vercel.app/docs/components/canary-comparison) | Compare error rates for stable and canary requests | `npx @inkui-cli/inkui add canary-comparison` |
+| [**SampleCoverage**](https://inkui-lib.vercel.app/docs/components/sample-coverage) | Show which deployment regions have enough observations | `npx @inkui-cli/inkui add sample-coverage` |
+| [**ObservationWindow**](https://inkui-lib.vercel.app/docs/components/observation-window) | Show time remaining before a rollout can be reviewed | `npx @inkui-cli/inkui add observation-window` |
 | [**CapacityReport**](https://inkui-lib.vercel.app/docs/components/capacity-report) | Show deployment headroom against per-resource limits | `npx @inkui-cli/inkui add capacity-report` |
 | [**CacheReport**](https://inkui-lib.vercel.app/docs/components/cache-report) | Track build cache hits and misses by stage | `npx @inkui-cli/inkui add cache-report` |
 | [**PercentileSummary**](https://inkui-lib.vercel.app/docs/components/percentile-summary) | Report median and tail latency from raw samples | `npx @inkui-cli/inkui add percentile-summary` |
