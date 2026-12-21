@@ -1,5 +1,11 @@
 # @inkui-cli/cli
 
+## 0.15.0
+
+### Minor Changes
+
+- a9a627c: Add ErrorBudget, CanaryComparison, SampleCoverage and ObservationWindow for reviewing canary rollouts.
+
 ## 0.14.0
 
 ### Minor Changes
