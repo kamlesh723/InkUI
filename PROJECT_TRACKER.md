@@ -4,7 +4,9 @@ Last updated December 22, 2026.
 
 ## December 22 canary reports
 
-Canary operators need enough samples and elapsed time before comparing error rates with the baseline or checking failures against a budget. Added ErrorBudget, CanaryComparison, SampleCoverage and ObservationWindow. Public installation pending.
+Canary operators need enough samples and elapsed time before comparing error rates with the baseline or checking failures against a budget. Added ErrorBudget, CanaryComparison, SampleCoverage and ObservationWindow. All four installed from public npm 0.15.0 and rendered their documented examples in a clean project. All 136 local build and test tasks passed. Verified production previews, changelog, CI, publishing and Vercel. [Feature PR](https://github.com/kamlesh723/InkUI/pull/26) · [Release PR](https://github.com/kamlesh723/InkUI/pull/27) · [Release checks](https://github.com/kamlesh723/InkUI/commit/5776f31aec68dfa0f4be405367380ff16f537455/checks)
+
+Next, combine regional sample coverage and the observation window with the canary comparison in a runnable rollout example.
 
 ## December 21 deployment reports
 
@@ -138,6 +140,7 @@ Implemented keyboard action search, aliases, scrolling, disabled states, cancell
 | December 19, 2026 | 0.12.0 | BarChart, Histogram, Heatmap, PercentileSummary | 4 |
 | December 20, 2026 | 0.13.0 | StageTimeline, DurationDiff, RetryHistory, CacheReport | 4 |
 | December 21, 2026 | 0.14.0 | RolloutStatus, TrafficSplit, VersionMatrix, CapacityReport | 4 |
+| December 22, 2026 | 0.15.0 | ErrorBudget, CanaryComparison, SampleCoverage, ObservationWindow | 4 |
 
 The configuration summaries were implemented on December 15 and published after midnight in India. Both components installed together in an empty directory using the public 0.8.0 installer. Both copied examples rendered, and both production reference pages and the changelog were available. Release CI, publishing and Vercel passed. [Feature PR](https://github.com/kamlesh723/InkUI/pull/10) · [Release PR](https://github.com/kamlesh723/InkUI/pull/11) · [CI](https://github.com/kamlesh723/InkUI/actions/runs/49627106077) · [Publish](https://github.com/kamlesh723/InkUI/actions/runs/49627105976)
 
