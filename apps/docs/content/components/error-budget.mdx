@@ -1,0 +1,33 @@
+---
+title: ErrorBudget
+description: Show remaining permitted failures for an observation window.
+---
+
+<ComponentPreview id="error-budget" />
+
+Counts are supplied by your monitoring system. Use the same observation window for actual failures and the allowance.
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add error-budget
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { ErrorBudget } from './components/ui/error-budget/index.js';
+
+render(<ErrorBudget failures={3} allowance={10} />);
+```
+
+## API
+
+```ts
+interface ErrorBudgetProps {
+  failures: number;
+  allowance: number;
+}
+```

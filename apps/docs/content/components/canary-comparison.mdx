@@ -1,0 +1,38 @@
+---
+title: CanaryComparison
+description: Compare error rates for stable and canary requests.
+---
+
+<ComponentPreview id="canary-comparison" />
+
+Compare matching time windows. The difference is canary minus stable in percentage points. A zero sample or invalid counts produce N/A.
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add canary-comparison
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { CanaryComparison } from './components/ui/canary-comparison/index.js';
+
+render(<CanaryComparison stable={{ requests: 1000, errors: 10 }} canary={{ requests: 200, errors: 2 }} />);
+```
+
+## API
+
+```ts
+export interface RequestCounts {
+  requests: number;
+  errors: number;
+}
+
+interface CanaryComparisonProps {
+  stable: RequestCounts;
+  canary: RequestCounts;
+}
+```

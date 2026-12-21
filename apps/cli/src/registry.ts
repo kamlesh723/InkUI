@@ -209,6 +209,22 @@ export const REGISTRY: Record<string, RegistryEntry> = {
     description: 'Compare deployed and desired versions across environments',
     files: ['VersionMatrix.tsx', 'index.ts'],
   },
+  'error-budget': {
+    description: 'Show remaining permitted failures for an observation window',
+    files: ['ErrorBudget.tsx', 'index.ts'],
+  },
+  'canary-comparison': {
+    description: 'Compare error rates for stable and canary requests',
+    files: ['CanaryComparison.tsx', 'index.ts'],
+  },
+  'sample-coverage': {
+    description: 'Show which deployment regions have enough observations',
+    files: ['SampleCoverage.tsx', 'index.ts'],
+  },
+  'observation-window': {
+    description: 'Show time remaining before a rollout can be reviewed',
+    files: ['ObservationWindow.tsx', 'index.ts'],
+  },
   'capacity-report': {
     description: 'Show deployment headroom against per-resource limits',
     files: ['CapacityReport.tsx', 'index.ts'],

@@ -8,6 +8,6 @@
     "scroll-area", "log-view", "tabs", "accordion",
     "streaming-text", "token-counter", "code-block", "diff-view", "typewriter",
     "tree-view", "autocomplete", "stepper", "message-list", "message-composer", "test-summary", "coverage-report", "artifact-list", "diagnostic-list", "toggle", "number-stepper", "segmented-control", "tag-input", "review-summary", "validation-summary", "command-palette", "task-list", "data-table",
-    "gauge", "bar-chart", "histogram", "heatmap", "stage-timeline", "duration-diff", "retry-history", "rollout-status", "traffic-split", "version-matrix", "capacity-report", "cache-report", "percentile-summary", "sparkline", "markdown", "json-viewer"
+    "gauge", "bar-chart", "histogram", "heatmap", "stage-timeline", "duration-diff", "retry-history", "rollout-status", "traffic-split", "version-matrix", "error-budget", "canary-comparison", "sample-coverage", "observation-window", "capacity-report", "cache-report", "percentile-summary", "sparkline", "markdown", "json-viewer"
   ]
 }

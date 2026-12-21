@@ -1,0 +1,34 @@
+---
+title: ObservationWindow
+description: Show time remaining before a rollout can be reviewed.
+---
+
+<ComponentPreview id="observation-window" />
+
+Supply timestamps from the same clock and update nowMs from your application. The component displays the observation interval. A timestamp before the start reports a pending window.
+
+## Installation
+
+```sh
+npx @inkui-cli/inkui add observation-window
+```
+
+## Usage
+
+```tsx
+import React from 'react';
+import { render } from 'ink';
+import { ObservationWindow } from './components/ui/observation-window/index.js';
+
+render(<ObservationWindow startedAtMs={1000} nowMs={3500} requiredMs={5000} />);
+```
+
+## API
+
+```ts
+interface ObservationWindowProps {
+  startedAtMs: number;
+  nowMs: number;
+  requiredMs: number;
+}
+```

@@ -1,6 +1,10 @@
 # InkUI project tracker
 
-Last updated December 21, 2026.
+Last updated December 22, 2026.
+
+## December 22 canary reports
+
+Canary operators need enough samples and elapsed time before comparing error rates with the baseline or checking failures against a budget. Added ErrorBudget, CanaryComparison, SampleCoverage and ObservationWindow. Public installation pending.
 
 ## December 21 deployment reports
 
@@ -24,7 +28,7 @@ Next, use a recorded build to demonstrate how a cache miss and a retry affect el
 
 | Area | Where to start | What it does |
 | --- | --- | --- |
-| Terminal components | [packages](packages) | 59 component packages for input, feedback, layout, navigation, data and streaming. Panel also exports SplitPane. |
+| Terminal components | [packages](packages) | 63 component packages for input, feedback, layout, navigation, data and streaming. Panel also exports SplitPane. |
 | Shared code | [core](packages/core/src), [hooks](packages/hooks/src) | Theme and border tokens, focus management, key bindings, terminal size and async state. |
 | CLI | [apps/cli](apps/cli) | Lists and copies source, previews foundation components, and exports themes. The registry build copies package source and rewrites core imports to the generated `_core.ts`. |
 | Website | [apps/docs](apps/docs) | Next.js landing page, Fumadocs MDX, animated browser previews and a Fumadocs search endpoint. |
