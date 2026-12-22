@@ -104,6 +104,8 @@ Copied Panel and SplitPane source additionally needs `npm install string-width@^
 
 ## What you can build
 
+[Run a build monitor from an empty directory](https://inkui-lib.vercel.app/docs/getting-started/build-monitor). The sample shows a failed job in TaskList and its error output in LogView.
+
 See [inkui-lib.vercel.app](https://inkui-lib.vercel.app) for live animated demos of real CLIs built with InkUI — **DeployKit**, **AuditShield**, and **DevDash** — each assembled from InkUI components with side-by-side terminal previews and one-line install commands.
 
 ---

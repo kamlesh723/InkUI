@@ -2,6 +2,10 @@
 
 Last updated December 22, 2026.
 
+## Adoption
+
+The hourly component release automation was removed. The [build monitor quickstart](https://inkui-lib.vercel.app/docs/getting-started/build-monitor) gives visitors a complete example using TaskList and LogView. The homepage and GitHub README link to it.
+
 ## December 22 canary reports
 
 Canary operators need enough samples and elapsed time before comparing error rates with the baseline or checking failures against a budget. Added ErrorBudget, CanaryComparison, SampleCoverage and ObservationWindow. All four installed from public npm 0.15.0 and rendered their documented examples in a clean project. All 136 local build and test tasks passed. Verified production previews, changelog, CI, publishing and Vercel. [Feature PR](https://github.com/kamlesh723/InkUI/pull/26) · [Release PR](https://github.com/kamlesh723/InkUI/pull/27) · [Release checks](https://github.com/kamlesh723/InkUI/commit/5776f31aec68dfa0f4be405367380ff16f537455/checks)

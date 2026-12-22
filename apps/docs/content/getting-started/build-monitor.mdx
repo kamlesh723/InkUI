@@ -1,0 +1,73 @@
+---
+title: Build monitor
+description: Run a terminal build monitor with TaskList and LogView.
+---
+
+Build a terminal view that shows which jobs finished and why a job failed. The demo uses sample data, so you can try it without connecting a build tool.
+
+## Set up a fresh project
+
+Use Node.js 20 or newer.
+
+```sh
+mkdir inkui-build-monitor
+cd inkui-build-monitor
+npm init -y
+npm pkg set type=module
+npm install ink@6 react@19
+npm install --save-dev tsx
+npx @inkui-cli/inkui add task-list log-view
+```
+
+## Run the monitor
+
+Save this as `monitor.tsx`.
+
+```tsx
+import React from 'react';
+import { Box, Text, render, useApp, useInput, useStdin } from 'ink';
+import { TaskList, type TaskItem } from './components/ui/task-list/index.js';
+import { LogView, type LogEntry } from './components/ui/log-view/index.js';
+
+const finishedAt = Date.now();
+const tasks: TaskItem[] = [
+  { id: 'core', label: 'Compile core', status: 'success', startedAt: finishedAt - 2000, finishedAt },
+  { id: 'cli', label: 'Bundle CLI', status: 'error', startedAt: finishedAt - 4500, finishedAt, detail: 'Missing dist/cli.js' },
+];
+
+const entries: LogEntry[] = [
+  { id: 1, level: 'info', message: 'Starting core and CLI jobs' },
+  { id: 2, level: 'success', message: 'Core compiled successfully' },
+  { id: 3, level: 'info', message: 'Checking CLI package files' },
+  { id: 4, level: 'error', message: 'Expected dist/cli.js in the package output' },
+];
+
+function BuildMonitor() {
+  const { exit } = useApp();
+  const { isRawModeSupported } = useStdin();
+  const interactive = isRawModeSupported === true;
+  useInput(input => {
+    if (input === 'q') exit();
+  }, { isActive: interactive });
+
+  return (
+    <Box flexDirection="column">
+      <TaskList tasks={tasks} />
+      <LogView entries={entries} height={3} focus={interactive} />
+      {interactive && <Text>↑/↓ scroll · Space pause/resume · q quit</Text>}
+    </Box>
+  );
+}
+
+render(<BuildMonitor />);
+```
+
+```sh
+npx tsx monitor.tsx
+```
+
+You should see a successful core build and a failed CLI bundle. In a terminal, press ↑ to inspect earlier entries, Space to resume following, and q to quit. The monitor prints a snapshot when output is redirected.
+
+## Use your own build events
+
+Update the task array when a job starts or finishes, keeping its ID stable. Append log entries in chronological order and cap the history you keep in memory. The [TaskList](/docs/components/task-list) and [LogView](/docs/components/log-view) pages show all props and browser previews.

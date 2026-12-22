@@ -1,4 +1,4 @@
 {
   "title": "Getting Started",
-  "pages": ["introduction", "installation", "theming", "cli"]
+  "pages": ["introduction", "installation", "build-monitor", "theming", "cli"]
 }

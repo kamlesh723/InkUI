@@ -142,7 +142,7 @@ export default function Hero() {
           }}
         >
           <Link
-            href="/docs/getting-started/introduction"
+            href="/docs/getting-started/build-monitor"
             onMouseEnter={() => setPrimaryHovered(true)}
             onMouseLeave={() => setPrimaryHovered(false)}
             style={{
