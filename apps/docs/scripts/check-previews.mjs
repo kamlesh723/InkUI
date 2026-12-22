@@ -14,4 +14,6 @@ for (const id of components) {
   const html = read(`.next/server/app/docs/components/${id}.html`);
   assert.ok(html.includes(`data-preview="${id}"`), `Missing rendered preview for ${id}`);
 }
-console.log(`Verified ${components.length} component previews`);
+const monitor = read('.next/server/app/docs/getting-started/build-monitor.html');
+assert.ok(monitor.includes('data-preview="build-monitor"'), 'Missing build monitor preview');
+console.log(`Verified ${components.length} component previews and the build monitor preview`);

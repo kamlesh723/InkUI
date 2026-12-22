@@ -3,6 +3,7 @@
 import { terminalExamples } from './TerminalExamples';
 import { useState, useEffect, useCallback } from 'react';
 import { Copy, Check, Eye } from 'lucide-react';
+import BuildMonitorPreview from './BuildMonitorPreview';
 import LogViewPreview from './LogViewPreview';
 import TaskListPreview from './TaskListPreview';
 
@@ -1089,6 +1090,7 @@ function PanelPreview() {
 
 const PREVIEWS: Record<string, () => React.ReactElement> = {
   ...terminalExamples,
+  'build-monitor': BuildMonitorPreview,
   // Phase 1 & 2
   spinner:            SpinnerPreview,
   badge:              BadgePreview,
@@ -1167,7 +1169,8 @@ function CopyBtn({ text }: { text: string }) {
 export default function ComponentPreview({ id }: { id: string }) {
   const PreviewComp = PREVIEWS[id];
   if (!PreviewComp) throw new Error(`Missing preview for ${id}`);
-  const installCmd  = `npx @inkui-cli/inkui add ${id}`;
+  const componentNames = id === 'build-monitor' ? 'task-list log-view' : id;
+  const installCmd = `npx @inkui-cli/inkui add ${componentNames}`;
 
   return (
     <div
